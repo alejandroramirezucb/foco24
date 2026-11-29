@@ -1,0 +1,14 @@
+.git
+**/__pycache__
+**/.pytest_cache
+panel/node_modules
+panel/dist
+datos/crudos
+datos/candidatos
+datos/*.csv
+datos/*.joblib
+datos/*.db
+notebooks
+tests
+.impeccable
+.env

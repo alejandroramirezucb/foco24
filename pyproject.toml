@@ -1,0 +1,11 @@
+[project]
+name = "foco24"
+version = "0.1.0"
+description = "Alerta temprana de riesgo de incendio para mañana por zona en Santa Cruz, Bolivia"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-m 'not en_vivo'"
+markers = ["en_vivo: consulta los proveedores reales (INPE y Open-Meteo)"]

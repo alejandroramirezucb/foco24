@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+datos/*.db
+datos/crudos/
+datos/candidatos/
+datos/*.csv
+datos/*.joblib
+.ipynb_checkpoints/
+.env
+panel/node_modules/
+panel/dist/
