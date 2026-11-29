@@ -1,0 +1,67 @@
+:root {
+  --lienzo: light-dark(oklch(0.955 0.008 250), oklch(0.16 0.012 255));
+  --material: light-dark(oklch(1 0 0 / 0.66), oklch(0.23 0.012 255 / 0.66));
+  --material-solido: light-dark(oklch(0.99 0.002 250), oklch(0.22 0.012 255));
+  --vidrio: light-dark(oklch(0.99 0.003 250 / 0.58), oklch(0.21 0.012 255 / 0.6));
+  --brillo: light-dark(oklch(1 0 0 / 0.75), oklch(1 0 0 / 0.08));
+  --contorno: light-dark(oklch(0.3 0.02 255 / 0.1), oklch(1 0 0 / 0.1));
+  --separador: light-dark(oklch(0.3 0.02 255 / 0.09), oklch(1 0 0 / 0.08));
+  --relleno: light-dark(oklch(0.3 0.02 255 / 0.06), oklch(1 0 0 / 0.06));
+  --relleno-fuerte: light-dark(oklch(0.3 0.02 255 / 0.12), oklch(1 0 0 / 0.12));
+  --tinta: light-dark(oklch(0.2 0.015 255), oklch(0.96 0.005 255));
+  --tenue: light-dark(oklch(0.46 0.015 255), oklch(0.74 0.012 255));
+  --sobre-tinta: light-dark(oklch(0.99 0 0), oklch(0.18 0.01 255));
+  --bajo: light-dark(oklch(0.87 0.05 240), oklch(0.42 0.07 245));
+  --sobre-bajo: light-dark(oklch(0.25 0.03 250), oklch(0.96 0.01 245));
+  --medio: light-dark(oklch(0.81 0.15 76), oklch(0.78 0.15 76));
+  --sobre-medio: oklch(0.22 0.03 60);
+  --alto: oklch(0.55 0.2 27);
+  --sobre-alto: oklch(0.99 0 0);
+  --alerta: light-dark(oklch(0.52 0.2 300), oklch(0.72 0.17 300));
+  --sobre-alerta: light-dark(oklch(0.99 0 0), oklch(0.18 0.03 300));
+  --alerta-suave: light-dark(oklch(0.55 0.2 300 / 0.1), oklch(0.7 0.17 300 / 0.16));
+  --sombra-indicador:
+    0 1px 2px light-dark(oklch(0.2 0.02 255 / 0.12), oklch(0 0 0 / 0.4)),
+    0 2px 8px -2px light-dark(oklch(0.2 0.02 255 / 0.12), oklch(0 0 0 / 0.5));
+  --luz-bajo: light-dark(oklch(0.72 0.12 245), oklch(0.5 0.12 245));
+  --luz-medio: light-dark(oklch(0.82 0.16 76), oklch(0.62 0.14 70));
+  --luz-alto: light-dark(oklch(0.62 0.22 27), oklch(0.5 0.2 27));
+  --ok: oklch(0.58 0.14 155);
+  --foco: oklch(0.6 0.16 250);
+  --sombra:
+    0 1px 1px light-dark(oklch(0.2 0.02 255 / 0.04), oklch(0 0 0 / 0.3)),
+    0 10px 30px -12px light-dark(oklch(0.2 0.03 255 / 0.18), oklch(0 0 0 / 0.6));
+  --sombra-flotante:
+    0 2px 6px light-dark(oklch(0.2 0.02 255 / 0.08), oklch(0 0 0 / 0.35)),
+    0 18px 48px -12px light-dark(oklch(0.2 0.03 255 / 0.3), oklch(0 0 0 / 0.7));
+  --desenfoque: blur(24px) saturate(1.5);
+  --relieve: inset 0 1px 0 var(--brillo), var(--sombra);
+  --radio: 16px;
+  --radio-control: 10px;
+  --radio-tesela: 6px;
+  --salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --texto: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --cifras: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  color-scheme: light dark;
+}
+
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="oscuro"] { color-scheme: dark; }
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --material: var(--material-solido);
+    --vidrio: var(--material-solido);
+    --desenfoque: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --contorno: color-mix(in oklch, var(--tinta) 45%, transparent);
+    --separador: color-mix(in oklch, var(--tinta) 35%, transparent);
+    --tenue: var(--tinta);
+    --material: var(--material-solido);
+    --vidrio: var(--material-solido);
+  }
+}
