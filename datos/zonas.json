@@ -1,0 +1,1292 @@
+[
+ {
+  "id": "Z0105",
+  "fila": 1,
+  "columna": 5,
+  "latitud": -13.75,
+  "longitud": -62.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 175,
+  "porcentaje_santa_cruz": 8
+ },
+ {
+  "id": "Z0106",
+  "fila": 1,
+  "columna": 6,
+  "latitud": -13.75,
+  "longitud": -61.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 2177,
+  "porcentaje_santa_cruz": 72
+ },
+ {
+  "id": "Z0108",
+  "fila": 1,
+  "columna": 8,
+  "latitud": -13.75,
+  "longitud": -60.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 214,
+  "porcentaje_santa_cruz": 14
+ },
+ {
+  "id": "Z0204",
+  "fila": 2,
+  "columna": 4,
+  "latitud": -14.25,
+  "longitud": -62.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 180,
+  "porcentaje_santa_cruz": 28
+ },
+ {
+  "id": "Z0205",
+  "fila": 2,
+  "columna": 5,
+  "latitud": -14.25,
+  "longitud": -62.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 333,
+  "porcentaje_santa_cruz": 99
+ },
+ {
+  "id": "Z0206",
+  "fila": 2,
+  "columna": 6,
+  "latitud": -14.25,
+  "longitud": -61.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 549,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0207",
+  "fila": 2,
+  "columna": 7,
+  "latitud": -14.25,
+  "longitud": -61.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 474,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0208",
+  "fila": 2,
+  "columna": 8,
+  "latitud": -14.25,
+  "longitud": -60.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 700,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0303",
+  "fila": 3,
+  "columna": 3,
+  "latitud": -14.75,
+  "longitud": -63.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 1079,
+  "porcentaje_santa_cruz": 90
+ },
+ {
+  "id": "Z0304",
+  "fila": 3,
+  "columna": 4,
+  "latitud": -14.75,
+  "longitud": -62.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 1608,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0305",
+  "fila": 3,
+  "columna": 5,
+  "latitud": -14.75,
+  "longitud": -62.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 1669,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0306",
+  "fila": 3,
+  "columna": 6,
+  "latitud": -14.75,
+  "longitud": -61.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 2643,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0307",
+  "fila": 3,
+  "columna": 7,
+  "latitud": -14.75,
+  "longitud": -61.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 2710,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0308",
+  "fila": 3,
+  "columna": 8,
+  "latitud": -14.75,
+  "longitud": -60.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 1828,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0309",
+  "fila": 3,
+  "columna": 9,
+  "latitud": -14.75,
+  "longitud": -60.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 653,
+  "porcentaje_santa_cruz": 25
+ },
+ {
+  "id": "Z0403",
+  "fila": 4,
+  "columna": 3,
+  "latitud": -15.25,
+  "longitud": -63.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 1842,
+  "porcentaje_santa_cruz": 64
+ },
+ {
+  "id": "Z0404",
+  "fila": 4,
+  "columna": 4,
+  "latitud": -15.25,
+  "longitud": -62.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 1502,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0405",
+  "fila": 4,
+  "columna": 5,
+  "latitud": -15.25,
+  "longitud": -62.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 1498,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0406",
+  "fila": 4,
+  "columna": 6,
+  "latitud": -15.25,
+  "longitud": -61.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 4077,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0407",
+  "fila": 4,
+  "columna": 7,
+  "latitud": -15.25,
+  "longitud": -61.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 9836,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0408",
+  "fila": 4,
+  "columna": 8,
+  "latitud": -15.25,
+  "longitud": -60.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 7496,
+  "porcentaje_santa_cruz": 99
+ },
+ {
+  "id": "Z0409",
+  "fila": 4,
+  "columna": 9,
+  "latitud": -15.25,
+  "longitud": -60.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 1461,
+  "porcentaje_santa_cruz": 56
+ },
+ {
+  "id": "Z0500",
+  "fila": 5,
+  "columna": 0,
+  "latitud": -15.75,
+  "longitud": -64.75,
+  "provincia": "Ichilo",
+  "focos_2003_2025": 379,
+  "porcentaje_santa_cruz": 10
+ },
+ {
+  "id": "Z0501",
+  "fila": 5,
+  "columna": 1,
+  "latitud": -15.75,
+  "longitud": -64.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 1329,
+  "porcentaje_santa_cruz": 26
+ },
+ {
+  "id": "Z0502",
+  "fila": 5,
+  "columna": 2,
+  "latitud": -15.75,
+  "longitud": -63.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 1315,
+  "porcentaje_santa_cruz": 17
+ },
+ {
+  "id": "Z0503",
+  "fila": 5,
+  "columna": 3,
+  "latitud": -15.75,
+  "longitud": -63.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 3037,
+  "porcentaje_santa_cruz": 29
+ },
+ {
+  "id": "Z0504",
+  "fila": 5,
+  "columna": 4,
+  "latitud": -15.75,
+  "longitud": -62.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 2245,
+  "porcentaje_santa_cruz": 44
+ },
+ {
+  "id": "Z0505",
+  "fila": 5,
+  "columna": 5,
+  "latitud": -15.75,
+  "longitud": -62.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 5974,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0506",
+  "fila": 5,
+  "columna": 6,
+  "latitud": -15.75,
+  "longitud": -61.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 7908,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0507",
+  "fila": 5,
+  "columna": 7,
+  "latitud": -15.75,
+  "longitud": -61.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 9292,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0508",
+  "fila": 5,
+  "columna": 8,
+  "latitud": -15.75,
+  "longitud": -60.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 10429,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0509",
+  "fila": 5,
+  "columna": 9,
+  "latitud": -15.75,
+  "longitud": -60.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 3818,
+  "porcentaje_santa_cruz": 82
+ },
+ {
+  "id": "Z0600",
+  "fila": 6,
+  "columna": 0,
+  "latitud": -16.25,
+  "longitud": -64.75,
+  "provincia": "Ichilo",
+  "focos_2003_2025": 1096,
+  "porcentaje_santa_cruz": 26
+ },
+ {
+  "id": "Z0601",
+  "fila": 6,
+  "columna": 1,
+  "latitud": -16.25,
+  "longitud": -64.25,
+  "provincia": "Obispo Santistevan",
+  "focos_2003_2025": 5439,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0602",
+  "fila": 6,
+  "columna": 2,
+  "latitud": -16.25,
+  "longitud": -63.75,
+  "provincia": "Obispo Santistevan",
+  "focos_2003_2025": 5089,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0603",
+  "fila": 6,
+  "columna": 3,
+  "latitud": -16.25,
+  "longitud": -63.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 10828,
+  "porcentaje_santa_cruz": 89
+ },
+ {
+  "id": "Z0604",
+  "fila": 6,
+  "columna": 4,
+  "latitud": -16.25,
+  "longitud": -62.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 6224,
+  "porcentaje_santa_cruz": 77
+ },
+ {
+  "id": "Z0605",
+  "fila": 6,
+  "columna": 5,
+  "latitud": -16.25,
+  "longitud": -62.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 6843,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0606",
+  "fila": 6,
+  "columna": 6,
+  "latitud": -16.25,
+  "longitud": -61.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 8127,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0607",
+  "fila": 6,
+  "columna": 7,
+  "latitud": -16.25,
+  "longitud": -61.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 6684,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0608",
+  "fila": 6,
+  "columna": 8,
+  "latitud": -16.25,
+  "longitud": -60.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 7344,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0609",
+  "fila": 6,
+  "columna": 9,
+  "latitud": -16.25,
+  "longitud": -60.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 5172,
+  "porcentaje_santa_cruz": 96
+ },
+ {
+  "id": "Z0610",
+  "fila": 6,
+  "columna": 10,
+  "latitud": -16.25,
+  "longitud": -59.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 4454,
+  "porcentaje_santa_cruz": 74
+ },
+ {
+  "id": "Z0611",
+  "fila": 6,
+  "columna": 11,
+  "latitud": -16.25,
+  "longitud": -59.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 3755,
+  "porcentaje_santa_cruz": 71
+ },
+ {
+  "id": "Z0612",
+  "fila": 6,
+  "columna": 12,
+  "latitud": -16.25,
+  "longitud": -58.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 2717,
+  "porcentaje_santa_cruz": 83
+ },
+ {
+  "id": "Z0613",
+  "fila": 6,
+  "columna": 13,
+  "latitud": -16.25,
+  "longitud": -58.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 1046,
+  "porcentaje_santa_cruz": 42
+ },
+ {
+  "id": "Z0700",
+  "fila": 7,
+  "columna": 0,
+  "latitud": -16.75,
+  "longitud": -64.75,
+  "provincia": "Ichilo",
+  "focos_2003_2025": 2147,
+  "porcentaje_santa_cruz": 55
+ },
+ {
+  "id": "Z0701",
+  "fila": 7,
+  "columna": 1,
+  "latitud": -16.75,
+  "longitud": -64.25,
+  "provincia": "Ichilo",
+  "focos_2003_2025": 5231,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0702",
+  "fila": 7,
+  "columna": 2,
+  "latitud": -16.75,
+  "longitud": -63.75,
+  "provincia": "Sara",
+  "focos_2003_2025": 9904,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0703",
+  "fila": 7,
+  "columna": 3,
+  "latitud": -16.75,
+  "longitud": -63.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 6354,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0704",
+  "fila": 7,
+  "columna": 4,
+  "latitud": -16.75,
+  "longitud": -62.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 10764,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0705",
+  "fila": 7,
+  "columna": 5,
+  "latitud": -16.75,
+  "longitud": -62.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 6358,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0706",
+  "fila": 7,
+  "columna": 6,
+  "latitud": -16.75,
+  "longitud": -61.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 4818,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0707",
+  "fila": 7,
+  "columna": 7,
+  "latitud": -16.75,
+  "longitud": -61.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 2888,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0708",
+  "fila": 7,
+  "columna": 8,
+  "latitud": -16.75,
+  "longitud": -60.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 5892,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0709",
+  "fila": 7,
+  "columna": 9,
+  "latitud": -16.75,
+  "longitud": -60.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 4664,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0710",
+  "fila": 7,
+  "columna": 10,
+  "latitud": -16.75,
+  "longitud": -59.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 7896,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0711",
+  "fila": 7,
+  "columna": 11,
+  "latitud": -16.75,
+  "longitud": -59.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 7832,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0712",
+  "fila": 7,
+  "columna": 12,
+  "latitud": -16.75,
+  "longitud": -58.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 7547,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0713",
+  "fila": 7,
+  "columna": 13,
+  "latitud": -16.75,
+  "longitud": -58.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 534,
+  "porcentaje_santa_cruz": 23
+ },
+ {
+  "id": "Z0801",
+  "fila": 8,
+  "columna": 1,
+  "latitud": -17.25,
+  "longitud": -64.25,
+  "provincia": "Ichilo",
+  "focos_2003_2025": 6313,
+  "porcentaje_santa_cruz": 77
+ },
+ {
+  "id": "Z0802",
+  "fila": 8,
+  "columna": 2,
+  "latitud": -17.25,
+  "longitud": -63.75,
+  "provincia": "Sara",
+  "focos_2003_2025": 5022,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0803",
+  "fila": 8,
+  "columna": 3,
+  "latitud": -17.25,
+  "longitud": -63.25,
+  "provincia": "Obispo Santistevan",
+  "focos_2003_2025": 4943,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0804",
+  "fila": 8,
+  "columna": 4,
+  "latitud": -17.25,
+  "longitud": -62.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 4056,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0805",
+  "fila": 8,
+  "columna": 5,
+  "latitud": -17.25,
+  "longitud": -62.25,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 2091,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0806",
+  "fila": 8,
+  "columna": 6,
+  "latitud": -17.25,
+  "longitud": -61.75,
+  "provincia": "Ñuflo de Chávez",
+  "focos_2003_2025": 4326,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0807",
+  "fila": 8,
+  "columna": 7,
+  "latitud": -17.25,
+  "longitud": -61.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 3387,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0808",
+  "fila": 8,
+  "columna": 8,
+  "latitud": -17.25,
+  "longitud": -60.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 5294,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0809",
+  "fila": 8,
+  "columna": 9,
+  "latitud": -17.25,
+  "longitud": -60.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 4754,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0810",
+  "fila": 8,
+  "columna": 10,
+  "latitud": -17.25,
+  "longitud": -59.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 3373,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0811",
+  "fila": 8,
+  "columna": 11,
+  "latitud": -17.25,
+  "longitud": -59.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 7575,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0812",
+  "fila": 8,
+  "columna": 12,
+  "latitud": -17.25,
+  "longitud": -58.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 6906,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0813",
+  "fila": 8,
+  "columna": 13,
+  "latitud": -17.25,
+  "longitud": -58.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 2021,
+  "porcentaje_santa_cruz": 50
+ },
+ {
+  "id": "Z0900",
+  "fila": 9,
+  "columna": 0,
+  "latitud": -17.75,
+  "longitud": -64.75,
+  "provincia": "Manuel María Caballero",
+  "focos_2003_2025": 154,
+  "porcentaje_santa_cruz": 44
+ },
+ {
+  "id": "Z0901",
+  "fila": 9,
+  "columna": 1,
+  "latitud": -17.75,
+  "longitud": -64.25,
+  "provincia": "Ichilo",
+  "focos_2003_2025": 556,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0902",
+  "fila": 9,
+  "columna": 2,
+  "latitud": -17.75,
+  "longitud": -63.75,
+  "provincia": "Ichilo",
+  "focos_2003_2025": 3058,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0903",
+  "fila": 9,
+  "columna": 3,
+  "latitud": -17.75,
+  "longitud": -63.25,
+  "provincia": "Andrés Ibáñez",
+  "focos_2003_2025": 3973,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0904",
+  "fila": 9,
+  "columna": 4,
+  "latitud": -17.75,
+  "longitud": -62.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 2595,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0905",
+  "fila": 9,
+  "columna": 5,
+  "latitud": -17.75,
+  "longitud": -62.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 2895,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0906",
+  "fila": 9,
+  "columna": 6,
+  "latitud": -17.75,
+  "longitud": -61.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 5134,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0907",
+  "fila": 9,
+  "columna": 7,
+  "latitud": -17.75,
+  "longitud": -61.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 4538,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0908",
+  "fila": 9,
+  "columna": 8,
+  "latitud": -17.75,
+  "longitud": -60.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 4435,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0909",
+  "fila": 9,
+  "columna": 9,
+  "latitud": -17.75,
+  "longitud": -60.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 4228,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0910",
+  "fila": 9,
+  "columna": 10,
+  "latitud": -17.75,
+  "longitud": -59.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 2122,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0911",
+  "fila": 9,
+  "columna": 11,
+  "latitud": -17.75,
+  "longitud": -59.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 2953,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0912",
+  "fila": 9,
+  "columna": 12,
+  "latitud": -17.75,
+  "longitud": -58.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 4064,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0913",
+  "fila": 9,
+  "columna": 13,
+  "latitud": -17.75,
+  "longitud": -58.25,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 4014,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z0914",
+  "fila": 9,
+  "columna": 14,
+  "latitud": -17.75,
+  "longitud": -57.75,
+  "provincia": "José Miguel de Velasco",
+  "focos_2003_2025": 1922,
+  "porcentaje_santa_cruz": 76
+ },
+ {
+  "id": "Z1001",
+  "fila": 10,
+  "columna": 1,
+  "latitud": -18.25,
+  "longitud": -64.25,
+  "provincia": "Florida",
+  "focos_2003_2025": 168,
+  "porcentaje_santa_cruz": 99
+ },
+ {
+  "id": "Z1002",
+  "fila": 10,
+  "columna": 2,
+  "latitud": -18.25,
+  "longitud": -63.75,
+  "provincia": "Florida",
+  "focos_2003_2025": 1582,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1003",
+  "fila": 10,
+  "columna": 3,
+  "latitud": -18.25,
+  "longitud": -63.25,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 7198,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1004",
+  "fila": 10,
+  "columna": 4,
+  "latitud": -18.25,
+  "longitud": -62.75,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 2762,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1005",
+  "fila": 10,
+  "columna": 5,
+  "latitud": -18.25,
+  "longitud": -62.25,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 3365,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1006",
+  "fila": 10,
+  "columna": 6,
+  "latitud": -18.25,
+  "longitud": -61.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 1004,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1008",
+  "fila": 10,
+  "columna": 8,
+  "latitud": -18.25,
+  "longitud": -60.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 763,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1009",
+  "fila": 10,
+  "columna": 9,
+  "latitud": -18.25,
+  "longitud": -60.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 2553,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1010",
+  "fila": 10,
+  "columna": 10,
+  "latitud": -18.25,
+  "longitud": -59.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 3056,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1011",
+  "fila": 10,
+  "columna": 11,
+  "latitud": -18.25,
+  "longitud": -59.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 1820,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1012",
+  "fila": 10,
+  "columna": 12,
+  "latitud": -18.25,
+  "longitud": -58.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 2942,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1013",
+  "fila": 10,
+  "columna": 13,
+  "latitud": -18.25,
+  "longitud": -58.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 4699,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1014",
+  "fila": 10,
+  "columna": 14,
+  "latitud": -18.25,
+  "longitud": -57.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 1749,
+  "porcentaje_santa_cruz": 77
+ },
+ {
+  "id": "Z1101",
+  "fila": 11,
+  "columna": 1,
+  "latitud": -18.75,
+  "longitud": -64.25,
+  "provincia": "Vallegrande",
+  "focos_2003_2025": 573,
+  "porcentaje_santa_cruz": 87
+ },
+ {
+  "id": "Z1102",
+  "fila": 11,
+  "columna": 2,
+  "latitud": -18.75,
+  "longitud": -63.75,
+  "provincia": "Vallegrande",
+  "focos_2003_2025": 2932,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1103",
+  "fila": 11,
+  "columna": 3,
+  "latitud": -18.75,
+  "longitud": -63.25,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 3016,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1104",
+  "fila": 11,
+  "columna": 4,
+  "latitud": -18.75,
+  "longitud": -62.75,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 616,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1105",
+  "fila": 11,
+  "columna": 5,
+  "latitud": -18.75,
+  "longitud": -62.25,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 169,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1108",
+  "fila": 11,
+  "columna": 8,
+  "latitud": -18.75,
+  "longitud": -60.75,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 32,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1109",
+  "fila": 11,
+  "columna": 9,
+  "latitud": -18.75,
+  "longitud": -60.25,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 431,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1110",
+  "fila": 11,
+  "columna": 10,
+  "latitud": -18.75,
+  "longitud": -59.75,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 1407,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1111",
+  "fila": 11,
+  "columna": 11,
+  "latitud": -18.75,
+  "longitud": -59.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 1587,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1112",
+  "fila": 11,
+  "columna": 12,
+  "latitud": -18.75,
+  "longitud": -58.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 2916,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1113",
+  "fila": 11,
+  "columna": 13,
+  "latitud": -18.75,
+  "longitud": -58.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 5622,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1114",
+  "fila": 11,
+  "columna": 14,
+  "latitud": -18.75,
+  "longitud": -57.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 2770,
+  "porcentaje_santa_cruz": 51
+ },
+ {
+  "id": "Z1202",
+  "fila": 12,
+  "columna": 2,
+  "latitud": -19.25,
+  "longitud": -63.75,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 890,
+  "porcentaje_santa_cruz": 49
+ },
+ {
+  "id": "Z1203",
+  "fila": 12,
+  "columna": 3,
+  "latitud": -19.25,
+  "longitud": -63.25,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 1017,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1204",
+  "fila": 12,
+  "columna": 4,
+  "latitud": -19.25,
+  "longitud": -62.75,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 305,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1205",
+  "fila": 12,
+  "columna": 5,
+  "latitud": -19.25,
+  "longitud": -62.25,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 176,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1210",
+  "fila": 12,
+  "columna": 10,
+  "latitud": -19.25,
+  "longitud": -59.75,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 396,
+  "porcentaje_santa_cruz": 44
+ },
+ {
+  "id": "Z1211",
+  "fila": 12,
+  "columna": 11,
+  "latitud": -19.25,
+  "longitud": -59.25,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 585,
+  "porcentaje_santa_cruz": 54
+ },
+ {
+  "id": "Z1212",
+  "fila": 12,
+  "columna": 12,
+  "latitud": -19.25,
+  "longitud": -58.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 440,
+  "porcentaje_santa_cruz": 78
+ },
+ {
+  "id": "Z1213",
+  "fila": 12,
+  "columna": 13,
+  "latitud": -19.25,
+  "longitud": -58.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 2198,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1214",
+  "fila": 12,
+  "columna": 14,
+  "latitud": -19.25,
+  "longitud": -57.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 1008,
+  "porcentaje_santa_cruz": 33
+ },
+ {
+  "id": "Z1302",
+  "fila": 13,
+  "columna": 2,
+  "latitud": -19.75,
+  "longitud": -63.75,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 597,
+  "porcentaje_santa_cruz": 32
+ },
+ {
+  "id": "Z1303",
+  "fila": 13,
+  "columna": 3,
+  "latitud": -19.75,
+  "longitud": -63.25,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 1235,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1304",
+  "fila": 13,
+  "columna": 4,
+  "latitud": -19.75,
+  "longitud": -62.75,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 793,
+  "porcentaje_santa_cruz": 100
+ },
+ {
+  "id": "Z1313",
+  "fila": 13,
+  "columna": 13,
+  "latitud": -19.75,
+  "longitud": -58.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 2853,
+  "porcentaje_santa_cruz": 52
+ },
+ {
+  "id": "Z1314",
+  "fila": 13,
+  "columna": 14,
+  "latitud": -19.75,
+  "longitud": -57.75,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 302,
+  "porcentaje_santa_cruz": 6
+ },
+ {
+  "id": "Z1403",
+  "fila": 14,
+  "columna": 3,
+  "latitud": -20.25,
+  "longitud": -63.25,
+  "provincia": "Cordillera",
+  "focos_2003_2025": 86,
+  "porcentaje_santa_cruz": 98
+ },
+ {
+  "id": "Z1413",
+  "fila": 14,
+  "columna": 13,
+  "latitud": -20.25,
+  "longitud": -58.25,
+  "provincia": "Chiquitos",
+  "focos_2003_2025": 446,
+  "porcentaje_santa_cruz": 7
+ }
+]
