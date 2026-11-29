@@ -1,0 +1,46 @@
+services:
+  base:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: foco24
+      POSTGRES_USER: foco24
+      POSTGRES_PASSWORD: foco24
+    volumes:
+      - base:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "foco24", "-d", "foco24"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  servicio:
+    build: .
+    command: ["python", "-m", "servicio", "--host", "0.0.0.0"]
+    environment:
+      FOCO24_BASE_DE_DATOS: postgresql://foco24:foco24@base:5432/foco24
+    ports:
+      - "8000:8000"
+    depends_on:
+      base:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/estado')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  proveedor:
+    build: .
+    command: ["python", "-m", "proveedor", "--servicio", "http://servicio:8000"]
+    environment:
+      FIRMS_MAP_KEY: ${FIRMS_MAP_KEY:-}
+      FOCO24_FUENTE: ${FOCO24_FUENTE:-real}
+    depends_on:
+      servicio:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  base:

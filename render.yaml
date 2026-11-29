@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: foco24
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /api/estado
+    envVars:
+      - key: FOCO24_BASE_DE_DATOS
+        fromDatabase:
+          name: foco24-registro
+          property: connectionString
+      - key: FIRMS_MAP_KEY
+        sync: false
+      - key: FOCO24_FUENTE
+        value: real
+
+databases:
+  - name: foco24-registro
+    plan: free
+    region: virginia
+    databaseName: foco24
+    user: foco24
+    ipAllowList: []
