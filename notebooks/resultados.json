@@ -1,0 +1,1544 @@
+{
+ "versiones": {
+  "python": "3.12.10",
+  "numpy": "2.2.6",
+  "pandas": "3.0.3",
+  "scikit-learn": "1.8.0",
+  "matplotlib": "3.10.9"
+ },
+ "zonas": {
+  "total": 129,
+  "entrenamiento": 43,
+  "comprobacion": 43,
+  "provincias_sin_entrenamiento": [
+   "Florida",
+   "Andrés Ibáñez",
+   "Manuel María Caballero"
+  ]
+ },
+ "focos_por_anio": {
+  "2020": 44394,
+  "2021": 34027,
+  "2022": 30938,
+  "2023": 27698,
+  "2024": 93173,
+  "2025": 13909
+ },
+ "llamadas_open_meteo": 7104,
+ "tablas": {
+  "entrenamiento": {
+   "filas": 78518,
+   "dias_con_foco": 19708,
+   "porcentaje_con_foco": 25.1
+  },
+  "comprobación": {
+   "filas": 15695,
+   "dias_con_foco": 2655,
+   "porcentaje_con_foco": 16.9
+  }
+ },
+ "calidad": {
+  "entrenamiento": {
+   "faltantes": 0,
+   "fuera_de_rango": 0,
+   "repetidas": 0
+  },
+  "comprobacion": {
+   "faltantes": 0,
+   "fuera_de_rango": 0,
+   "repetidas": 0
+  }
+ },
+ "descriptiva": {
+  "temperatura_max": {
+   "media": 30.34,
+   "mediana": 30.9,
+   "asimetria": -0.81,
+   "ceros": 0.0
+  },
+  "humedad_min": {
+   "media": 50.48,
+   "mediana": 50.0,
+   "asimetria": 0.15,
+   "ceros": 0.0
+  },
+  "precipitacion": {
+   "media": 3.74,
+   "mediana": 0.3,
+   "asimetria": 4.74,
+   "ceros": 40.8
+  },
+  "viento_max": {
+   "media": 15.17,
+   "mediana": 14.0,
+   "asimetria": 1.14,
+   "ceros": 0.0
+  },
+  "deficit_vapor": {
+   "media": 2.26,
+   "mediana": 2.11,
+   "asimetria": 0.61,
+   "ceros": 0.0
+  },
+  "humedad_suelo": {
+   "media": 0.33,
+   "mediana": 0.34,
+   "asimetria": -0.36,
+   "ceros": 0.0
+  },
+  "dias_sin_lluvia": {
+   "media": 4.87,
+   "mediana": 1.0,
+   "asimetria": 3.21,
+   "ceros": 39.6
+  },
+  "lluvia_7d": {
+   "media": 26.3,
+   "mediana": 16.8,
+   "asimetria": 2.13,
+   "ceros": 11.0
+  },
+  "focos_hoy": {
+   "media": 0.64,
+   "mediana": 0.0,
+   "asimetria": 26.04,
+   "ceros": 89.9
+  },
+  "focos_vecinos": {
+   "media": 5.2,
+   "mediana": 0.0,
+   "asimetria": 14.88,
+   "ceros": 67.3
+  },
+  "focos_ayer": {
+   "media": 0.64,
+   "mediana": 0.0,
+   "asimetria": 26.04,
+   "ceros": 90.0
+  },
+  "focos_7d": {
+   "media": 4.46,
+   "mediana": 0.0,
+   "asimetria": 12.95,
+   "ceros": 67.0
+  },
+  "vecinos_7d": {
+   "media": 36.4,
+   "mediana": 5.0,
+   "asimetria": 8.58,
+   "ceros": 25.5
+  },
+  "dias_sin_foco": {
+   "media": 17.1,
+   "mediana": 18.0,
+   "asimetria": -0.16,
+   "ceros": 10.1
+  },
+  "viirs_hoy": {
+   "media": 6.7,
+   "mediana": 0.0,
+   "asimetria": 21.09,
+   "ceros": 72.9
+  },
+  "viirs_frp": {
+   "media": 65.75,
+   "mediana": 0.0,
+   "asimetria": 31.53,
+   "ceros": 72.9
+  },
+  "dias_sin_viirs": {
+   "media": 10.68,
+   "mediana": 4.0,
+   "asimetria": 0.72,
+   "ceros": 27.1
+  },
+  "terra_noche": {
+   "media": 0.49,
+   "mediana": 0.0,
+   "asimetria": 33.68,
+   "ceros": 92.2
+  },
+  "latitud": {
+   "media": -17.05,
+   "mediana": -17.25,
+   "asimetria": 0.2,
+   "ceros": 0.0
+  },
+  "longitud": {
+   "media": -61.25,
+   "mediana": -61.25,
+   "asimetria": 0.27,
+   "ceros": 0.0
+  }
+ },
+ "objetivo": {
+  "porcentaje": 27.2,
+  "razon_negativos": 2.7,
+  "por_mes": {
+   "1": 15.8,
+   "2": 11.2,
+   "3": 11.5,
+   "4": 13.5,
+   "5": 20.3,
+   "6": 28.5,
+   "7": 33.6,
+   "8": 38.2,
+   "9": 49.7,
+   "10": 44.5,
+   "11": 37.8,
+   "12": 20.6
+  },
+  "por_anio": {
+   "2021": 24.2,
+   "2022": 29.2,
+   "2023": 24.7,
+   "2024": 30.5
+  }
+ },
+ "asimetria_log": {
+  "precipitacion": {
+   "original": 4.74,
+   "con_log1p": 1.13
+  },
+  "dias_sin_lluvia": {
+   "original": 3.21,
+   "con_log1p": 0.71
+  },
+  "lluvia_7d": {
+   "original": 2.13,
+   "con_log1p": -0.38
+  },
+  "focos_hoy": {
+   "original": 26.04,
+   "con_log1p": 4.31
+  },
+  "focos_vecinos": {
+   "original": 14.88,
+   "con_log1p": 1.92
+  },
+  "focos_ayer": {
+   "original": 26.04,
+   "con_log1p": 4.31
+  },
+  "focos_7d": {
+   "original": 12.95,
+   "con_log1p": 1.99
+  },
+  "vecinos_7d": {
+   "original": 8.58,
+   "con_log1p": 0.62
+  },
+  "viirs_hoy": {
+   "original": 21.09,
+   "con_log1p": 2.33
+  },
+  "viirs_frp": {
+   "original": 31.53,
+   "con_log1p": 1.93
+  },
+  "terra_noche": {
+   "original": 33.68,
+   "con_log1p": 4.87
+  }
+ },
+ "atipicos": {
+  "temperatura_max": 3.3,
+  "humedad_min": 0.1,
+  "precipitacion": 14.3,
+  "viento_max": 2.8,
+  "deficit_vapor": 0.9,
+  "humedad_suelo": 0.1,
+  "dias_sin_lluvia": 12.3,
+  "lluvia_7d": 3.2,
+  "focos_hoy": 1.0,
+  "focos_vecinos": 1.0,
+  "focos_ayer": 1.0,
+  "focos_7d": 1.0,
+  "vecinos_7d": 1.0,
+  "dias_sin_foco": 0.0,
+  "viirs_hoy": 1.0,
+  "viirs_frp": 1.0,
+  "dias_sin_viirs": 0.0,
+  "terra_noche": 1.0,
+  "latitud": 0.0,
+  "longitud": 0.0
+ },
+ "pares_correlacionados": [
+  [
+   "temperatura_max",
+   "deficit_vapor",
+   0.86
+  ],
+  [
+   "humedad_min",
+   "precipitacion",
+   0.71
+  ],
+  [
+   "humedad_min",
+   "deficit_vapor",
+   -0.88
+  ],
+  [
+   "dias_sin_lluvia",
+   "lluvia_7d",
+   -0.71
+  ],
+  [
+   "focos_7d",
+   "dias_sin_foco",
+   -0.84
+  ],
+  [
+   "dias_sin_foco",
+   "dias_sin_viirs",
+   0.72
+  ],
+  [
+   "viirs_hoy",
+   "viirs_frp",
+   1.0
+  ],
+  [
+   "viirs_hoy",
+   "dias_sin_viirs",
+   -0.77
+  ],
+  [
+   "viirs_frp",
+   "dias_sin_viirs",
+   -0.77
+  ]
+ ],
+ "correlacion_objetivo": {
+  "temperatura_max": 0.22,
+  "humedad_min": -0.31,
+  "precipitacion": -0.23,
+  "viento_max": 0.15,
+  "deficit_vapor": 0.31,
+  "humedad_suelo": -0.19,
+  "dias_sin_lluvia": 0.25,
+  "lluvia_7d": -0.22,
+  "focos_hoy": 0.41,
+  "focos_vecinos": 0.36,
+  "focos_ayer": 0.34,
+  "focos_7d": 0.5,
+  "vecinos_7d": 0.41,
+  "dias_sin_foco": -0.51,
+  "viirs_hoy": 0.58,
+  "viirs_frp": 0.58,
+  "dias_sin_viirs": -0.55,
+  "terra_noche": 0.43,
+  "mes": 0.2,
+  "latitud": 0.05,
+  "longitud": -0.08
+ },
+ "informacion_mutua": {
+  "dias_sin_viirs": 0.177,
+  "viirs_hoy": 0.165,
+  "viirs_frp": 0.164,
+  "dias_sin_foco": 0.147,
+  "focos_7d": 0.129,
+  "vecinos_7d": 0.101,
+  "terra_noche": 0.087,
+  "focos_hoy": 0.078,
+  "focos_vecinos": 0.068,
+  "focos_ayer": 0.054,
+  "humedad_min": 0.053,
+  "deficit_vapor": 0.053,
+  "mes": 0.042,
+  "latitud": 0.035,
+  "dias_sin_lluvia": 0.034,
+  "humedad_suelo": 0.034,
+  "precipitacion": 0.03,
+  "lluvia_7d": 0.028,
+  "temperatura_max": 0.027,
+  "longitud": 0.025,
+  "viento_max": 0.013
+ },
+ "persistencia": {
+  "foco en la zona": {
+   "filas": 17053.0,
+   "porcentaje_con_foco_manana": 67.2,
+   "porcentaje_de_los_focos": 67.1
+  },
+  "sin focos": {
+   "filas": 35393.0,
+   "porcentaje_con_foco_manana": 9.9,
+   "porcentaje_de_los_focos": 20.5
+  },
+  "solo en vecinas": {
+   "filas": 10377.0,
+   "porcentaje_con_foco_manana": 20.2,
+   "porcentaje_de_los_focos": 12.3
+  }
+ },
+ "autocorrelacion": {
+  "1": 0.49,
+  "2": 0.38,
+  "7": 0.28,
+  "30": 0.17
+ },
+ "particion": {
+  "entrenamiento 2021-2024": {
+   "filas": 62823.0,
+   "zonas": 43.0,
+   "porcentaje_con_foco": 27.2
+  },
+  "prueba 2025": {
+   "filas": 15695.0,
+   "zonas": 43.0,
+   "porcentaje_con_foco": 16.8
+  },
+  "comprobación 2025": {
+   "filas": 15695.0,
+   "zonas": 43.0,
+   "porcentaje_con_foco": 16.9
+  }
+ },
+ "validacion_aleatoria_vs_anual": {
+  "logistica": {
+   "aleatoria": 0.799,
+   "un_anio_fuera": 0.794,
+   "diferencia": 0.005
+  },
+  "gradient_boosting": {
+   "aleatoria": 0.834,
+   "un_anio_fuera": 0.828,
+   "diferencia": 0.006
+  }
+ },
+ "preprocesamiento": {
+  "sin estandarizar, mes numérico": {
+   "pr_auc": 0.794,
+   "desvio": 0.023,
+   "pr_auc_con_10_faltantes": 0.762,
+   "pliegues_sin_converger": 4.0
+  },
+  "escalado, mes numérico": {
+   "pr_auc": 0.794,
+   "desvio": 0.023,
+   "pr_auc_con_10_faltantes": 0.762,
+   "pliegues_sin_converger": 0.0
+  },
+  "con log1p, mes numérico": {
+   "pr_auc": 0.811,
+   "desvio": 0.023,
+   "pr_auc_con_10_faltantes": 0.786,
+   "pliegues_sin_converger": 0.0
+  },
+  "con log1p, mes one-hot": {
+   "pr_auc": 0.812,
+   "desvio": 0.023,
+   "pr_auc_con_10_faltantes": 0.784,
+   "pliegues_sin_converger": 0.0
+  },
+  "con log1p, mes one-hot, media": {
+   "pr_auc": 0.812,
+   "desvio": 0.023,
+   "pr_auc_con_10_faltantes": 0.779,
+   "pliegues_sin_converger": 0.0
+  }
+ },
+ "box_tidwell": {
+  "temperatura_max": {
+   "mejora_original": 0.57,
+   "mejora_log1p": -0.03
+  },
+  "humedad_min": {
+   "mejora_original": 0.19,
+   "mejora_log1p": 0.05
+  },
+  "precipitacion": {
+   "mejora_original": 1.44,
+   "mejora_log1p": 0.13
+  },
+  "viento_max": {
+   "mejora_original": 0.14,
+   "mejora_log1p": 0.13
+  },
+  "deficit_vapor": {
+   "mejora_original": 0.49,
+   "mejora_log1p": 0.11
+  },
+  "humedad_suelo": {
+   "mejora_original": 0.81,
+   "mejora_log1p": 0.65
+  },
+  "dias_sin_lluvia": {
+   "mejora_original": 0.83,
+   "mejora_log1p": 2.48
+  },
+  "lluvia_7d": {
+   "mejora_original": 0.02,
+   "mejora_log1p": 0.96
+  },
+  "focos_hoy": {
+   "mejora_original": 1.33,
+   "mejora_log1p": 0.08
+  },
+  "focos_vecinos": {
+   "mejora_original": 1.07,
+   "mejora_log1p": 0.18
+  },
+  "focos_ayer": {
+   "mejora_original": 0.8,
+   "mejora_log1p": 0.01
+  },
+  "focos_7d": {
+   "mejora_original": 1.12,
+   "mejora_log1p": 0.0
+  },
+  "vecinos_7d": {
+   "mejora_original": 0.39,
+   "mejora_log1p": 0.25
+  },
+  "dias_sin_foco": {
+   "mejora_original": 0.73,
+   "mejora_log1p": 0.03
+  },
+  "viirs_hoy": {
+   "mejora_original": 3.51,
+   "mejora_log1p": 0.34
+  },
+  "viirs_frp": {
+   "mejora_original": 1.45,
+   "mejora_log1p": 0.28
+  },
+  "dias_sin_viirs": {
+   "mejora_original": 4.54,
+   "mejora_log1p": 0.19
+  },
+  "terra_noche": {
+   "mejora_original": 1.34,
+   "mejora_log1p": 1.02
+  }
+ },
+ "vif": {
+  "deficit_vapor": 22.64,
+  "viirs_hoy": 20.1,
+  "viirs_frp": 17.88,
+  "humedad_min": 10.86,
+  "temperatura_max": 7.72,
+  "focos_7d": 4.42,
+  "vecinos_7d": 3.29,
+  "lluvia_7d": 3.25,
+  "dias_sin_foco": 3.0,
+  "dias_sin_lluvia": 2.93,
+  "focos_hoy": 2.56,
+  "humedad_suelo": 2.55,
+  "focos_vecinos": 2.48,
+  "dias_sin_viirs": 2.08,
+  "precipitacion": 2.02,
+  "focos_ayer": 1.96,
+  "terra_noche": 1.59,
+  "latitud": 1.49,
+  "longitud": 1.36,
+  "mes": 1.35,
+  "viento_max": 1.23
+ },
+ "sin_redundantes": {
+  "modelo completo": 0.812,
+  "sin deficit_vapor": 0.81,
+  "sin viirs_hoy": 0.812,
+  "sin viirs_frp": 0.811,
+  "sin humedad_min": 0.809,
+  "sin temperatura_max": 0.808
+ },
+ "eventos_por_variable": {
+  "positivos": 17065,
+  "coeficientes": 32,
+  "eventos_por_coeficiente": 533
+ },
+ "tasa_base": {
+  "entrenamiento": 0.272,
+  "prueba": 0.168
+ },
+ "logistica_mejor": {
+  "modelo__C": 0.1,
+  "modelo__class_weight": null,
+  "modelo__l1_ratio": 1.0
+ },
+ "logistica_balanceo": {
+  "balanced": {
+   "C": 0.1,
+   "l1_ratio": 1.0,
+   "pr_auc": 0.812,
+   "brier": 0.124
+  },
+  "ninguno": {
+   "C": 0.1,
+   "l1_ratio": 1.0,
+   "pr_auc": 0.812,
+   "brier": 0.104
+  }
+ },
+ "logistica_cv": {
+  "pr_auc": 0.812,
+  "desvio_pr_auc": 0.022,
+  "roc_auc": 0.903,
+  "brier": 0.104,
+  "pr_auc_entrenamiento": 0.816,
+  "segundos_por_ajuste": 1.887
+ },
+ "logistica_coeficientes": {
+  "deficit_vapor": {
+   "coef": -0.98,
+   "odds_ratio": 0.37
+  },
+  "dias_sin_viirs": {
+   "coef": -0.96,
+   "odds_ratio": 0.38
+  },
+  "temperatura_max": {
+   "coef": 0.92,
+   "odds_ratio": 2.51
+  },
+  "terra_noche": {
+   "coef": 0.89,
+   "odds_ratio": 2.44
+  },
+  "humedad_min": {
+   "coef": -0.82,
+   "odds_ratio": 0.44
+  },
+  "precipitacion": {
+   "coef": -0.42,
+   "odds_ratio": 0.66
+  },
+  "viirs_frp": {
+   "coef": 0.38,
+   "odds_ratio": 1.47
+  },
+  "longitud": {
+   "coef": -0.29,
+   "odds_ratio": 0.75
+  },
+  "dias_sin_foco": {
+   "coef": -0.25,
+   "odds_ratio": 0.78
+  },
+  "viirs_hoy": {
+   "coef": 0.23,
+   "odds_ratio": 1.26
+  },
+  "lluvia_7d": {
+   "coef": 0.17,
+   "odds_ratio": 1.18
+  },
+  "focos_7d": {
+   "coef": 0.15,
+   "odds_ratio": 1.16
+  },
+  "focos_vecinos": {
+   "coef": 0.11,
+   "odds_ratio": 1.12
+  },
+  "vecinos_7d": {
+   "coef": 0.11,
+   "odds_ratio": 1.12
+  },
+  "dias_sin_lluvia": {
+   "coef": 0.09,
+   "odds_ratio": 1.09
+  },
+  "focos_hoy": {
+   "coef": 0.09,
+   "odds_ratio": 1.09
+  },
+  "latitud": {
+   "coef": -0.03,
+   "odds_ratio": 0.97
+  },
+  "humedad_suelo": {
+   "coef": 0.02,
+   "odds_ratio": 1.02
+  },
+  "viento_max": {
+   "coef": -0.02,
+   "odds_ratio": 0.98
+  },
+  "focos_ayer": {
+   "coef": 0.01,
+   "odds_ratio": 1.01
+  }
+ },
+ "logistica_meses": {
+  "1": -0.06,
+  "2": -0.06,
+  "3": -0.01,
+  "4": 0.19,
+  "5": 0.27,
+  "6": 0.3,
+  "7": -0.08,
+  "8": -0.09,
+  "9": -0.17,
+  "10": -0.12,
+  "11": -0.05,
+  "12": -0.12
+ },
+ "logistica_prueba": {
+  "pr_auc": 0.739,
+  "roc_auc": 0.902,
+  "brier": 0.078
+ },
+ "logistica_residuos": {
+  "por_tramo": {
+   "0": -0.002,
+   "1 a 5": 0.007,
+   "6 a 20": 0.002,
+   "21 a 100": -0.009,
+   "más de 100": -0.013
+  },
+  "max_mes": 0.003,
+  "autocorrelacion_1": -0.01
+ },
+ "knn_mejor": {
+  "modelo__n_neighbors": 151,
+  "modelo__weights": "distance"
+ },
+ "knn_curva": {
+  "5": {
+   "validacion": 0.711,
+   "entrenamiento": 0.861
+  },
+  "15": {
+   "validacion": 0.778,
+   "entrenamiento": 0.839
+  },
+  "51": {
+   "validacion": 0.803,
+   "entrenamiento": 0.827
+  },
+  "151": {
+   "validacion": 0.809,
+   "entrenamiento": 0.82
+  },
+  "301": {
+   "validacion": 0.808,
+   "entrenamiento": 0.816
+  }
+ },
+ "svm_tamanios": {
+  "1500": {
+   "segundos_ajuste": 0.181,
+   "vectores_soporte": 633.0,
+   "pr_auc_2024": 0.801
+  },
+  "3000": {
+   "segundos_ajuste": 0.573,
+   "vectores_soporte": 1108.0,
+   "pr_auc_2024": 0.793
+  },
+  "6000": {
+   "segundos_ajuste": 2.136,
+   "vectores_soporte": 2220.0,
+   "pr_auc_2024": 0.801
+  },
+  "12000": {
+   "segundos_ajuste": 10.256,
+   "vectores_soporte": 4278.0,
+   "pr_auc_2024": 0.807
+  }
+ },
+ "svm_mejor": {
+  "C": 1.0,
+  "gamma": 0.01
+ },
+ "svm_complejidad": {
+  "0.1": {
+   "vectores_soporte": 2304.0,
+   "segundos_ajuste": 1.869,
+   "segundos_prediccion": 10.387,
+   "pr_auc_2024": 0.83
+  },
+  "1.0": {
+   "vectores_soporte": 2066.0,
+   "segundos_ajuste": 2.325,
+   "segundos_prediccion": 9.882,
+   "pr_auc_2024": 0.834
+  },
+  "10.0": {
+   "vectores_soporte": 2010.0,
+   "segundos_ajuste": 2.763,
+   "segundos_prediccion": 8.415,
+   "pr_auc_2024": 0.823
+  }
+ },
+ "svm_cv": {
+  "pr_auc": 0.799,
+  "desvio_pr_auc": 0.021,
+  "roc_auc": 0.882,
+  "brier": 0.109,
+  "pr_auc_entrenamiento": 0.818,
+  "segundos_por_ajuste": 5.09
+ },
+ "no_lineales_vs_lineal": {
+  "logística": {
+   "pr_auc": 0.812,
+   "desvio_pr_auc": 0.022,
+   "roc_auc": 0.903,
+   "brier": 0.104,
+   "pr_auc_entrenamiento": 0.816,
+   "segundos_por_ajuste": 1.887
+  },
+  "KNN": {
+   "pr_auc": 0.811,
+   "desvio_pr_auc": 0.024,
+   "roc_auc": 0.904,
+   "brier": 0.104,
+   "pr_auc_entrenamiento": 1.0,
+   "segundos_por_ajuste": 0.417
+  },
+  "SVM": {
+   "pr_auc": 0.799,
+   "desvio_pr_auc": 0.021,
+   "roc_auc": 0.882,
+   "brier": 0.109,
+   "pr_auc_entrenamiento": 0.818,
+   "segundos_por_ajuste": 5.09
+  }
+ },
+ "arbol": {
+  "mejor_profundidad": 8,
+  "pr_auc": 0.79,
+  "desvio_pr_auc": 0.023,
+  "roc_auc": 0.896,
+  "brier": 0.107,
+  "pr_auc_entrenamiento": 0.823,
+  "segundos_por_ajuste": 1.473
+ },
+ "bosque_efecto": {
+  "n_estimators=25": {
+   "pr_auc": 0.818,
+   "entrenamiento": 0.954
+  },
+  "n_estimators=50": {
+   "pr_auc": 0.822,
+   "entrenamiento": 0.957
+  },
+  "n_estimators=100": {
+   "pr_auc": 0.824,
+   "entrenamiento": 0.958
+  },
+  "n_estimators=200": {
+   "pr_auc": 0.824,
+   "entrenamiento": 0.959
+  },
+  "n_estimators=400": {
+   "pr_auc": 0.825,
+   "entrenamiento": 0.959
+  },
+  "max_depth=4": {
+   "pr_auc": 0.8,
+   "entrenamiento": 0.806
+  },
+  "max_depth=8": {
+   "pr_auc": 0.817,
+   "entrenamiento": 0.841
+  },
+  "max_depth=12": {
+   "pr_auc": 0.823,
+   "entrenamiento": 0.892
+  },
+  "max_depth=16": {
+   "pr_auc": 0.825,
+   "entrenamiento": 0.936
+  },
+  "max_depth=None": {
+   "pr_auc": 0.824,
+   "entrenamiento": 0.959
+  }
+ },
+ "bosque_mejor": {
+  "min_samples_leaf": 20,
+  "max_features": "sqrt",
+  "max_depth": null,
+  "class_weight": null
+ },
+ "bosque_cv": {
+  "pr_auc": 0.823,
+  "desvio_pr_auc": 0.02,
+  "roc_auc": 0.91,
+  "brier": 0.101,
+  "pr_auc_entrenamiento": 0.878,
+  "segundos_por_ajuste": 6.374
+ },
+ "importancias": {
+  "terra_noche": {
+   "mdi": 0.079,
+   "permutacion": 0.057
+  },
+  "dias_sin_viirs": {
+   "mdi": 0.155,
+   "permutacion": 0.016
+  },
+  "viirs_frp": {
+   "mdi": 0.161,
+   "permutacion": 0.014
+  },
+  "deficit_vapor": {
+   "mdi": 0.041,
+   "permutacion": 0.009
+  },
+  "viirs_hoy": {
+   "mdi": 0.148,
+   "permutacion": 0.008
+  },
+  "precipitacion": {
+   "mdi": 0.026,
+   "permutacion": 0.007
+  },
+  "longitud": {
+   "mdi": 0.018,
+   "permutacion": 0.005
+  },
+  "dias_sin_foco": {
+   "mdi": 0.084,
+   "permutacion": 0.005
+  },
+  "focos_7d": {
+   "mdi": 0.062,
+   "permutacion": 0.004
+  },
+  "temperatura_max": {
+   "mdi": 0.021,
+   "permutacion": 0.003
+  },
+  "latitud": {
+   "mdi": 0.014,
+   "permutacion": 0.003
+  },
+  "dias_sin_lluvia": {
+   "mdi": 0.016,
+   "permutacion": 0.002
+  },
+  "humedad_suelo": {
+   "mdi": 0.02,
+   "permutacion": 0.002
+  },
+  "humedad_min": {
+   "mdi": 0.028,
+   "permutacion": 0.002
+  },
+  "vecinos_7d": {
+   "mdi": 0.041,
+   "permutacion": 0.002
+  },
+  "focos_vecinos": {
+   "mdi": 0.013,
+   "permutacion": 0.001
+  },
+  "lluvia_7d": {
+   "mdi": 0.014,
+   "permutacion": 0.001
+  },
+  "mes": {
+   "mdi": 0.009,
+   "permutacion": 0.001
+  },
+  "viento_max": {
+   "mdi": 0.012,
+   "permutacion": 0.0
+  },
+  "focos_hoy": {
+   "mdi": 0.029,
+   "permutacion": 0.0
+  },
+  "focos_ayer": {
+   "mdi": 0.009,
+   "permutacion": 0.0
+  }
+ },
+ "redundancia": {
+  "temperatura_max y deficit_vapor": {
+   "caida_conjunta": 0.019,
+   "suma_individual": 0.012
+  },
+  "humedad_min y precipitacion": {
+   "caida_conjunta": 0.013,
+   "suma_individual": 0.009
+  },
+  "humedad_min y deficit_vapor": {
+   "caida_conjunta": 0.016,
+   "suma_individual": 0.011
+  },
+  "dias_sin_lluvia y lluvia_7d": {
+   "caida_conjunta": 0.004,
+   "suma_individual": 0.003
+  },
+  "focos_7d y dias_sin_foco": {
+   "caida_conjunta": 0.019,
+   "suma_individual": 0.009
+  },
+  "dias_sin_foco y dias_sin_viirs": {
+   "caida_conjunta": 0.038,
+   "suma_individual": 0.021
+  },
+  "viirs_hoy y viirs_frp": {
+   "caida_conjunta": 0.075,
+   "suma_individual": 0.022
+  },
+  "viirs_hoy y dias_sin_viirs": {
+   "caida_conjunta": 0.057,
+   "suma_individual": 0.024
+  },
+  "viirs_frp y dias_sin_viirs": {
+   "caida_conjunta": 0.072,
+   "suma_individual": 0.03
+  }
+ },
+ "reduccion": {
+  "3": 0.758,
+  "5": 0.794,
+  "7": 0.809,
+  "9": 0.817,
+  "11": 0.821
+ },
+ "curvas_boosting": {
+  "0.03": {
+   "hgb_mejor_iteracion": 205,
+   "hgb_minimo": 0.3224,
+   "xgb_mejor_iteracion": 297,
+   "xgb_minimo": 0.3232,
+   "ada_mejor_iteracion": 22,
+   "ada_minimo": 0.3844
+  },
+  "0.1": {
+   "hgb_mejor_iteracion": 62,
+   "hgb_minimo": 0.323,
+   "xgb_mejor_iteracion": 87,
+   "xgb_minimo": 0.3231,
+   "ada_mejor_iteracion": 8,
+   "ada_minimo": 0.3824
+  },
+  "0.3": {
+   "hgb_mejor_iteracion": 16,
+   "hgb_minimo": 0.3251,
+   "xgb_mejor_iteracion": 21,
+   "xgb_minimo": 0.3269,
+   "ada_mejor_iteracion": 3,
+   "ada_minimo": 0.4094
+  }
+ },
+ "hist_gradient_boosting_mejor": {
+  "min_samples_leaf": 100,
+  "max_leaf_nodes": 31,
+  "max_iter": 200,
+  "learning_rate": 0.03,
+  "l2_regularization": 10
+ },
+ "xgboost_mejor": {
+  "subsample": 0.7,
+  "reg_lambda": 20,
+  "n_estimators": 200,
+  "min_child_weight": 1,
+  "max_depth": 6,
+  "learning_rate": 0.05,
+  "colsample_bytree": 0.7
+ },
+ "adaboost_mejor": {
+  "n_estimators": 400,
+  "learning_rate": 1.0,
+  "estimator__max_depth": 2
+ },
+ "variantes_boosting": {
+  "hist_gradient_boosting": {
+   "pr_auc": 0.83,
+   "desvio": 0.02,
+   "roc_auc": 0.914,
+   "brier": 0.098,
+   "pr_auc_entrenamiento": 0.854,
+   "segundos_por_ajuste": 3.371,
+   "segundos_busqueda": 385.716
+  },
+  "xgboost": {
+   "pr_auc": 0.831,
+   "desvio": 0.019,
+   "roc_auc": 0.914,
+   "brier": 0.098,
+   "pr_auc_entrenamiento": 0.862,
+   "segundos_por_ajuste": 1.936,
+   "segundos_busqueda": 156.455
+  },
+  "adaboost": {
+   "pr_auc": 0.818,
+   "desvio": 0.023,
+   "roc_auc": 0.908,
+   "brier": 0.181,
+   "pr_auc_entrenamiento": 0.829,
+   "segundos_por_ajuste": 202.969,
+   "segundos_busqueda": 594.015
+  }
+ },
+ "impacto_hiperparametros": {
+  "subsample=0.7": 0.83,
+  "subsample=1.0": 0.828,
+  "reg_lambda=1.0": 0.828,
+  "reg_lambda=5.0": 0.829,
+  "reg_lambda=20.0": 0.83,
+  "n_estimators=100.0": 0.828,
+  "n_estimators=200.0": 0.83,
+  "n_estimators=400.0": 0.829,
+  "min_child_weight=1.0": 0.83,
+  "min_child_weight=5.0": 0.83,
+  "min_child_weight=20.0": 0.828,
+  "max_depth=3.0": 0.828,
+  "max_depth=4.0": 0.829,
+  "max_depth=6.0": 0.829,
+  "learning_rate=0.03": 0.829,
+  "learning_rate=0.05": 0.83,
+  "learning_rate=0.1": 0.828,
+  "colsample_bytree=0.7": 0.83,
+  "colsample_bytree=1.0": 0.829
+ },
+ "bagging_vs_boosting": {
+  "variante": "xgboost",
+  "p_t_pareada": 0.018,
+  "diferencia_oof": 0.007,
+  "intervalo_95": [
+   0.006,
+   0.009
+  ],
+  "desvio_bosque": 0.02,
+  "desvio_boosting": 0.019
+ },
+ "escenarios": {
+  "estación seca": {
+   "filas": 26316.0,
+   "tasa_positivos": 0.389,
+   "Random Forest": 0.88,
+   "xgboost": 0.885,
+   "AdaBoost": 0.873
+  },
+  "estación lluviosa": {
+   "filas": 36507.0,
+   "tasa_positivos": 0.187,
+   "Random Forest": 0.726,
+   "xgboost": 0.736,
+   "AdaBoost": 0.719
+  },
+  "con focos el día anterior": {
+   "filas": 21356.0,
+   "tasa_positivos": 0.483,
+   "Random Forest": 0.902,
+   "xgboost": 0.906,
+   "AdaBoost": 0.896
+  },
+  "sin focos el día anterior": {
+   "filas": 41467.0,
+   "tasa_positivos": 0.163,
+   "Random Forest": 0.666,
+   "xgboost": 0.679,
+   "AdaBoost": 0.657
+  }
+ },
+ "comparacion": {
+  "XGBoost": {
+   "cv_pr_auc": 0.831,
+   "cv_desvio": 0.019,
+   "cv_roc_auc": 0.914,
+   "cv_brier": 0.098,
+   "pr_auc_entrenamiento": 0.862,
+   "prueba_pr_auc": 0.759,
+   "ic_bajo": 0.72,
+   "ic_alto": 0.789,
+   "prueba_roc_auc": 0.916,
+   "prueba_brier": 0.075,
+   "comprobacion_pr_auc": 0.745,
+   "segundos_ajuste": 2.17,
+   "latencia_ms": 9.73,
+   "tamano_kb": 802
+  },
+  "HistGradientBoosting": {
+   "cv_pr_auc": 0.83,
+   "cv_desvio": 0.02,
+   "cv_roc_auc": 0.914,
+   "cv_brier": 0.098,
+   "pr_auc_entrenamiento": 0.854,
+   "prueba_pr_auc": 0.756,
+   "ic_bajo": 0.718,
+   "ic_alto": 0.787,
+   "prueba_roc_auc": 0.915,
+   "prueba_brier": 0.076,
+   "comprobacion_pr_auc": 0.744,
+   "segundos_ajuste": 3.05,
+   "latencia_ms": 34.15,
+   "tamano_kb": 739
+  },
+  "Random Forest": {
+   "cv_pr_auc": 0.823,
+   "cv_desvio": 0.02,
+   "cv_roc_auc": 0.91,
+   "cv_brier": 0.101,
+   "pr_auc_entrenamiento": 0.878,
+   "prueba_pr_auc": 0.749,
+   "ic_bajo": 0.71,
+   "ic_alto": 0.78,
+   "prueba_roc_auc": 0.911,
+   "prueba_brier": 0.077,
+   "comprobacion_pr_auc": 0.741,
+   "segundos_ajuste": 7.79,
+   "latencia_ms": 100.4,
+   "tamano_kb": 53588
+  },
+  "AdaBoost": {
+   "cv_pr_auc": 0.818,
+   "cv_desvio": 0.023,
+   "cv_roc_auc": 0.908,
+   "cv_brier": 0.181,
+   "pr_auc_entrenamiento": 0.829,
+   "prueba_pr_auc": 0.747,
+   "ic_bajo": 0.707,
+   "ic_alto": 0.777,
+   "prueba_roc_auc": 0.91,
+   "prueba_brier": 0.171,
+   "comprobacion_pr_auc": 0.732,
+   "segundos_ajuste": 74.88,
+   "latencia_ms": 43.03,
+   "tamano_kb": 377
+  },
+  "Regresión logística": {
+   "cv_pr_auc": 0.812,
+   "cv_desvio": 0.022,
+   "cv_roc_auc": 0.903,
+   "cv_brier": 0.104,
+   "pr_auc_entrenamiento": 0.816,
+   "prueba_pr_auc": 0.739,
+   "ic_bajo": 0.7,
+   "ic_alto": 0.77,
+   "prueba_roc_auc": 0.902,
+   "prueba_brier": 0.078,
+   "comprobacion_pr_auc": 0.728,
+   "segundos_ajuste": 2.58,
+   "latencia_ms": 12.07,
+   "tamano_kb": 7
+  },
+  "KNN": {
+   "cv_pr_auc": 0.811,
+   "cv_desvio": 0.024,
+   "cv_roc_auc": 0.904,
+   "cv_brier": 0.104,
+   "pr_auc_entrenamiento": 1.0,
+   "prueba_pr_auc": 0.736,
+   "ic_bajo": 0.697,
+   "ic_alto": 0.769,
+   "prueba_roc_auc": 0.904,
+   "prueba_brier": 0.079,
+   "comprobacion_pr_auc": 0.724,
+   "segundos_ajuste": 0.41,
+   "latencia_ms": 36.64,
+   "tamano_kb": 16203
+  },
+  "SVM": {
+   "cv_pr_auc": 0.799,
+   "cv_desvio": 0.021,
+   "cv_roc_auc": 0.882,
+   "cv_brier": 0.109,
+   "pr_auc_entrenamiento": 0.818,
+   "prueba_pr_auc": 0.716,
+   "ic_bajo": 0.676,
+   "ic_alto": 0.749,
+   "prueba_roc_auc": 0.864,
+   "prueba_brier": 0.083,
+   "comprobacion_pr_auc": 0.71,
+   "segundos_ajuste": 4.75,
+   "latencia_ms": 37.41,
+   "tamano_kb": 1131
+  },
+  "Árbol de decisión": {
+   "cv_pr_auc": 0.79,
+   "cv_desvio": 0.023,
+   "cv_roc_auc": 0.896,
+   "cv_brier": 0.107,
+   "pr_auc_entrenamiento": 0.823,
+   "prueba_pr_auc": 0.699,
+   "ic_bajo": 0.657,
+   "ic_alto": 0.733,
+   "prueba_roc_auc": 0.895,
+   "prueba_brier": 0.082,
+   "comprobacion_pr_auc": 0.689,
+   "segundos_ajuste": 0.95,
+   "latencia_ms": 3.36,
+   "tamano_kb": 32
+  },
+  "Línea base: persistencia": {
+   "prueba_pr_auc": 0.455,
+   "ic_bajo": 0.413,
+   "ic_alto": 0.492,
+   "prueba_roc_auc": 0.794,
+   "prueba_brier": 0.104,
+   "comprobacion_pr_auc": 0.459
+  },
+  "Línea base: climatologia": {
+   "prueba_pr_auc": 0.315,
+   "ic_bajo": 0.273,
+   "ic_alto": 0.362,
+   "prueba_roc_auc": 0.74,
+   "prueba_brier": 0.136,
+   "comprobacion_pr_auc": 0.295
+  }
+ },
+ "curvas_aprendizaje": {
+  "logistica": {
+   "4712": {
+    "entrenamiento": 0.82,
+    "validacion": 0.809
+   },
+   "11782": {
+    "entrenamiento": 0.818,
+    "validacion": 0.811
+   },
+   "23564": {
+    "entrenamiento": 0.816,
+    "validacion": 0.811
+   },
+   "47128": {
+    "entrenamiento": 0.816,
+    "validacion": 0.812
+   }
+  },
+  "random_forest": {
+   "4712": {
+    "entrenamiento": 0.868,
+    "validacion": 0.809
+   },
+   "11782": {
+    "entrenamiento": 0.873,
+    "validacion": 0.815
+   },
+   "23564": {
+    "entrenamiento": 0.875,
+    "validacion": 0.819
+   },
+   "47128": {
+    "entrenamiento": 0.878,
+    "validacion": 0.823
+   }
+  },
+  "xgboost": {
+   "4712": {
+    "entrenamiento": 0.917,
+    "validacion": 0.818
+   },
+   "11782": {
+    "entrenamiento": 0.89,
+    "validacion": 0.825
+   },
+   "23564": {
+    "entrenamiento": 0.873,
+    "validacion": 0.828
+   },
+   "47128": {
+    "entrenamiento": 0.862,
+    "validacion": 0.831
+   }
+  }
+ },
+ "correcciones": {
+  "configuración elegida": {
+   "pr_auc": 0.831,
+   "desvio_pr_auc": 0.019,
+   "pr_auc_entrenamiento": 0.862,
+   "brier": 0.098,
+   "distancia": 0.031
+  },
+  "árboles poco profundos (2)": {
+   "pr_auc": 0.821,
+   "desvio_pr_auc": 0.021,
+   "pr_auc_entrenamiento": 0.828,
+   "brier": 0.101,
+   "distancia": 0.007
+  },
+  "árboles profundos (10)": {
+   "pr_auc": 0.83,
+   "desvio_pr_auc": 0.019,
+   "pr_auc_entrenamiento": 0.909,
+   "brier": 0.098,
+   "distancia": 0.079
+  },
+  "regularización L2 mínima (0)": {
+   "pr_auc": 0.83,
+   "desvio_pr_auc": 0.02,
+   "pr_auc_entrenamiento": 0.878,
+   "brier": 0.098,
+   "distancia": 0.049
+  },
+  "regularización L2 fuerte (100)": {
+   "pr_auc": 0.83,
+   "desvio_pr_auc": 0.019,
+   "pr_auc_entrenamiento": 0.85,
+   "brier": 0.098,
+   "distancia": 0.021
+  },
+  "mitad de árboles": {
+   "pr_auc": 0.828,
+   "desvio_pr_auc": 0.02,
+   "pr_auc_entrenamiento": 0.847,
+   "brier": 0.099,
+   "distancia": 0.019
+  },
+  "el doble de árboles": {
+   "pr_auc": 0.831,
+   "desvio_pr_auc": 0.019,
+   "pr_auc_entrenamiento": 0.884,
+   "brier": 0.098,
+   "distancia": 0.054
+  },
+  "tasa de aprendizaje 0,3": {
+   "pr_auc": 0.816,
+   "desvio_pr_auc": 0.019,
+   "pr_auc_entrenamiento": 0.935,
+   "brier": 0.103,
+   "distancia": 0.118
+  }
+ },
+ "seleccion": {
+  "primero": "XGBoost",
+  "segundo": "HistGradientBoosting",
+  "empate": false,
+  "elegido": "XGBoost",
+  "diferencia_prueba": 0.002,
+  "intervalo_diferencia": [
+   0.0,
+   0.005
+  ],
+  "proporcion_a_favor": 98.2
+ },
+ "calibracion": {
+  "media_predicha_prueba": 0.187,
+  "tasa_observada_prueba": 0.168,
+  "media_predicha_validacion": 0.271,
+  "tasa_observada_validacion": 0.272,
+  "error_calibracion": {
+   "validación 2021-2024": 0.3,
+   "prueba 2025": 1.9,
+   "comprobación 2025": 1.6
+  },
+  "calibracion_0_100": {
+   "validación 2021-2024": 99.7,
+   "prueba 2025": 98.1,
+   "comprobación 2025": 98.4
+  }
+ },
+ "umbrales": {
+  "medio": 0.3,
+  "alto": 0.38
+ },
+ "efecto_umbrales": {
+  "bajo": {
+   "zona_dias": 12389.0,
+   "porcentaje_de_los_focos": 25.1,
+   "porcentaje_con_foco": 5.4
+  },
+  "medio": {
+   "zona_dias": 629.0,
+   "porcentaje_de_los_focos": 6.8,
+   "porcentaje_con_foco": 28.5
+  },
+  "alto": {
+   "zona_dias": 2677.0,
+   "porcentaje_de_los_focos": 68.1,
+   "porcentaje_con_foco": 67.2
+  }
+ },
+ "zonas_alto_por_dia": 7.3,
+ "modelo_publicado": {
+  "version": "foco24-5",
+  "algoritmo": "XGBoost",
+  "filas": 78518
+ },
+ "viirs_por_anio": {
+  "2020": 56355,
+  "2021": 289509,
+  "2022": 263830,
+  "2023": 234212,
+  "2024": 928039,
+  "2025": 111214,
+  "2026": 75
+ },
+ "sensores": {
+  "aqua_ve_de_viirs": 33.6,
+  "viirs_ve_de_aqua": 90.8,
+  "frp_mediana_vistos_por_aqua": 109.7,
+  "frp_mediana_no_vistos_por_aqua": 13.1
+ },
+ "terra_noche_por_anio": {
+  "2020": 3493,
+  "2021": 18151,
+  "2022": 18640,
+  "2023": 19138,
+  "2024": 62991,
+  "2025": 9506,
+  "2026": 13
+ },
+ "donde_falla": {
+  "foco VIIRS en la zona": {
+   "zona_dias": 2652.0,
+   "porcentaje_de_los_focos": 59.4,
+   "porcentaje_con_foco": 59.2,
+   "captados_en_alto": 91.6,
+   "aciertos_en_alto": 72.4,
+   "pr_auc": 0.897
+  },
+  "focos del INPE solo en vecinas": {
+   "zona_dias": 1930.0,
+   "porcentaje_de_los_focos": 13.7,
+   "porcentaje_con_foco": 18.8,
+   "captados_en_alto": 50.7,
+   "aciertos_en_alto": 58.4,
+   "pr_auc": 0.584
+  },
+  "sin focos": {
+   "zona_dias": 11113.0,
+   "porcentaje_de_los_focos": 26.9,
+   "porcentaje_con_foco": 6.4,
+   "captados_en_alto": 25.1,
+   "aciertos_en_alto": 47.5,
+   "pr_auc": 0.365
+  }
+ },
+ "alerta": {
+  "validación 2021-2024": {
+   "precision": 73.3,
+   "sensibilidad": 74.2,
+   "f1": 73.8,
+   "especificidad": 89.9,
+   "exactitud": 85.7,
+   "porcentaje_con_foco": 27.2
+  },
+  "prueba 2025": {
+   "precision": 67.2,
+   "sensibilidad": 68.1,
+   "f1": 67.7,
+   "especificidad": 93.3,
+   "exactitud": 89.0,
+   "porcentaje_con_foco": 16.8
+  },
+  "comprobación 2025": {
+   "precision": 67.1,
+   "sensibilidad": 66.9,
+   "f1": 67.0,
+   "especificidad": 93.3,
+   "exactitud": 88.8,
+   "porcentaje_con_foco": 16.9
+  }
+ },
+ "supuestos_otros_modelos": {
+  "KNN, 51 vecinos": {
+   "solo_imputacion": 0.743,
+   "preprocesamiento_lineal": 0.798,
+   "diferencia": 0.056
+  },
+  "SVM con núcleo radial": {
+   "solo_imputacion": 0.735,
+   "preprocesamiento_lineal": 0.777,
+   "diferencia": 0.042
+  },
+  "HistGradientBoosting": {
+   "solo_imputacion": 0.828,
+   "preprocesamiento_lineal": 0.827,
+   "diferencia": -0.001
+  }
+ }
+}
