@@ -64,7 +64,7 @@ def ejecutar(servicio: str, intervalo: tuple[float, float], escenario: Escenario
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Proveedor de Foco 24: datos reales o generador sintético")
+    parser = argparse.ArgumentParser(description="Proveedor de Foco24: datos reales o generador sintético")
     fuente = variable_de_entorno("FOCO24_FUENTE") or "real"
     parser.add_argument("--fuente", choices=("real", "sintetica"), default=fuente)
     parser.add_argument("--servicio", default="http://127.0.0.1:8000")

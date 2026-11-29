@@ -20,7 +20,7 @@ LATIDO_SEGUNDOS = 15
 
 def crear_app(procesador: Procesador, almacen: Almacen, difusor: Difusor,
               zonas: list[dict], ficha: dict) -> FastAPI:
-    app = FastAPI(title="Foco 24")
+    app = FastAPI(title="Foco24")
     app.include_router(crear_consultas(almacen))
     app.include_router(crear_rutas_fuentes(Fuentes()))
     app.include_router(crear_rutas_generador())

@@ -27,7 +27,7 @@ def construir():
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Servicio de predicción de Foco 24")
+    parser = argparse.ArgumentParser(description="Servicio de predicción de Foco24")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--puerto", type=int, default=8000)
     argumentos = parser.parse_args()

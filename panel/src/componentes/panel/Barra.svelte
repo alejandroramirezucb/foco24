@@ -15,7 +15,7 @@
 </script>
 
 <header class="barra">
-  <h1 class="marca">Foco 24</h1>
+  <h1 class="marca">Foco24</h1>
   <p class="lema">Probabilidad de fuego por zona para el día siguiente · Santa Cruz</p>
   <dl class="estado">
     <Dato etiqueta="Conexión"><EstadoConexion estado={panel.conexion} /></Dato>

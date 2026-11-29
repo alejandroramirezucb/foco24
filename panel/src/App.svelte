@@ -52,7 +52,7 @@
     {#if panel.error}
       <Vacio>No se pudo cargar el panel: {panel.error}. Revisa que el servicio esté corriendo con <Codigo>python -m servicio</Codigo>.</Vacio>
     {:else}
-      <Vacio>Cargando Foco 24…</Vacio>
+      <Vacio>Cargando Foco24…</Vacio>
     {/if}
   </div>
 {/if}
