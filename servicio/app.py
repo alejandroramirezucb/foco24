@@ -1,0 +1,60 @@
+import json
+from dataclasses import asdict
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
+
+from dominio.esquema import VARIABLES
+from dominio.rutas import PANEL
+from servicio.almacen import Almacen
+from servicio.consultas import crear_consultas
+from servicio.contrato import Registro
+from servicio.difusor import Difusor
+from servicio.fuentes import Fuentes, crear_rutas_fuentes
+from servicio.generador import crear_rutas_generador
+from servicio.procesador import Procesador, ZonaDesconocida
+
+LATIDO_SEGUNDOS = 15
+
+
+def crear_app(procesador: Procesador, almacen: Almacen, difusor: Difusor,
+              zonas: list[dict], ficha: dict) -> FastAPI:
+    app = FastAPI(title="Foco 24")
+    app.include_router(crear_consultas(almacen))
+    app.include_router(crear_rutas_fuentes(Fuentes()))
+    app.include_router(crear_rutas_generador())
+
+    @app.post("/api/registros", status_code=201)
+    def recibir(registro: Registro) -> dict:
+        try:
+            return procesador.procesar(registro)
+        except ZonaDesconocida as error:
+            raise HTTPException(status_code=422, detail=str(error)) from error
+
+    @app.get("/api/configuracion")
+    def configuracion() -> dict:
+        return {
+            "zonas": zonas,
+            "variables": [asdict(variable) for variable in VARIABLES],
+            "umbrales": ficha["umbrales"],
+            "modelo": ficha,
+        }
+
+    @app.get("/api/eventos")
+    async def eventos() -> StreamingResponse:
+        return StreamingResponse(_flujo(difusor), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache"})
+
+    if PANEL.exists():
+        app.mount("/", StaticFiles(directory=PANEL, html=True), name="panel")
+    return app
+
+
+async def _flujo(difusor: Difusor):
+    yield "retry: 2000\n\n"
+    async for evento in difusor.escuchar(LATIDO_SEGUNDOS):
+        if evento is None:
+            yield ": latido\n\n"
+        else:
+            yield f"id: {evento['id']}\ndata: {json.dumps(evento, ensure_ascii=False)}\n\n"
