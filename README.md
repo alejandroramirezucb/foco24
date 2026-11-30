@@ -33,14 +33,15 @@ flowchart LR
     S --> M[(modelo joblib)]
     S --> D[(SQLite o Postgres)]
     S -- SSE /api/eventos --> W[panel Svelte]
+    P -- POST /api/focos --> S
     W -- PUT /api/generador --> S
 ```
 
 | Componente | Responsabilidad |
 |---|---|
-| `proveedor` | Consulta las fuentes, o genera datos sintéticos, y envía un registro por zona cada 4 a 10 s |
+| `proveedor` | Consulta cada fuente en segundo plano con su propio calendario y envía un registro por zona cada 4 a 10 s con la última respuesta de cada una, sin esperar a las demás |
 | `servicio` | Valida el esquema, predice, explica la predicción, vigila la deriva, guarda el historial y lo difunde por SSE |
-| `panel` | Mapa de riesgo, última predicción, historial filtrable, estado de las fuentes y control del generador |
+| `panel` | Mapa de Santa Cruz con el riesgo por zona y los focos de las últimas 24 h, última predicción, historial filtrable, estado de las fuentes y control del generador |
 
 ## Estructura del repositorio
 
@@ -60,7 +61,7 @@ foco24/
 │   └── pruebas/         Pruebas con Vitest
 ├── notebooks/           Siete notebooks, figuras y resultados.json
 ├── tests/               Pruebas con pytest
-├── herramientas/        Reconstrucción de las zonas desde el INPE
+├── herramientas/        Reconstrucción de las zonas desde el INPE y contorno del departamento
 ├── datos/zonas.json     Las 129 zonas; el resto de datos/ se genera y no se versiona
 ├── Dockerfile           Imagen con el panel compilado y los dos procesos
 ├── compose.yaml         Postgres, servicio y proveedor
@@ -151,6 +152,17 @@ python -m proveedor --fuente sintetica --escenario atipicos --proporcion 0.5
 
 El servicio conserva los últimos 200 000 registros, cerca de 300 MB.
 
+El proveedor consulta cada fuente en un hilo aparte y en paralelo, así que una fuente lenta no frena el envío de registros. Al arrancar espera una primera respuesta de todas, entre 30 y 50 s, y después cada registro usa la última respuesta de cada fuente.
+
+| Fuente | Consulta cada | Qué aporta |
+|---|---|---|
+| Open-Meteo | 3 h | Pronóstico y 60 días de clima de las 129 zonas |
+| INPE | 10 min | Focos de las últimas 24 h y 30 días de historia; también los puntos del mapa |
+| NASA FIRMS, VIIRS | 30 min | Focos y potencia de NOAA-20 de 31 días |
+| NASA FIRMS, MODIS | 30 min | Focos nocturnos de Terra |
+
+El contorno del mapa sale de los límites de provincias de [geoBoundaries](https://www.geoboundaries.org/) (BOL ADM2, dominio público). Para regenerarlo se descarga `geoBoundaries-BOL-ADM2_simplified.geojson` y se corre `python -m herramientas.contorno_santa_cruz <archivo>`, que escribe `panel/src/lib/santa_cruz.json`.
+
 ## API
 
 | Método y ruta | Uso |
@@ -163,6 +175,7 @@ El servicio conserva los últimos 200 000 registros, cerca de 300 MB.
 | `GET /api/configuracion` | Zonas, variables, umbrales y ficha del modelo |
 | `GET /api/estado` | Chequeo de salud |
 | `GET`, `POST /api/fuentes` | Estado de cada consulta a las fuentes |
+| `GET`, `POST /api/focos` | Focos del INPE de las últimas 24 h dentro de las zonas, para el mapa |
 | `GET`, `PUT /api/generador` | Calibración del generador sintético |
 
 ## Notebooks
