@@ -25,7 +25,9 @@ def crear_app(procesador: Procesador, almacen: Almacen, difusor: Difusor,
               zonas: list[dict], ficha: dict) -> FastAPI:
     app = FastAPI(title="Foco24")
     app.add_middleware(GZipMiddleware, minimum_size=COMPRIMIR_DESDE_BYTES)
-    app.include_router(crear_consultas(almacen))
+    zonas_de = {provincia: tuple(zona["id"] for zona in zonas if provincia in zona["provincias"])
+                for provincia in sorted({nombre for zona in zonas for nombre in zona["provincias"]})}
+    app.include_router(crear_consultas(almacen, zonas_de))
     app.include_router(crear_rutas_fuentes(Fuentes()))
     app.include_router(crear_rutas_generador())
     app.include_router(crear_rutas_focos())

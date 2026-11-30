@@ -21,7 +21,7 @@ def test_recientes_filtra_y_ordena_del_mas_nuevo(destino):
     almacen.guardar(evento("Z0911", "Chiquitos", "alto", 2))
     almacen.guardar(evento("Z0912", "Chiquitos", "alto", 3))
     assert [e["zona"] for e in almacen.recientes(10)] == ["Z0912", "Z0911", "Z0606"]
-    assert [e["zona"] for e in almacen.recientes(10, Filtro(provincia="Chiquitos", zona="Z0911"))] == ["Z0911"]
+    assert [e["zona"] for e in almacen.recientes(10, Filtro(zonas=("Z0606", "Z0911"), zona="Z0911"))] == ["Z0911"]
     assert len(almacen.recientes(10, Filtro(nivel="alto"))) == 2
     assert len(almacen.recientes(1)) == 1
 

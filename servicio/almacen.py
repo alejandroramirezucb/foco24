@@ -12,14 +12,22 @@ PODA_CADA = 500
 
 @dataclass(frozen=True)
 class Filtro:
-    provincia: str | None = None
+    zonas: tuple[str, ...] | None = None
     nivel: str | None = None
     zona: str | None = None
 
     def condicion(self, dialecto: Dialecto) -> tuple[str, list]:
-        activos = [(campo, valor) for campo, valor in vars(self).items() if valor]
-        clausulas = " AND ".join(f"{campo if campo == 'zona' else dialecto.campo(campo)} = ?" for campo, _ in activos)
-        return (f"WHERE {clausulas}" if clausulas else ""), [valor for _, valor in activos]
+        clausulas, valores = [], []
+        if self.zonas is not None:
+            clausulas.append(f"zona IN ({', '.join('?' * len(self.zonas))})" if self.zonas else "1 = 0")
+            valores.extend(self.zonas)
+        if self.nivel:
+            clausulas.append(f"{dialecto.campo('nivel')} = ?")
+            valores.append(self.nivel)
+        if self.zona:
+            clausulas.append("zona = ?")
+            valores.append(self.zona)
+        return (f"WHERE {' AND '.join(clausulas)}" if clausulas else ""), valores
 
 
 class Almacen:
