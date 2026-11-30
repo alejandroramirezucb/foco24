@@ -14,7 +14,7 @@
 <ul class="razones" aria-label="Variables que más movieron la probabilidad">
   {#each razones as razon (razon.variable)}
     <li class="razon">
-      <span>{razon.etiqueta} <Cifra tenue>{cifra(razon.valor, 2)}</Cifra> <span class="unidad">{unidad(razon.unidad, razon.valor)}</span></span>
+      <span>{razon.etiqueta} <span class="valor"><Cifra tenue>{cifra(razon.valor, 2)}</Cifra> <span class="unidad">{unidad(razon.unidad, razon.valor)}</span></span></span>
       <Cifra>{aporteTexto(razon.aporte)}</Cifra>
       <span class="barra">
         <BarraProgreso valor={Math.abs(razon.aporte) / maximo} tono={tono(razon.aporte)} minimo={0.04} />
@@ -26,6 +26,7 @@
 <style>
   .razones { display: grid; gap: 8px; }
   .razon { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-size: 14px; }
+  .valor { white-space: nowrap; }
   .unidad { color: var(--tenue); }
   .barra { grid-column: 1 / -1; }
 </style>
