@@ -161,7 +161,7 @@ El proveedor consulta cada fuente en un hilo aparte y en paralelo, así que una 
 | NASA FIRMS, VIIRS | 30 min | Focos y potencia de NOAA-20 de 31 días |
 | NASA FIRMS, MODIS | 30 min | Focos nocturnos de Terra |
 
-El contorno del mapa sale de los límites de provincias de [geoBoundaries](https://www.geoboundaries.org/) (BOL ADM2, dominio público). Para regenerarlo se descarga `geoBoundaries-BOL-ADM2_simplified.geojson` y se corre `python -m herramientas.contorno_santa_cruz <archivo>`, que escribe `panel/src/lib/santa_cruz.json`.
+El contorno del mapa sale de los límites de provincias de [geoBoundaries](https://www.geoboundaries.org/) (BOL ADM2, dominio público). Para regenerarlo se descarga `geoBoundaries-BOL-ADM2_simplified.geojson` y se corre `python -m herramientas.contorno_santa_cruz <archivo>`, que escribe `panel/src/lib/santa_cruz.json`. Con el mismo archivo, `python -m herramientas.provincias_oficiales <archivo>` asigna a cada zona de `datos/zonas.json` todas las provincias oficiales que cubren al menos el 5 % de su celda; la principal es la de más superficie.
 
 ## API
 
@@ -169,7 +169,7 @@ El contorno del mapa sale de los límites de provincias de [geoBoundaries](https
 |---|---|
 | `POST /api/registros` | Recibe un registro del proveedor, lo valida y devuelve la predicción |
 | `GET /api/eventos` | Flujo SSE de predicciones |
-| `GET /api/historial` | Últimos registros, con filtros `provincia`, `nivel` y `zona` |
+| `GET /api/historial` | Últimos registros, con filtros `provincia` (todas las zonas que la cubren), `nivel` y `zona` |
 | `GET /api/historial.csv` | Los mismos filtros, en CSV |
 | `GET /api/zonas/ultimas` | Última predicción de cada zona |
 | `GET /api/configuracion` | Zonas, variables, umbrales y ficha del modelo |
