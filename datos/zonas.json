@@ -5,7 +5,7 @@
   "columna": 5,
   "latitud": -13.75,
   "longitud": -62.25,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ñuflo de Chávez",
   "focos_2003_2025": 175,
   "porcentaje_santa_cruz": 8
  },
@@ -85,7 +85,7 @@
   "columna": 3,
   "latitud": -14.75,
   "longitud": -63.25,
-  "provincia": "Ñuflo de Chávez",
+  "provincia": "Guarayos",
   "focos_2003_2025": 1079,
   "porcentaje_santa_cruz": 90
  },
@@ -95,7 +95,7 @@
   "columna": 4,
   "latitud": -14.75,
   "longitud": -62.75,
-  "provincia": "Ñuflo de Chávez",
+  "provincia": "Guarayos",
   "focos_2003_2025": 1608,
   "porcentaje_santa_cruz": 100
  },
@@ -155,7 +155,7 @@
   "columna": 3,
   "latitud": -15.25,
   "longitud": -63.25,
-  "provincia": "Ñuflo de Chávez",
+  "provincia": "Guarayos",
   "focos_2003_2025": 1842,
   "porcentaje_santa_cruz": 64
  },
@@ -165,7 +165,7 @@
   "columna": 4,
   "latitud": -15.25,
   "longitud": -62.75,
-  "provincia": "Ñuflo de Chávez",
+  "provincia": "Guarayos",
   "focos_2003_2025": 1502,
   "porcentaje_santa_cruz": 100
  },
@@ -235,7 +235,7 @@
   "columna": 1,
   "latitud": -15.75,
   "longitud": -64.25,
-  "provincia": "Ñuflo de Chávez",
+  "provincia": "Guarayos",
   "focos_2003_2025": 1329,
   "porcentaje_santa_cruz": 26
  },
@@ -245,7 +245,7 @@
   "columna": 2,
   "latitud": -15.75,
   "longitud": -63.75,
-  "provincia": "Ñuflo de Chávez",
+  "provincia": "Guarayos",
   "focos_2003_2025": 1315,
   "porcentaje_santa_cruz": 17
  },
@@ -255,7 +255,7 @@
   "columna": 3,
   "latitud": -15.75,
   "longitud": -63.25,
-  "provincia": "Ñuflo de Chávez",
+  "provincia": "Guarayos",
   "focos_2003_2025": 3037,
   "porcentaje_santa_cruz": 29
  },
@@ -265,7 +265,7 @@
   "columna": 4,
   "latitud": -15.75,
   "longitud": -62.75,
-  "provincia": "Ñuflo de Chávez",
+  "provincia": "Guarayos",
   "focos_2003_2025": 2245,
   "porcentaje_santa_cruz": 44
  },
@@ -335,7 +335,7 @@
   "columna": 1,
   "latitud": -16.25,
   "longitud": -64.25,
-  "provincia": "Obispo Santistevan",
+  "provincia": "Ichilo",
   "focos_2003_2025": 5439,
   "porcentaje_santa_cruz": 100
  },
@@ -345,7 +345,7 @@
   "columna": 2,
   "latitud": -16.25,
   "longitud": -63.75,
-  "provincia": "Obispo Santistevan",
+  "provincia": "Guarayos",
   "focos_2003_2025": 5089,
   "porcentaje_santa_cruz": 100
  },
@@ -355,7 +355,7 @@
   "columna": 3,
   "latitud": -16.25,
   "longitud": -63.25,
-  "provincia": "Ñuflo de Chávez",
+  "provincia": "Guarayos",
   "focos_2003_2025": 10828,
   "porcentaje_santa_cruz": 89
  },
@@ -365,7 +365,7 @@
   "columna": 4,
   "latitud": -16.25,
   "longitud": -62.75,
-  "provincia": "Ñuflo de Chávez",
+  "provincia": "Guarayos",
   "focos_2003_2025": 6224,
   "porcentaje_santa_cruz": 77
  },
@@ -435,7 +435,7 @@
   "columna": 11,
   "latitud": -16.25,
   "longitud": -59.25,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 3755,
   "porcentaje_santa_cruz": 71
  },
@@ -445,7 +445,7 @@
   "columna": 12,
   "latitud": -16.25,
   "longitud": -58.75,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 2717,
   "porcentaje_santa_cruz": 83
  },
@@ -455,7 +455,7 @@
   "columna": 13,
   "latitud": -16.25,
   "longitud": -58.25,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 1046,
   "porcentaje_santa_cruz": 42
  },
@@ -495,7 +495,7 @@
   "columna": 3,
   "latitud": -16.75,
   "longitud": -63.25,
-  "provincia": "Ñuflo de Chávez",
+  "provincia": "Obispo Santistevan",
   "focos_2003_2025": 6354,
   "porcentaje_santa_cruz": 100
  },
@@ -575,7 +575,7 @@
   "columna": 11,
   "latitud": -16.75,
   "longitud": -59.25,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 7832,
   "porcentaje_santa_cruz": 100
  },
@@ -585,7 +585,7 @@
   "columna": 12,
   "latitud": -16.75,
   "longitud": -58.75,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 7547,
   "porcentaje_santa_cruz": 100
  },
@@ -595,7 +595,7 @@
   "columna": 13,
   "latitud": -16.75,
   "longitud": -58.25,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 534,
   "porcentaje_santa_cruz": 23
  },
@@ -615,7 +615,7 @@
   "columna": 2,
   "latitud": -17.25,
   "longitud": -63.75,
-  "provincia": "Sara",
+  "provincia": "Ichilo",
   "focos_2003_2025": 5022,
   "porcentaje_santa_cruz": 100
  },
@@ -665,7 +665,7 @@
   "columna": 7,
   "latitud": -17.25,
   "longitud": -61.25,
-  "provincia": "Chiquitos",
+  "provincia": "José Miguel de Velasco",
   "focos_2003_2025": 3387,
   "porcentaje_santa_cruz": 100
  },
@@ -705,7 +705,7 @@
   "columna": 11,
   "latitud": -17.25,
   "longitud": -59.25,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 7575,
   "porcentaje_santa_cruz": 100
  },
@@ -715,7 +715,7 @@
   "columna": 12,
   "latitud": -17.25,
   "longitud": -58.75,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 6906,
   "porcentaje_santa_cruz": 100
  },
@@ -725,7 +725,7 @@
   "columna": 13,
   "latitud": -17.25,
   "longitud": -58.25,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 2021,
   "porcentaje_santa_cruz": 50
  },
@@ -745,7 +745,7 @@
   "columna": 1,
   "latitud": -17.75,
   "longitud": -64.25,
-  "provincia": "Ichilo",
+  "provincia": "Manuel María Caballero",
   "focos_2003_2025": 556,
   "porcentaje_santa_cruz": 100
  },
@@ -845,7 +845,7 @@
   "columna": 11,
   "latitud": -17.75,
   "longitud": -59.25,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 2953,
   "porcentaje_santa_cruz": 100
  },
@@ -855,7 +855,7 @@
   "columna": 12,
   "latitud": -17.75,
   "longitud": -58.75,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 4064,
   "porcentaje_santa_cruz": 100
  },
@@ -865,7 +865,7 @@
   "columna": 13,
   "latitud": -17.75,
   "longitud": -58.25,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 4014,
   "porcentaje_santa_cruz": 100
  },
@@ -875,7 +875,7 @@
   "columna": 14,
   "latitud": -17.75,
   "longitud": -57.75,
-  "provincia": "José Miguel de Velasco",
+  "provincia": "Ángel Sandoval",
   "focos_2003_2025": 1922,
   "porcentaje_santa_cruz": 76
  },
@@ -885,7 +885,7 @@
   "columna": 1,
   "latitud": -18.25,
   "longitud": -64.25,
-  "provincia": "Florida",
+  "provincia": "Vallegrande",
   "focos_2003_2025": 168,
   "porcentaje_santa_cruz": 99
  },
@@ -935,7 +935,7 @@
   "columna": 6,
   "latitud": -18.25,
   "longitud": -61.75,
-  "provincia": "Chiquitos",
+  "provincia": "Cordillera",
   "focos_2003_2025": 1004,
   "porcentaje_santa_cruz": 100
  },
@@ -985,7 +985,7 @@
   "columna": 12,
   "latitud": -18.25,
   "longitud": -58.75,
-  "provincia": "Chiquitos",
+  "provincia": "Germán Busch",
   "focos_2003_2025": 2942,
   "porcentaje_santa_cruz": 100
  },
@@ -995,7 +995,7 @@
   "columna": 13,
   "latitud": -18.25,
   "longitud": -58.25,
-  "provincia": "Chiquitos",
+  "provincia": "Germán Busch",
   "focos_2003_2025": 4699,
   "porcentaje_santa_cruz": 100
  },
@@ -1005,7 +1005,7 @@
   "columna": 14,
   "latitud": -18.25,
   "longitud": -57.75,
-  "provincia": "Chiquitos",
+  "provincia": "Germán Busch",
   "focos_2003_2025": 1749,
   "porcentaje_santa_cruz": 77
  },
@@ -1095,7 +1095,7 @@
   "columna": 11,
   "latitud": -18.75,
   "longitud": -59.25,
-  "provincia": "Chiquitos",
+  "provincia": "Cordillera",
   "focos_2003_2025": 1587,
   "porcentaje_santa_cruz": 100
  },
@@ -1105,7 +1105,7 @@
   "columna": 12,
   "latitud": -18.75,
   "longitud": -58.75,
-  "provincia": "Chiquitos",
+  "provincia": "Germán Busch",
   "focos_2003_2025": 2916,
   "porcentaje_santa_cruz": 100
  },
@@ -1115,7 +1115,7 @@
   "columna": 13,
   "latitud": -18.75,
   "longitud": -58.25,
-  "provincia": "Chiquitos",
+  "provincia": "Germán Busch",
   "focos_2003_2025": 5622,
   "porcentaje_santa_cruz": 100
  },
@@ -1125,7 +1125,7 @@
   "columna": 14,
   "latitud": -18.75,
   "longitud": -57.75,
-  "provincia": "Chiquitos",
+  "provincia": "Germán Busch",
   "focos_2003_2025": 2770,
   "porcentaje_santa_cruz": 51
  },
@@ -1195,7 +1195,7 @@
   "columna": 12,
   "latitud": -19.25,
   "longitud": -58.75,
-  "provincia": "Chiquitos",
+  "provincia": "Germán Busch",
   "focos_2003_2025": 440,
   "porcentaje_santa_cruz": 78
  },
@@ -1205,7 +1205,7 @@
   "columna": 13,
   "latitud": -19.25,
   "longitud": -58.25,
-  "provincia": "Chiquitos",
+  "provincia": "Germán Busch",
   "focos_2003_2025": 2198,
   "porcentaje_santa_cruz": 100
  },
@@ -1215,7 +1215,7 @@
   "columna": 14,
   "latitud": -19.25,
   "longitud": -57.75,
-  "provincia": "Chiquitos",
+  "provincia": "Germán Busch",
   "focos_2003_2025": 1008,
   "porcentaje_santa_cruz": 33
  },
@@ -1255,7 +1255,7 @@
   "columna": 13,
   "latitud": -19.75,
   "longitud": -58.25,
-  "provincia": "Chiquitos",
+  "provincia": "Germán Busch",
   "focos_2003_2025": 2853,
   "porcentaje_santa_cruz": 52
  },
@@ -1265,7 +1265,7 @@
   "columna": 14,
   "latitud": -19.75,
   "longitud": -57.75,
-  "provincia": "Chiquitos",
+  "provincia": "Germán Busch",
   "focos_2003_2025": 302,
   "porcentaje_santa_cruz": 6
  },
@@ -1285,7 +1285,7 @@
   "columna": 13,
   "latitud": -20.25,
   "longitud": -58.25,
-  "provincia": "Chiquitos",
+  "provincia": "Germán Busch",
   "focos_2003_2025": 446,
   "porcentaje_santa_cruz": 7
  }

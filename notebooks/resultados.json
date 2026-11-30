@@ -11,9 +11,10 @@
   "entrenamiento": 43,
   "comprobacion": 43,
   "provincias_sin_entrenamiento": [
-   "Florida",
+   "Manuel María Caballero",
+   "Obispo Santistevan",
    "Andrés Ibáñez",
-   "Manuel María Caballero"
+   "Florida"
   ]
  },
  "focos_por_anio": {
