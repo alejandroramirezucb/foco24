@@ -1,0 +1,86 @@
+<script>
+  import Celda from "./Celda.svelte";
+  import Ciudades from "./Ciudades.svelte";
+  import { usarPanel } from "../../estado/contexto.js";
+  import { centesimos } from "../../lib/formato.js";
+  import { CAJA, CONTORNO, proyectar, rectanguloDe } from "../../lib/mapa.js";
+
+  let { vigente, conteos, puntos, conFocos, senalada, alSenalar } = $props();
+
+  const panel = usarPanel();
+  const id = $props.id();
+
+  let zonas = $derived(panel.config.zonas);
+  let marcas = $derived(puntos.map(([latitud, longitud]) => proyectar(latitud, longitud)));
+  let rotuladas = $derived(zonas.map((zona) => ({ zona, evento: panel.ultimos.get(zona.id) }))
+    .filter(({ evento }) => evento && evento.nivel !== "bajo"));
+  let aros = $derived([
+    ["reciente", zonas.find((zona) => zona.id === panel.reciente?.zona), panel.reciente?.id],
+    ["senalada", senalada, senalada?.id],
+    ["elegida", zonas.find((zona) => zona.id === panel.filtro.zona), panel.filtro.zona],
+  ].filter(([, zona]) => zona));
+
+  function atenuada(zona, evento) {
+    const { provincia, nivel } = panel.filtro;
+    return Boolean((provincia && zona.provincia !== provincia) || (nivel && evento?.nivel !== nivel));
+  }
+
+  function elegir(zona) {
+    const otraProvincia = panel.filtro.provincia && panel.filtro.provincia !== zona.provincia;
+    panel.filtrar({ zona: panel.filtro.zona === zona.id ? "" : zona.id, ...(otraProvincia ? { provincia: "" } : {}) });
+  }
+</script>
+
+<svg viewBox="{CAJA.x} {CAJA.y} {CAJA.ancho} {CAJA.alto}" role="group" aria-label="Mapa del departamento de Santa Cruz por zonas"
+     onpointerleave={() => alSenalar(null)}>
+  <defs><clipPath id="{id}-departamento"><path d={CONTORNO} /></clipPath></defs>
+  <path class="tierra" d={CONTORNO} />
+  <g clip-path="url(#{id}-departamento)">
+    {#each zonas as zona (zona.id)}
+      {@const evento = panel.ultimos.get(zona.id)}
+      <Celda {zona} {evento} focos={conFocos ? (conteos.get(zona.id) ?? 0) : null}
+             anterior={Boolean(evento && evento.fecha !== vigente)} elegida={panel.filtro.zona === zona.id}
+             atenuada={atenuada(zona, evento)} alElegir={elegir} {alSenalar} />
+    {/each}
+    <g class="focos" aria-hidden="true">
+      {#each marcas as marca, i (i)}<circle cx={marca.x} cy={marca.y} r="3.4" />{/each}
+    </g>
+    <g class="cifras" aria-hidden="true">
+      {#each rotuladas as { zona, evento } (zona.id)}
+        {@const rectangulo = rectanguloDe(zona)}
+        <text x={rectangulo.x + rectangulo.ancho / 2} y={rectangulo.y + rectangulo.alto / 2} data-nivel={evento.nivel}
+              class={{ atenuada: atenuada(zona, evento) }}>{centesimos(evento.probabilidad)}</text>
+      {/each}
+    </g>
+  </g>
+  <path class="borde" d={CONTORNO} />
+  <Ciudades />
+  {#each aros as [tipo, zona, clave] (tipo)}
+    {@const rectangulo = rectanguloDe(zona)}
+    {#key clave}
+      <rect class="aro {tipo}" x={rectangulo.x} y={rectangulo.y} width={rectangulo.ancho} height={rectangulo.alto} rx="7" />
+    {/key}
+  {/each}
+</svg>
+
+<style>
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tierra { fill: var(--relleno); }
+  .borde { fill: none; stroke: var(--tinta); stroke-opacity: 0.45; stroke-width: 2; stroke-linejoin: round; }
+  .focos circle { fill: var(--tinta); stroke: var(--sobre-tinta); stroke-width: 1.2; }
+  text { dominant-baseline: central; pointer-events: none; }
+  .cifras text { font: 700 15px var(--cifras); text-anchor: middle; transition: opacity 200ms ease; }
+  .cifras [data-nivel="medio"] { fill: var(--sobre-medio); }
+  .cifras [data-nivel="alto"] { fill: var(--sobre-alto); }
+  .cifras .atenuada { opacity: 0.25; }
+  .aro { fill: none; pointer-events: none; transform-box: fill-box; transform-origin: center; }
+  .reciente { stroke: var(--tinta); stroke-width: 2.5; animation: llegar 420ms var(--salida); }
+  .senalada { stroke: var(--tinta); stroke-width: 2; stroke-opacity: 0.7; }
+  .elegida { stroke: var(--foco); stroke-width: 4; }
+
+  @keyframes llegar { from { opacity: 0; transform: scale(1.5); } }
+
+  @media (max-width: 600px) {
+    .cifras { display: none; }
+  }
+</style>

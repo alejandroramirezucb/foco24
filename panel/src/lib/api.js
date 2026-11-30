@@ -19,6 +19,7 @@ export const api = {
   ultimasPorZona: () => obtener("/api/zonas/ultimas"),
   estado: () => obtener("/api/estado"),
   fuentes: () => obtener("/api/fuentes"),
+  focos: () => obtener("/api/focos"),
   calibracion: () => obtener("/api/generador"),
   calibrar: (calibracion) => reemplazar("/api/generador", calibracion),
   urlExportacion: (filtro) => `/api/historial.csv?${consulta(filtro)}`,

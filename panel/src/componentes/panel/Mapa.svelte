@@ -1,53 +1,42 @@
 <script>
+  import Ficha from "./Ficha.svelte";
   import Leyenda from "./Leyenda.svelte";
-  import Tesela from "./Tesela.svelte";
+  import Territorio from "./Territorio.svelte";
   import Modulo from "../ui/Modulo.svelte";
   import { usarPanel } from "../../estado/contexto.js";
-  import { fechaCorta } from "../../lib/formato.js";
+  import { fechaCorta, hora } from "../../lib/formato.js";
+  import { focosPorZona } from "../../lib/mapa.js";
   import { fechaVigente } from "../../lib/registros.js";
 
   const panel = usarPanel();
 
+  let senalada = $state(null);
+
   let zonas = $derived(panel.config.zonas);
+  let focos = $derived(panel.proveedor.focos);
+  let conFocos = $derived(Boolean(focos.actualizado_en));
+  let conteos = $derived(focosPorZona(focos.puntos, zonas));
   let vigente = $derived(fechaVigente(panel.ultimos.values()));
   let anteriores = $derived([...panel.ultimos.values()].filter((evento) => evento.fecha !== vigente).length);
-  let titulo = $derived(vigente ? `Zonas · probabilidad de foco para el ${fechaCorta(vigente)}` : "Zonas · probabilidad de foco");
-  let nota = $derived(`${panel.ultimos.size - anteriores} de ${zonas.length} zonas con predicción para esa fecha`);
-
-  function atenuada(zona, evento) {
-    const { provincia, nivel } = panel.filtro;
-    return Boolean((provincia && zona.provincia !== provincia) || (nivel && evento?.nivel !== nivel));
-  }
-
-  function elegir(zona) {
-    const otraProvincia = panel.filtro.provincia && panel.filtro.provincia !== zona.provincia;
-    panel.filtrar({ zona: panel.filtro.zona === zona.id ? "" : zona.id, ...(otraProvincia ? { provincia: "" } : {}) });
-  }
+  let titulo = $derived(vigente ? `Riesgo de foco para el ${fechaCorta(vigente)}` : "Riesgo de foco por zona");
+  let nota = $derived([
+    `${panel.ultimos.size - anteriores} de ${zonas.length} zonas al día`,
+    ...(conFocos ? [`${focos.puntos.length} focos en 24 h, INPE ${hora(focos.actualizado_en)}`] : []),
+  ].join(" · "));
+  let eventoSenalado = $derived(senalada && panel.ultimos.get(senalada.id));
 </script>
 
 <Modulo {titulo} {nota} area="mapa">
-  <div class="mapa">
-    {#each zonas as zona (zona.id)}
-      {@const evento = panel.ultimos.get(zona.id)}
-      <Tesela
-        {zona}
-        {evento}
-        anterior={Boolean(evento && evento.fecha !== vigente)}
-        reciente={panel.reciente?.zona === zona.id}
-        elegida={panel.filtro.zona === zona.id}
-        atenuada={atenuada(zona, evento)}
-        alElegir={elegir}
-      />
-    {/each}
+  <div class="lamina">
+    <Territorio {vigente} {conteos} puntos={focos.puntos} {conFocos} {senalada} alSenalar={(zona) => (senalada = zona)} />
+    {#if senalada}
+      <Ficha zona={senalada} evento={eventoSenalado} focos={conFocos ? (conteos.get(senalada.id) ?? 0) : null}
+             anterior={Boolean(eventoSenalado && eventoSenalado.fecha !== vigente)} />
+    {/if}
   </div>
-  <Leyenda umbrales={panel.config.umbrales} anteriores={anteriores > 0} />
+  <Leyenda umbrales={panel.config.umbrales} anteriores={anteriores > 0} focos={conFocos} />
 </Modulo>
 
 <style>
-  .mapa {
-    display: grid;
-    grid-template-columns: repeat(15, minmax(0, 1fr));
-    grid-template-rows: repeat(14, auto);
-    gap: 3px;
-  }
+  .lamina { position: relative; }
 </style>

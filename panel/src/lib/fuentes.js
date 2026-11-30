@@ -1,6 +1,7 @@
 import { cifra } from "./formato.js";
 
 const TOLERANCIA = 2;
+const REINTENTO_S = 60;
 
 export function vigencia(fuente, ahora) {
   if (!fuente.respuesta_en) return "sin-respuesta";
@@ -16,3 +17,8 @@ export function duracion(segundos) {
 }
 
 export const edad = (iso, ahora) => (iso ? Math.max(0, (ahora - new Date(iso).getTime()) / 1000) : null);
+
+export function proxima(fuente, ahora) {
+  const espera = fuente.estado === "actualizada" ? fuente.cada_s : REINTENTO_S;
+  return Math.max(0, (new Date(fuente.intento_en).getTime() + espera * 1000 - ahora) / 1000);
+}

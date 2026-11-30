@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { duracion, edad, vigencia } from "../src/lib/fuentes.js";
+import { duracion, edad, proxima, vigencia } from "../src/lib/fuentes.js";
+import { cifra, milisegundos } from "../src/lib/formato.js";
 
 const AHORA = Date.parse("2026-11-27T16:00:00Z");
 const fuente = (respuesta_en, cada_s = 600) => ({ nombre: "inpe", respuesta_en, cada_s });
@@ -29,5 +30,20 @@ describe("duración legible", () => {
   it("mide la edad de una respuesta en segundos", () => {
     expect(edad("2026-11-27T15:59:30Z", AHORA)).toBe(30);
     expect(edad(null, AHORA)).toBeNull();
+  });
+});
+
+describe("próxima consulta y cifras", () => {
+  it("cuenta el tiempo hasta la próxima consulta programada o el reintento", () => {
+    const base = { intento_en: "2026-11-27T15:55:00Z", cada_s: 600 };
+    expect(proxima({ ...base, estado: "actualizada" }, AHORA)).toBe(300);
+    expect(proxima({ ...base, estado: "sin_respuesta" }, AHORA)).toBe(0);
+  });
+
+  it("separa los miles con espacio y pasa a segundos desde mil milisegundos", () => {
+    expect(cifra(18858, 0)).toBe("18 858");
+    expect(cifra(-1.5, 2, true)).toBe("−1,50");
+    expect(milisegundos(797.4)).toBe("797 ms");
+    expect(milisegundos(22768)).toBe("22,77 s");
   });
 });

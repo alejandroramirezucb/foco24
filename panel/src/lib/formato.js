@@ -10,8 +10,12 @@ const SINGULARES = { días: "día", focos: "foco" };
 export function cifra(valor, decimales = 1, fijo = false) {
   if (valor === null || valor === undefined) return "Sin dato";
   const opciones = { maximumFractionDigits: decimales, minimumFractionDigits: fijo ? decimales : 0 };
-  return new Intl.NumberFormat(LOCALE, opciones).format(valor).replace("-", "−");
+  return new Intl.NumberFormat(LOCALE, opciones).formatToParts(valor)
+    .map(({ type, value }) => (type === "group" ? " " : type === "minusSign" ? "−" : value))
+    .join("");
 }
+
+export const milisegundos = (ms) => (ms < 1000 ? `${cifra(ms, 0)} ms` : `${cifra(ms / 1000, 2, true)} s`);
 
 export const unidad = (texto, valor) => (valor === 1 && SINGULARES[texto]) || texto;
 

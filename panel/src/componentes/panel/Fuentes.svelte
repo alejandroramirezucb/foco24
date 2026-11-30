@@ -8,8 +8,8 @@
   import Vacio from "../ui/Vacio.svelte";
   import { usarPanel } from "../../estado/contexto.js";
   import { FUENTES, VIGENCIAS, etiquetaDe } from "../../lib/etiquetas.js";
-  import { cifra, hora } from "../../lib/formato.js";
-  import { duracion, edad, vigencia } from "../../lib/fuentes.js";
+  import { hora, milisegundos } from "../../lib/formato.js";
+  import { duracion, edad, proxima, vigencia } from "../../lib/fuentes.js";
 
   const proveedor = usarPanel().proveedor;
 
@@ -22,9 +22,16 @@
 
   let estados = $derived(proveedor.fuentes.map((fuente) => ({ ...fuente, vigencia: vigencia(fuente, ahora) })));
   let problema = $derived(estados.some((fuente) => fuente.vigencia !== "al-dia"));
+  let nota = $derived(proveedor.sintetico ? "Muestra del entrenamiento" : "Cada fuente con su propio calendario");
 </script>
 
-<Modulo titulo="Proveedor de datos" area="fuen" alerta={problema}>
+<Modulo titulo="Proveedor de datos" {nota} area="fuen" alerta={problema}>
+  {#if estados.length && !proveedor.sintetico}
+    <p class="sincronia">
+      El proveedor consulta cada fuente en segundo plano y no espera a las demás. Cada registro usa la última
+      respuesta de cada una, así que una fuente lenta o caída no frena el envío.
+    </p>
+  {/if}
   {#each estados as fuente (fuente.nombre)}
     <section class="fuente">
       <p class="cabeza">
@@ -35,11 +42,13 @@
         <Dato etiqueta="Última respuesta" disposicion="en-linea">
           {#if fuente.respuesta_en}<Cifra>{hora(fuente.respuesta_en)} · hace {duracion(edad(fuente.respuesta_en, ahora))}</Cifra>{:else}Sin respuesta{/if}
         </Dato>
-        <Dato etiqueta="Responde cada" disposicion="en-linea">
-          {#if fuente.intervalo_s === null}Aún sin medir{:else}<Cifra>{duracion(fuente.intervalo_s)}</Cifra>{/if}
-          <span class="tenue">· consulta programada cada {duracion(fuente.cada_s)}</span>
+        <Dato etiqueta="Consulta programada" disposicion="en-linea">
+          <span>cada {duracion(fuente.cada_s)} <span class="tenue">· próxima en {duracion(proxima(fuente, ahora))}</span></span>
         </Dato>
-        <Dato etiqueta="Duración de la consulta" disposicion="en-linea"><Cifra>{cifra(fuente.duracion_ms, 0)} ms</Cifra></Dato>
+        <Dato etiqueta="Intervalo real entre respuestas" disposicion="en-linea">
+          {#if fuente.intervalo_s === null}Aún sin medir{:else}cada <Cifra>{duracion(fuente.intervalo_s)}</Cifra>{/if}
+        </Dato>
+        <Dato etiqueta="Duración de la consulta" disposicion="en-linea"><Cifra>{milisegundos(fuente.duracion_ms)}</Cifra></Dato>
         <Dato etiqueta="Recibido" disposicion="en-linea">{fuente.resumen}</Dato>
       </dl>
       {#if fuente.nombre === "generador"}<Calibracion />{/if}
@@ -50,6 +59,7 @@
 </Modulo>
 
 <style>
+  .sincronia { margin-bottom: 14px; max-width: 70ch; font-size: 13px; color: var(--tenue); }
   .fuente + .fuente { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--separador); }
   .cabeza { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; font-weight: 700; }
   dl { display: grid; gap: 4px; }

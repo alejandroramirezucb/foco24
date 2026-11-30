@@ -5,6 +5,7 @@
   import Modulo from "../ui/Modulo.svelte";
   import { usarPanel } from "../../estado/contexto.js";
   import { cifra } from "../../lib/formato.js";
+  import { duracion } from "../../lib/fuentes.js";
   import { alertasPorTipo, intervaloMedio } from "../../lib/registros.js";
 
   const panel = usarPanel();
@@ -22,6 +23,7 @@
   let silencio = $derived(panel.conexion === "silencio");
   let desde = $derived(ultimo ? Math.max(0, (ahora - new Date(ultimo.recibido_en).getTime()) / 1000) : null);
   let intervalo = $derived(intervaloMedio(panel.recientes));
+  let zonas = $derived(panel.config.zonas.length);
   let alertas = $derived(alertasPorTipo(panel.recientes, silencio, VISIBLES));
   let activa = $derived(silencio || panel.recientes.slice(0, VENTANA_ALERTA).some((evento) => evento.alertas.length > 0));
 </script>
@@ -33,7 +35,10 @@
       {#if desde === null}Sin datos{:else}<Cifra>hace {cifra(desde, 0)} s</Cifra>{/if}
     </Dato>
     <Dato etiqueta="Intervalo entre datos" disposicion="en-linea">
-      {#if intervalo === null}Sin datos{:else}<Cifra>{cifra(intervalo)} s</Cifra>{/if}
+      {#if intervalo === null}Sin datos{:else}<Cifra>{cifra(intervalo, 2, true)} s</Cifra>{/if}
+    </Dato>
+    <Dato etiqueta="Vuelta completa a las {zonas} zonas" disposicion="en-linea">
+      {#if intervalo === null}Sin datos{:else}<Cifra>{duracion(intervalo * zonas)}</Cifra>{/if}
     </Dato>
   </dl>
   <ListaAlertas {alertas} />
