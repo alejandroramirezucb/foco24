@@ -1,12 +1,19 @@
 const ZONA_HORARIA = "America/La_Paz";
 const LOCALE = "es-BO";
 
-export const porcentaje = (probabilidad) => `${Math.round(probabilidad * 100)} %`;
+export const centesimos = (probabilidad) => Math.floor(probabilidad * 100 + 1e-9);
 
-export function cifra(valor, decimales = 1) {
+export const porcentaje = (probabilidad) => `${centesimos(probabilidad)} %`;
+
+const SINGULARES = { días: "día", focos: "foco" };
+
+export function cifra(valor, decimales = 1, fijo = false) {
   if (valor === null || valor === undefined) return "Sin dato";
-  return new Intl.NumberFormat(LOCALE, { maximumFractionDigits: decimales }).format(valor);
+  const opciones = { maximumFractionDigits: decimales, minimumFractionDigits: fijo ? decimales : 0 };
+  return new Intl.NumberFormat(LOCALE, opciones).format(valor).replace("-", "−");
 }
+
+export const unidad = (texto, valor) => (valor === 1 && SINGULARES[texto]) || texto;
 
 export const hora = (iso) => new Date(iso).toLocaleTimeString(LOCALE, { hour12: false, timeZone: ZONA_HORARIA });
 

@@ -36,8 +36,8 @@
           {#if fuente.respuesta_en}<Cifra>{hora(fuente.respuesta_en)} · hace {duracion(edad(fuente.respuesta_en, ahora))}</Cifra>{:else}Sin respuesta{/if}
         </Dato>
         <Dato etiqueta="Responde cada" disposicion="en-linea">
-          {#if fuente.intervalo_s === null}Falta una segunda respuesta{:else}<Cifra>{duracion(fuente.intervalo_s)}</Cifra>{/if}
-          <span class="tenue">programado cada {duracion(fuente.cada_s)}</span>
+          {#if fuente.intervalo_s === null}Aún sin medir{:else}<Cifra>{duracion(fuente.intervalo_s)}</Cifra>{/if}
+          <span class="tenue">· consulta programada cada {duracion(fuente.cada_s)}</span>
         </Dato>
         <Dato etiqueta="Duración de la consulta" disposicion="en-linea"><Cifra>{cifra(fuente.duracion_ms, 0)} ms</Cifra></Dato>
         <Dato etiqueta="Recibido" disposicion="en-linea">{fuente.resumen}</Dato>

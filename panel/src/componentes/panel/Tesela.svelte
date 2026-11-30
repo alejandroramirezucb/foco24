@@ -1,5 +1,5 @@
 <script>
-  import { porcentaje } from "../../lib/formato.js";
+  import { centesimos, porcentaje } from "../../lib/formato.js";
 
   let { zona, evento, anterior = false, reciente = false, elegida = false, atenuada = false, alElegir } = $props();
 
@@ -15,7 +15,7 @@
   aria-pressed={elegida}
   aria-label={descripcion}
   onclick={() => alElegir(zona)}
->{evento ? Math.round(evento.probabilidad * 100) : ""}</button>
+>{evento ? centesimos(evento.probabilidad) : ""}</button>
 
 <style>
   .tesela {

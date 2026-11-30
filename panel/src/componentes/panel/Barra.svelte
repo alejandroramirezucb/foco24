@@ -10,7 +10,10 @@
   const panel = usarPanel();
 
   let modelo = $derived(panel.config.modelo);
-  let fuente = $derived(panel.proveedor.sintetico ? "Generador sintético" : "INPE, NASA FIRMS y Open-Meteo");
+  let fuente = $derived(
+    panel.proveedor.fuentes.length === 0 ? "Esperando informe del proveedor"
+      : panel.proveedor.sintetico ? "Generador sintético" : "INPE, NASA FIRMS y Open-Meteo",
+  );
   let latencia = $derived(latenciaMediana(panel.recientes));
 </script>
 
@@ -24,7 +27,7 @@
       <span title={modelo.descripcion}>{modelo.algoritmo} · {modelo.version}</span>
     </Dato>
     <Dato etiqueta="Latencia mediana" separado>
-      <Cifra>{latencia === null ? "Sin datos" : `${cifra(latencia)} ms`}</Cifra>
+      <Cifra>{latencia === null ? "Sin datos" : `${cifra(latencia, 2, true)} ms`}</Cifra>
     </Dato>
   </dl>
   <div class="ajustes"><Tema /></div>

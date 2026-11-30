@@ -5,7 +5,7 @@
   import Vacio from "../ui/Vacio.svelte";
   import { usarPanel } from "../../estado/contexto.js";
   import { ALERTAS } from "../../lib/etiquetas.js";
-  import { cifra, hora } from "../../lib/formato.js";
+  import { cifra, hora, unidad } from "../../lib/formato.js";
   import { agrupar } from "../../lib/variables.js";
 
   const panel = usarPanel();
@@ -28,7 +28,7 @@
           {#each grupo.variables as variable (variable.nombre)}
             <tr>
               <th scope="row">{variable.etiqueta}</th>
-              <td><Cifra>{cifra(ultimo.datos[variable.nombre], 2)}</Cifra> <span class="unidad">{variable.unidad}</span></td>
+              <td><Cifra>{cifra(ultimo.datos[variable.nombre], 2)}</Cifra> <span class="unidad">{unidad(variable.unidad, ultimo.datos[variable.nombre])}</span></td>
               <td class="marca">
                 {#if marcadas.has(variable.nombre)}<Chip tono="alerta">{ALERTAS[marcadas.get(variable.nombre)]}</Chip>{/if}
               </td>
