@@ -3,7 +3,7 @@
   "descripcion": "XGBoost predice focos VIIRS (NASA FIRMS, NOAA-20) con focos del INPE (AQUA, tarde), de VIIRS y de MODIS (Terra, noche) y clima de Open-Meteo (ERA5), 2021 a 2025.",
   "datos": "reales",
   "algoritmo": "XGBoost",
-  "entrenado_en": "2026-11-29T01:54:30.995946+00:00",
+  "entrenado_en": "2026-11-30T01:19:02.335091+00:00",
   "variables": [
     "temperatura_max",
     "humedad_min",
@@ -77,21 +77,21 @@
   "zonas_entrenamiento": 43,
   "filas": 78518,
   "metricas": {
-    "cv_pr_auc": 0.831,
-    "cv_roc_auc": 0.914,
-    "prueba_pr_auc": 0.759,
-    "prueba_roc_auc": 0.916,
-    "prueba_brier": 0.075,
-    "comprobacion_pr_auc": 0.745,
-    "tasa_positivos": 0.251,
+    "cv_pr_auc": 0.83,
+    "cv_roc_auc": 0.91,
+    "prueba_pr_auc": 0.76,
+    "prueba_roc_auc": 0.92,
+    "prueba_brier": 0.08,
+    "comprobacion_pr_auc": 0.74,
+    "tasa_positivos": 0.25,
     "alerta_prueba": {
-      "precision": 67.2,
+      "precision": 67.24,
       "sensibilidad": 68.1,
-      "f1": 67.7,
-      "especificidad": 93.3,
-      "exactitud": 89.0,
-      "porcentaje_con_foco": 16.8
+      "f1": 67.67,
+      "especificidad": 93.28,
+      "exactitud": 89.04,
+      "porcentaje_con_foco": 16.84
     },
-    "calibracion_prueba": 98.1
+    "calibracion_prueba": 98.11
   }
 }
