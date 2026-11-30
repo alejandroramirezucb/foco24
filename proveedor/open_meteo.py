@@ -1,6 +1,7 @@
 import httpx
 
 from dominio.zonas import Zona
+from proveedor.paralelo import en_paralelo
 from proveedor.variables import Clima
 
 PRONOSTICO = "https://api.open-meteo.com/v1/forecast"
@@ -23,15 +24,15 @@ class OpenMeteo:
         self._cliente = cliente
 
     def pronostico(self, zonas: list[Zona]) -> dict[str, Clima]:
-        climas = {}
-        for inicio in range(0, len(zonas), LOTE):
-            lote = zonas[inicio:inicio + LOTE]
-            respuesta = self._cliente.get(PRONOSTICO, params=parametros(lote))
-            respuesta.raise_for_status()
-            puntos = respuesta.json()
-            puntos = puntos if isinstance(puntos, list) else [puntos]
-            climas.update({zona.id: leer(punto) for zona, punto in zip(lote, puntos, strict=True)})
-        return climas
+        lotes = [zonas[inicio:inicio + LOTE] for inicio in range(0, len(zonas), LOTE)]
+        return {zona: clima for climas in en_paralelo(self._lote, lotes) for zona, clima in climas.items()}
+
+    def _lote(self, lote: list[Zona]) -> dict[str, Clima]:
+        respuesta = self._cliente.get(PRONOSTICO, params=parametros(lote))
+        respuesta.raise_for_status()
+        puntos = respuesta.json()
+        puntos = puntos if isinstance(puntos, list) else [puntos]
+        return {zona.id: leer(punto) for zona, punto in zip(lote, puntos, strict=True)}
 
 
 def coordenadas(zonas: list[Zona]) -> dict:

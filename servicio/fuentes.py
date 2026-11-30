@@ -20,6 +20,7 @@ class EstadoFuente(BaseModel):
     resumen: str
     intento_en: datetime
     respuesta_en: datetime | None = None
+    sesion: str | None = None
 
 
 class Fuentes:
@@ -28,8 +29,12 @@ class Fuentes:
         self._ultimos: dict[str, dict] = {}
         self._recibidos: dict[str, float] = {}
         self._respuestas: dict[str, deque[datetime]] = {}
+        self._sesiones: dict[str, str | None] = {}
 
     def registrar(self, estado: EstadoFuente) -> dict:
+        if self._sesiones.get(estado.nombre, estado.sesion) != estado.sesion:
+            self._respuestas.pop(estado.nombre, None)
+        self._sesiones[estado.nombre] = estado.sesion
         respuestas = self._respuestas.setdefault(estado.nombre, deque(maxlen=HISTORIA))
         if estado.respuesta_en and (not respuestas or respuestas[-1] != estado.respuesta_en):
             respuestas.append(estado.respuesta_en)

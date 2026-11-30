@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta
 import httpx
 
 from dominio.grilla import ESTE, NORTE, OESTE, SUR
+from proveedor.paralelo import en_paralelo
 
 URL = "https://firms.modaps.eosdis.nasa.gov/api/area/csv/{}/{}/{},{},{},{}/{}/{}"
 EN_VIVO = "VIIRS_NOAA20_NRT"
@@ -40,7 +41,7 @@ class Firms:
         if not self._clave:
             raise ValueError("Falta la variable de entorno FIRMS_MAP_KEY")
         inicios = [desde + timedelta(days=dias) for dias in range(0, (hasta - desde).days + 1, DIAS_POR_CONSULTA)]
-        return [self.descargar(fuente, inicio) for inicio in inicios]
+        return en_paralelo(lambda inicio: self.descargar(fuente, inicio), inicios)
 
     def descargar(self, fuente: str, inicio: date) -> str:
         url = URL.format(self._clave, fuente, OESTE, SUR, ESTE, NORTE, DIAS_POR_CONSULTA, inicio.isoformat())

@@ -4,7 +4,7 @@ from dominio.calibracion import Calibracion
 from dominio.esquema import NOMBRES, revisar
 from dominio.rutas import MODELOS
 from proveedor.calibrador import Calibrador
-from proveedor.fuente import manana_en_bolivia
+from proveedor.calendario import manana_en_bolivia
 from proveedor.sintetica import FuenteSintetica
 
 

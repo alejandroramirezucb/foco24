@@ -6,6 +6,8 @@ from datetime import date, datetime, timedelta
 
 import httpx
 
+from proveedor.paralelo import en_paralelo
+
 BASE = "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/10min/"
 DIARIO = "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/diario/America_Sul/"
 SATELITE_REFERENCIA = "AQUA_M-T"
@@ -37,15 +39,20 @@ class Inpe:
         indice = self._cliente.get(BASE)
         indice.raise_for_status()
         recientes = sorted(set(PATRON.findall(indice.text)))[-ARCHIVOS_24_HORAS:]
-        self._archivos = {nombre: self._archivos.get(nombre) or self._descargar(BASE + nombre) for nombre in recientes}
+        faltan = [nombre for nombre in recientes if nombre not in self._archivos]
+        nuevos = dict(zip(faltan, en_paralelo(self._descargar, [BASE + nombre for nombre in faltan]), strict=True))
+        self._archivos = {nombre: self._archivos[nombre] if nombre in self._archivos else nuevos[nombre]
+                          for nombre in recientes}
         return [foco for focos in self._archivos.values() for foco in focos]
 
     def focos_diarios(self, dias: list[date]) -> list[Foco]:
         indice = self._cliente.get(DIARIO)
         indice.raise_for_status()
         publicados = {datetime.strptime(dia, "%Y%m%d").date() for dia in PATRON_DIARIO.findall(indice.text)}
-        self._diarios = {dia: self._diarios[dia] if dia in self._diarios
-                         else de_referencia(self._descargar(f"{DIARIO}focos_diario_{dia:%Y%m%d}.csv"))
+        faltan = [dia for dia in dias if dia in publicados and dia not in self._diarios]
+        urls = [f"{DIARIO}focos_diario_{dia:%Y%m%d}.csv" for dia in faltan]
+        nuevos = dict(zip(faltan, (de_referencia(focos) for focos in en_paralelo(self._descargar, urls)), strict=True))
+        self._diarios = {dia: self._diarios[dia] if dia in self._diarios else nuevos[dia]
                          for dia in dias if dia in publicados}
         return [foco for focos in self._diarios.values() for foco in focos]
 

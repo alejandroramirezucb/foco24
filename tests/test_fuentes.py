@@ -66,3 +66,11 @@ def test_el_periodo_se_cuenta_desde_que_empieza_la_consulta():
     antes = time.monotonic()
     consulta.pendiente()
     assert consulta.ultima <= antes + 0.1
+
+
+def test_un_proveedor_reiniciado_empieza_a_medir_de_nuevo():
+    fuentes = Fuentes()
+    fuentes.registrar(EstadoFuente(**estado(), sesion="a"))
+    fuentes.registrar(EstadoFuente(**estado(respuesta_en="2026-11-27T16:10:00+00:00"), sesion="a"))
+    reiniciado = fuentes.registrar(EstadoFuente(**estado(respuesta_en="2026-11-27T16:13:00+00:00"), sesion="b"))
+    assert reiniciado["intervalo_s"] is None

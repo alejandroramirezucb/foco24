@@ -1,9 +1,10 @@
 import argparse
 import json
 import time
-from collections.abc import Callable
+from datetime import UTC, datetime
 from itertools import cycle
 from random import uniform
+from threading import Thread
 
 import httpx
 
@@ -17,30 +18,42 @@ from proveedor.escenarios import Escenario
 from proveedor.firms import Firms
 from proveedor.fuente import FuenteReal
 from proveedor.inpe import Inpe
+from proveedor.mapa import Mapa
 from proveedor.open_meteo import OpenMeteo
+from proveedor.refresco import refrescar
 from proveedor.sintetica import FuenteSintetica
 
-ESPERA_SIN_DATOS_S = 15
+ESPERA_SIN_DATOS_S = 1
 
 
 def informador(emisor: Emisor):
     vistos = set()
+    sesion = datetime.now(UTC).isoformat()
 
     def informar(estado: dict) -> None:
         if (estado["nombre"], estado["intento_en"]) not in vistos:
             vistos.add((estado["nombre"], estado["intento_en"]))
             print(json.dumps(estado, ensure_ascii=False), flush=True)
-        emisor.fuente(estado)
+        emisor.fuente({**estado, "sesion": sesion})
 
     return informar
 
 
-def crear_fuente(tipo: str, cliente: httpx.Client, zonas: list[Zona], informar: Callable[[dict], None],
+def crear_fuente(tipo: str, cliente: httpx.Client, zonas: list[Zona], emisor: Emisor,
                  calibrador: Calibrador) -> FuenteReal | FuenteSintetica:
+    informar = informador(emisor)
     if tipo == "sintetica":
         return FuenteSintetica(MODELOS, informar, calibrador)
     firms = Firms(cliente, variable_de_entorno("FIRMS_MAP_KEY"))
-    return FuenteReal(OpenMeteo(cliente), Inpe(cliente), firms, zonas, informar)
+    return FuenteReal(OpenMeteo(cliente), Inpe(cliente), firms, zonas, informar, Mapa(zonas, emisor.focos))
+
+
+def esperar_registro(fuente: FuenteReal | FuenteSintetica, zona: Zona, refresco: Thread) -> dict:
+    while (registro := fuente.crear(zona)) is None:
+        if not refresco.is_alive():
+            raise SystemExit("El refresco de las fuentes se detuvo")
+        time.sleep(ESPERA_SIN_DATOS_S)
+    return registro
 
 
 def ejecutar(servicio: str, intervalo: tuple[float, float], escenario: Escenario, tipo: str) -> None:
@@ -49,13 +62,10 @@ def ejecutar(servicio: str, intervalo: tuple[float, float], escenario: Escenario
     emisor = Emisor(servicio)
     entrega = Entrega(emisor)
     calibrador = Calibrador(emisor if tipo == "sintetica" else None, Calibracion(fallas=escenario.nombre))
-    fuente = crear_fuente(tipo, cliente, zonas, informador(emisor), calibrador)
+    fuente = crear_fuente(tipo, cliente, zonas, emisor, calibrador)
+    refresco = refrescar(fuente.actualizar)
     for zona in cycle(zonas):
-        fuente.actualizar()
-        registro = fuente.crear(zona)
-        if registro is None:
-            time.sleep(ESPERA_SIN_DATOS_S)
-            continue
+        registro = esperar_registro(fuente, zona, refresco)
         calibracion = calibrador.actual()
         if escenario.nombre != calibracion.fallas:
             escenario = Escenario(calibracion.fallas, escenario.proporcion)

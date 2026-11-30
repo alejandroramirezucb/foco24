@@ -24,6 +24,10 @@ class Emisor:
         with suppress(SinConexion):
             self._enviar("/fuentes", estado)
 
+    def focos(self, cuerpo: dict) -> None:
+        with suppress(SinConexion):
+            self._enviar("/focos", cuerpo)
+
     def calibracion(self) -> dict | None:
         return self._una_vez("GET", "/generador")
 
