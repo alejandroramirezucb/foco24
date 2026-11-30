@@ -18,9 +18,9 @@
 
 ## Resumen
 
-Foco24 estima, para cada una de las 129 zonas de 0,5° de Santa Cruz, la probabilidad de que mañana haya al menos un foco de fuego detectado por VIIRS (NASA FIRMS, satélite NOAA-20), y la traduce en un nivel de riesgo bajo, medio o alto. Un proveedor reúne el clima de Open-Meteo y los focos del INPE y de NASA FIRMS, el servicio predice con un modelo XGBoost serializado y el panel muestra el resultado en vivo.
+Foco24 estima, para cada una de las 129 zonas de 0,50° de Santa Cruz, la probabilidad de que mañana haya al menos un foco de fuego detectado por VIIRS (NASA FIRMS, satélite NOAA-20), y la traduce en un nivel de riesgo bajo, medio o alto. Un proveedor reúne el clima de Open-Meteo y los focos del INPE y de NASA FIRMS, el servicio predice con un modelo XGBoost serializado y el panel muestra el resultado en vivo.
 
-En la prueba de 2025 el modelo `foco24-5` obtuvo una PR AUC de 0,759, contra 0,455 de la persistencia. El análisis completo está en el informe técnico del release.
+En la prueba de 2025 el modelo `foco24-5` obtuvo una PR AUC de 0,76, contra 0,45 de la persistencia. El análisis completo está en el informe técnico del release.
 
 ## Arquitectura
 
