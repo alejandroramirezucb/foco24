@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 from servicio.almacen import Almacen, Filtro
 
 
@@ -43,3 +45,19 @@ def test_conserva_solo_los_registros_mas_recientes(destino):
     for hora in range(6):
         almacen.guardar(evento(f"Z0{hora}00", "Chiquitos", "bajo", hora))
     assert [e["zona"] for e in almacen.recientes(10)] == ["Z0500", "Z0400", "Z0300"]
+
+
+def test_un_primer_intento_de_conexion_fallido_se_reintenta(tmp_path):
+    almacen = Almacen(tmp_path / "base.db")
+    almacen._conexion = None
+    intentos = []
+    conectar = almacen._dialecto.conectar
+
+    def fallar_una_vez():
+        intentos.append(1)
+        if len(intentos) == 1:
+            raise almacen._dialecto.reconectables[0]("sin base")
+        return conectar()
+
+    almacen._dialecto = replace(almacen._dialecto, conectar=fallar_una_vez)
+    assert almacen.recientes(5) == [] and len(intentos) == 2

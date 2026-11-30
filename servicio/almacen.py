@@ -83,6 +83,7 @@ class Almacen:
         return filas
 
     def _cerrar(self) -> None:
-        with suppress(*self._dialecto.reconectables):
-            self._conexion.close()
+        if self._conexion is not None:
+            with suppress(*self._dialecto.reconectables):
+                self._conexion.close()
         self._conexion = None
