@@ -3,7 +3,7 @@
   import Ciudades from "./Ciudades.svelte";
   import { usarPanel } from "../../estado/contexto.js";
   import { centesimos } from "../../lib/formato.js";
-  import { CAJA, CONTORNO, proyectar, rectanguloDe } from "../../lib/mapa.js";
+  import { CAJA, CONTORNO, PROVINCIAS, proyectar, rectanguloDe } from "../../lib/mapa.js";
 
   let { vigente, conteos, puntos, conFocos, senalada, alSenalar } = $props();
 
@@ -53,6 +53,7 @@
       {/each}
     </g>
   </g>
+  <path class="provincias" d={PROVINCIAS} />
   <path class="borde" d={CONTORNO} />
   <Ciudades />
   {#each aros as [tipo, zona, clave] (tipo)}
@@ -66,7 +67,8 @@
 <style>
   svg { display: block; width: 100%; height: auto; overflow: visible; }
   .tierra { fill: var(--relleno); }
-  .borde { fill: none; stroke: var(--tinta); stroke-opacity: 0.45; stroke-width: 2; stroke-linejoin: round; }
+  .provincias { fill: none; stroke: var(--tinta); stroke-opacity: 0.3; stroke-width: 1.2; stroke-dasharray: 5 3; pointer-events: none; }
+  .borde { fill: none; pointer-events: none; stroke: var(--tinta); stroke-opacity: 0.45; stroke-width: 2; stroke-linejoin: round; }
   .focos circle { fill: var(--tinta); stroke: var(--sobre-tinta); stroke-width: 1.2; }
   text { dominant-baseline: central; pointer-events: none; }
   .cifras text { font: 700 15px var(--cifras); text-anchor: middle; transition: opacity 200ms ease; }

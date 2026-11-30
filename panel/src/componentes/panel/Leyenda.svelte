@@ -20,7 +20,7 @@
     <li><i data-nivel={nivel} aria-hidden="true"></i>{texto}</li>
   {/each}
 </ul>
-<p class="credito">El número de cada zona en riesgo medio o alto es su probabilidad en por ciento. Límites: {FUENTE_LIMITES}.</p>
+<p class="credito">El número de cada zona en riesgo medio o alto es su probabilidad en por ciento. Las líneas punteadas separan las provincias. Límites: {FUENTE_LIMITES}.</p>
 
 <style>
   .leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 13px; color: var(--tenue); }

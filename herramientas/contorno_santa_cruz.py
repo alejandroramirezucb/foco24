@@ -2,48 +2,48 @@ import json
 import math
 import sys
 from collections import Counter, defaultdict
+from itertools import pairwise
 from pathlib import Path
 
 from dominio.grilla import NORTE, OESTE
 from dominio.rutas import RAIZ
+from herramientas.limites import Punto, provincias
 
-PROVINCIAS = {"Andrés Ibáñez", "Angel Sandoval", "Chiquitos", "Cordillera", "Florida", "Germán Busch", "Guarayos",
-              "Ichilo", "Velasco", "Manuel María Caballero", "Ñuflo De Chávez", "Obispo Santistéban", "Sara",
-              "Vallegrande", "Warnes"}
 LATITUD_MEDIA = -17.0
 ESCALA = 100
 TOLERANCIA = 0.008
 DESTINO = RAIZ / "panel" / "src" / "lib" / "santa_cruz.json"
 
-Punto = tuple[float, float]
+Arista = tuple[Punto, Punto]
 
 
-def aristas_exteriores(provincias: list[dict]) -> list[tuple[Punto, Punto]]:
-    cuentas = Counter()
-    for provincia in provincias:
-        for anillo in provincia["geometry"]["coordinates"]:
-            puntos = [tuple(punto) for punto in anillo]
-            cuentas.update(frozenset(par) for par in zip(puntos, puntos[1:]))
-    return [tuple(arista) for arista, veces in cuentas.items() if veces == 1]
+def aristas(anillos: list[list[Punto]]) -> tuple[list[Arista], list[Arista]]:
+    cuentas = Counter(frozenset(par) for anillo in anillos for par in pairwise(anillo))
+    exteriores = [tuple(arista) for arista, veces in cuentas.items() if veces == 1]
+    interiores = [tuple(arista) for arista, veces in cuentas.items() if veces == 2]
+    return exteriores, interiores
 
 
-def encadenar(aristas: list[tuple[Punto, Punto]]) -> list[list[Punto]]:
+def encadenar(lista: list[Arista]) -> list[list[Punto]]:
     vecinos = defaultdict(list)
-    for a, b in aristas:
+    for a, b in lista:
         vecinos[a].append(b)
         vecinos[b].append(a)
-    anillos, usados = [], set()
-    for inicio in vecinos:
-        if inicio in usados:
+    usadas, cadenas = set(), []
+    for a, b in lista:
+        if frozenset((a, b)) in usadas:
             continue
-        anillo, actual = [inicio], inicio
-        usados.add(inicio)
-        while siguiente := next((punto for punto in vecinos[actual] if punto not in usados), None):
-            anillo.append(siguiente)
-            usados.add(siguiente)
-            actual = siguiente
-        anillos.append(anillo)
-    return anillos
+        usadas.add(frozenset((a, b)))
+        cadena = [a, b]
+        for extremo in (0, -1):
+            while len(vecinos[cadena[extremo]]) == 2:
+                siguiente = next((p for p in vecinos[cadena[extremo]] if frozenset((cadena[extremo], p)) not in usadas), None)
+                if siguiente is None:
+                    break
+                usadas.add(frozenset((cadena[extremo], siguiente)))
+                cadena.insert(0, siguiente) if extremo == 0 else cadena.append(siguiente)
+        cadenas.append(cadena)
+    return cadenas
 
 
 def simplificar(puntos: list[Punto], tolerancia: float) -> list[Punto]:
@@ -63,29 +63,29 @@ def proyectar(longitud: float, latitud: float) -> Punto:
             round((NORTE - latitud) * ESCALA, 1))
 
 
-def trazo(anillo: list[Punto]) -> str:
-    mitad = len(anillo) // 2
-    puntos = simplificar(anillo[:mitad + 1], TOLERANCIA)[:-1] + simplificar(anillo[mitad:] + anillo[:1], TOLERANCIA)
-    planos = [proyectar(*punto) for punto in puntos[:-1]]
-    return "M" + "L".join(f"{x:g},{y:g}" for x, y in planos) + "Z"
+def trazo(cadena: list[Punto], cerrada: bool) -> str:
+    mitad = len(cadena) // 2
+    puntos = simplificar(cadena[:mitad + 1], TOLERANCIA)[:-1] + simplificar(cadena[mitad:], TOLERANCIA)
+    planos = [proyectar(*punto) for punto in puntos]
+    return "M" + "L".join(f"{x:g},{y:g}" for x, y in planos) + ("Z" if cerrada else "")
 
 
 def construir(geojson: Path) -> dict:
-    datos = json.loads(geojson.read_text(encoding="utf-8"))
-    provincias = [rasgo for rasgo in datos["features"] if rasgo["properties"]["shapeName"] in PROVINCIAS]
-    anillos = sorted(encadenar(aristas_exteriores(provincias)), key=len, reverse=True)
-    planos = [proyectar(*punto) for anillo in anillos for punto in anillo]
+    exteriores, interiores = aristas(list(provincias(geojson).values()))
+    contorno = [cadena for cadena in encadenar(exteriores) if len(cadena) > 10]
+    planos = [proyectar(*punto) for cadena in contorno for punto in cadena]
     xs, ys = [x for x, _ in planos], [y for _, y in planos]
     return {
         "fuente": "geoBoundaries, BOL ADM2 2015 (GeoBolivia), dominio público",
         "proyeccion": {"oeste": OESTE, "norte": NORTE, "escala_x": round(math.cos(math.radians(LATITUD_MEDIA)) * ESCALA, 4),
                        "escala_y": ESCALA},
         "caja": [min(xs), min(ys), round(max(xs) - min(xs), 1), round(max(ys) - min(ys), 1)],
-        "contorno": "".join(trazo(anillo) for anillo in anillos if len(anillo) > 10),
+        "contorno": "".join(trazo(cadena[:-1] if cadena[0] == cadena[-1] else cadena, True) for cadena in contorno),
+        "provincias": "".join(trazo(cadena, False) for cadena in encadenar(interiores)),
     }
 
 
 if __name__ == "__main__":
-    contorno = construir(Path(sys.argv[1]))
-    DESTINO.write_text(json.dumps(contorno, ensure_ascii=False), encoding="utf-8")
-    print(DESTINO, len(contorno["contorno"]), contorno["caja"])
+    limites = construir(Path(sys.argv[1]))
+    DESTINO.write_text(json.dumps(limites, ensure_ascii=False), encoding="utf-8")
+    print(DESTINO, len(limites["contorno"]), len(limites["provincias"]), limites["caja"])

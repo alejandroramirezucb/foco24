@@ -6,6 +6,7 @@ const { oeste, norte, escala_x: escalaX, escala_y: escalaY } = santaCruz.proyecc
 const [x, y, ancho, alto] = santaCruz.caja;
 
 export const CONTORNO = santaCruz.contorno;
+export const PROVINCIAS = santaCruz.provincias;
 export const FUENTE_LIMITES = santaCruz.fuente;
 export const CAJA = { x: x - MARGEN, y: y - MARGEN, ancho: ancho + 2 * MARGEN, alto: alto + 2 * MARGEN };
 export const CELDA = { ancho: LADO * escalaX, alto: LADO * escalaY };
