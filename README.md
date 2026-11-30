@@ -10,7 +10,7 @@
 ![Svelte](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-[Informe técnico](https://github.com/alejandroramirezucb/foco24/releases) · [Notebooks](notebooks/) · [Inicio rápido](#inicio-rápido) · [Despliegue](#despliegue-en-render)
+[Informes y exposición](https://github.com/alejandroramirezucb/foco24/releases) · [Notebooks](notebooks/) · [Inicio rápido](#inicio-rápido) · [Despliegue](#despliegue-en-render)
 
 </div>
 
@@ -20,7 +20,7 @@
 
 Foco24 estima, para cada una de las 129 zonas de 0,50° de Santa Cruz, la probabilidad de que mañana haya al menos un foco de fuego detectado por VIIRS (NASA FIRMS, satélite NOAA-20), y la traduce en un nivel de riesgo bajo, medio o alto. Un proveedor reúne el clima de Open-Meteo y los focos del INPE y de NASA FIRMS, el servicio predice con un modelo XGBoost serializado y el panel muestra el resultado en vivo.
 
-En la prueba de 2025 el modelo `foco24-5` obtuvo una PR AUC de 0,76, contra 0,45 de la persistencia. El análisis completo está en el informe técnico del release.
+En la prueba de 2025 el modelo `foco24-5` obtuvo una PR AUC de 0,76, contra 0,45 de la persistencia. Con casi la misma cantidad de zonas en alerta por día que la regla de mirar el mapa de focos de hoy, cubrió 1 800 días-zona con fuego contra 1 570 e hizo 877 alertas sin fuego contra 1 082. El release trae el informe técnico, el informe ejecutivo y las diapositivas de la exposición.
 
 ## Arquitectura
 
