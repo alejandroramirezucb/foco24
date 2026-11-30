@@ -1,5 +1,5 @@
 <script>
-  import { porcentaje } from "../../lib/formato.js";
+  import { enumerar, porcentaje } from "../../lib/formato.js";
   import { rectanguloDe } from "../../lib/mapa.js";
 
   let { zona, evento, focos = null, anterior = false, elegida = false, atenuada = false, alElegir, alSenalar } = $props();
@@ -9,7 +9,7 @@
   let rectangulo = $derived(rectanguloDe(zona));
   let detalleFocos = $derived(focos === null ? "" : `, ${focos} ${focos === 1 ? "foco detectado" : "focos detectados"} en 24 horas`);
   let descripcion = $derived(
-    `Zona ${zona.id}, ${zona.provincia}, ${evento ? porcentaje(evento.probabilidad) : "sin predicción"}`
+    `Zona ${zona.id}, ${enumerar(zona.provincias)}, ${evento ? porcentaje(evento.probabilidad) : "sin predicción"}`
       + `${anterior ? ", de un día anterior" : ""}${detalleFocos}`,
   );
 

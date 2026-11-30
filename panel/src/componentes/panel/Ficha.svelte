@@ -2,7 +2,7 @@
   import Chip from "../ui/Chip.svelte";
   import Cifra from "../ui/Cifra.svelte";
   import { NIVELES } from "../../lib/etiquetas.js";
-  import { fechaCorta, porcentaje } from "../../lib/formato.js";
+  import { cifra, enumerar, fechaCorta, porcentaje } from "../../lib/formato.js";
   import { posicionEnCaja, rectanguloDe } from "../../lib/mapa.js";
 
   let { zona, evento, focos = null, anterior = false } = $props();
@@ -11,6 +11,8 @@
 
   let posicion = $derived(posicionEnCaja(rectanguloDe(zona)));
   let debajo = $derived(posicion.arriba < LIMITE_SUPERIOR);
+  let reparto = $derived(zona.provincias.length < 2 ? ""
+    : `Abarca ${enumerar(zona.provincias.map((nombre, i) => `${nombre} (${cifra(zona.porcentajes[i], 2, true)} %)`))}`);
   let textoFocos = $derived(
     focos === null ? "" : focos === 0 ? "Sin focos detectados en las últimas 24 h"
       : `${focos} ${focos === 1 ? "foco detectado" : "focos detectados"} en las últimas 24 h`,
@@ -31,6 +33,7 @@
     <p class="detalle">Todavía sin predicción</p>
   {/if}
   {#if textoFocos}<p class="detalle">{textoFocos}</p>{/if}
+  {#if reparto}<p class="detalle reparto">{reparto}</p>{/if}
 </div>
 
 <style>
@@ -55,6 +58,7 @@
   .riesgo { display: flex; align-items: center; gap: 8px; margin: 6px 0 4px; }
   .riesgo .cifra { font: 800 24px/1 var(--texto); letter-spacing: -0.02em; }
   .detalle { color: var(--tenue); }
+  .reparto { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--separador); }
 
   @keyframes aparecer { from { opacity: 0; } }
 </style>

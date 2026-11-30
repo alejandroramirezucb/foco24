@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { duracion, edad, proxima, vigencia } from "../src/lib/fuentes.js";
-import { cifra, milisegundos } from "../src/lib/formato.js";
+import { cifra, enumerar, milisegundos } from "../src/lib/formato.js";
 
 const AHORA = Date.parse("2026-11-27T16:00:00Z");
 const fuente = (respuesta_en, cada_s = 600) => ({ nombre: "inpe", respuesta_en, cada_s });
@@ -45,5 +45,10 @@ describe("próxima consulta y cifras", () => {
     expect(cifra(-1.5, 2, true)).toBe("−1,50");
     expect(milisegundos(797.4)).toBe("797 ms");
     expect(milisegundos(22768)).toBe("22,77 s");
+  });
+
+  it("enumera provincias con comas y una y final", () => {
+    expect(enumerar(["Sara"])).toBe("Sara");
+    expect(enumerar(["Obispo Santistevan", "Sara", "Warnes"])).toBe("Obispo Santistevan, Sara y Warnes");
   });
 });

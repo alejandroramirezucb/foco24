@@ -29,6 +29,11 @@ describe("registros recibidos", () => {
     expect(coincide(evento(1, 0), { provincia: "Chiquitos", nivel: "", zona: "" })).toBe(true);
     expect(coincide(evento(1, 0), { provincia: "Sara", nivel: "", zona: "" })).toBe(false);
   });
+
+  it("una zona compartida coincide con todas las provincias que cubre", () => {
+    const provinciasDe = () => ["Ñuflo de Chávez", "Warnes"];
+    expect(coincide(evento(1, 0), { provincia: "Warnes", nivel: "", zona: "" }, provinciasDe)).toBe(true);
+  });
 });
 
 describe("provincias por riesgo", () => {
@@ -38,5 +43,11 @@ describe("provincias por riesgo", () => {
       zona("Sara", 0.05, "bajo"), zona("Chiquitos", 0.12, "medio"), zona("Chiquitos", 0.22, "alto"), zona("Sara", 0.09, "medio"),
     ], 6);
     expect(resumen.map((p) => [p.provincia, p.maxima, p.nivel, p.enRiesgo])).toEqual([["Chiquitos", 0.22, "alto", 2], ["Sara", 0.09, "medio", 1]]);
+  });
+
+  it("cuenta una zona compartida en cada provincia que cubre", () => {
+    const provinciasDe = (evento) => (evento.zona === "Z0804" ? ["Ñuflo de Chávez", "Warnes"] : [evento.provincia]);
+    const resumen = provinciasPorRiesgo([{ zona: "Z0804", provincia: "Ñuflo de Chávez", probabilidad: 0.4, nivel: "alto" }], 6, provinciasDe);
+    expect(resumen.map((p) => p.provincia)).toEqual(["Ñuflo de Chávez", "Warnes"]);
   });
 });

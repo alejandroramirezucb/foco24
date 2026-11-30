@@ -22,11 +22,11 @@
 
   function atenuada(zona, evento) {
     const { provincia, nivel } = panel.filtro;
-    return Boolean((provincia && zona.provincia !== provincia) || (nivel && evento?.nivel !== nivel));
+    return Boolean((provincia && !zona.provincias.includes(provincia)) || (nivel && evento?.nivel !== nivel));
   }
 
   function elegir(zona) {
-    const otraProvincia = panel.filtro.provincia && panel.filtro.provincia !== zona.provincia;
+    const otraProvincia = panel.filtro.provincia && !zona.provincias.includes(panel.filtro.provincia);
     panel.filtrar({ zona: panel.filtro.zona === zona.id ? "" : zona.id, ...(otraProvincia ? { provincia: "" } : {}) });
   }
 </script>

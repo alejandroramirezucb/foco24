@@ -4,8 +4,12 @@ const AVISO_SILENCIO = { tipo: "silencio", mensaje: "La fuente no envía datos h
 
 export const problemaDelRegistro = (evento) => evento.alertas.some((alerta) => alerta.tipo !== "deriva");
 
-export const coincide = (evento, filtro) =>
-  Object.entries(filtro).every(([campo, valor]) => !valor || evento[campo] === valor);
+const PROPIAS = (evento) => [evento.provincia];
+
+export const coincide = (evento, filtro, provinciasDe = PROPIAS) =>
+  (!filtro.provincia || provinciasDe(evento).includes(filtro.provincia))
+  && (!filtro.nivel || evento.nivel === filtro.nivel)
+  && (!filtro.zona || evento.zona === filtro.zona);
 
 export function contarNiveles(eventos) {
   const cuentas = { bajo: 0, medio: 0, alto: 0 };
@@ -13,14 +17,16 @@ export function contarNiveles(eventos) {
   return cuentas;
 }
 
-export function provinciasPorRiesgo(eventos, limite) {
+export function provinciasPorRiesgo(eventos, limite, provinciasDe = PROPIAS) {
   const grupos = new Map();
   for (const evento of eventos) {
-    const grupo = grupos.get(evento.provincia) ?? { provincia: evento.provincia, zonas: 0, enRiesgo: 0, maxima: 0, nivel: "bajo" };
-    grupo.zonas += 1;
-    grupo.enRiesgo += evento.nivel === "bajo" ? 0 : 1;
-    if (evento.probabilidad > grupo.maxima) Object.assign(grupo, { maxima: evento.probabilidad, nivel: evento.nivel });
-    grupos.set(evento.provincia, grupo);
+    for (const provincia of provinciasDe(evento)) {
+      const grupo = grupos.get(provincia) ?? { provincia, zonas: 0, enRiesgo: 0, maxima: 0, nivel: "bajo" };
+      grupo.zonas += 1;
+      grupo.enRiesgo += evento.nivel === "bajo" ? 0 : 1;
+      if (evento.probabilidad > grupo.maxima) Object.assign(grupo, { maxima: evento.probabilidad, nivel: evento.nivel });
+      grupos.set(provincia, grupo);
+    }
   }
   return [...grupos.values()].sort((a, b) => b.maxima - a.maxima).slice(0, limite);
 }

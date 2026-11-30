@@ -10,14 +10,14 @@
   const panel = usarPanel();
   const VISIBLES = 6;
 
-  let resumen = $derived(provinciasPorRiesgo(panel.ultimos.values(), VISIBLES));
+  let resumen = $derived(provinciasPorRiesgo(panel.ultimos.values(), VISIBLES, panel.provinciasDe));
   let escala = $derived(resumen[0]?.maxima || 1);
 
   const alternar = (provincia) =>
     panel.filtrar({ provincia: panel.filtro.provincia === provincia ? "" : provincia });
 </script>
 
-<Modulo titulo="Provincias por riesgo" nota="Zona más alta de cada una" area="prov">
+<Modulo titulo="Provincias por riesgo" nota="Zona más alta que toca cada una" area="prov">
   {#if resumen.length}
     <ol class="provincias">
       {#each resumen as { provincia, zonas, enRiesgo, maxima, nivel } (provincia)}

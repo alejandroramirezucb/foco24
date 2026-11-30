@@ -7,12 +7,13 @@
   import Vacio from "../ui/Vacio.svelte";
   import { usarPanel } from "../../estado/contexto.js";
   import { ALERTAS, NIVELES, etiquetaDe } from "../../lib/etiquetas.js";
-  import { coordenadas, fechaCorta, hora, numeroRegistro, porcentaje } from "../../lib/formato.js";
+  import { coordenadas, enumerar, fechaCorta, hora, numeroRegistro, porcentaje } from "../../lib/formato.js";
   import { problemaDelRegistro } from "../../lib/registros.js";
 
   const panel = usarPanel();
 
   let ultimo = $derived(panel.filtrados[0]);
+  let otras = $derived(ultimo ? panel.provinciasDe(ultimo).filter((nombre) => nombre !== ultimo.provincia) : []);
   let titulo = $derived(panel.filtro.zona ? `Última predicción de ${panel.filtro.zona}` : "Última predicción");
 </script>
 
@@ -25,7 +26,7 @@
       </p>
       <p class="zona">
         {ultimo.provincia}
-        <small>Zona {ultimo.zona} · {coordenadas(ultimo.latitud, ultimo.longitud)}</small>
+        <small>Zona {ultimo.zona} · {coordenadas(ultimo.latitud, ultimo.longitud)}{#if otras.length} · también {enumerar(otras)}{/if}</small>
       </p>
       <p class="numero">
         <strong>{porcentaje(ultimo.probabilidad)}</strong>

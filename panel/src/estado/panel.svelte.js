@@ -21,6 +21,7 @@ export class Panel {
 
   #api;
   #conectar;
+  #provincias = new Map();
 
   constructor(api, conectar) {
     this.#api = api;
@@ -36,12 +37,15 @@ export class Panel {
   async iniciar() {
     try {
       this.config = await this.#api.configuracion();
+      this.config.zonas.forEach((zona) => this.#provincias.set(zona.id, zona.provincias));
       await this.#recargar();
       return this.#conectar({ alEvento: (evento) => this.#registrar(evento), alEstado: (estado) => this.#cambiar(estado) });
     } catch (error) {
       this.error = error.message;
     }
   }
+
+  provinciasDe = (evento) => this.#provincias.get(evento.zona) ?? [evento.provincia];
 
   filtrar(cambios) {
     const sinZona = "provincia" in cambios && !("zona" in cambios) ? { zona: "" } : {};
@@ -77,7 +81,7 @@ export class Panel {
     this.ultimos.set(evento.zona, evento);
     this.recientes = [evento, ...this.recientes].slice(0, LIMITE);
     if (!this.filtroActivo) this.filtrados = this.recientes;
-    else if (coincide(evento, this.filtro)) this.filtrados = [evento, ...this.filtrados].slice(0, LIMITE);
+    else if (coincide(evento, this.filtro, this.provinciasDe)) this.filtrados = [evento, ...this.filtrados].slice(0, LIMITE);
   }
 
   async #cambiar(estado) {

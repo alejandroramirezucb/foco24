@@ -17,7 +17,7 @@
 
   let provincias = $derived([
     { valor: "", texto: "Todas las provincias" },
-    ...[...new Set(panel.config.zonas.map((zona) => zona.provincia))]
+    ...[...new Set(panel.config.zonas.flatMap((zona) => zona.provincias))]
       .sort(ordenar)
       .map((provincia) => ({ valor: provincia, texto: provincia })),
   ]);
@@ -25,7 +25,7 @@
   let zonas = $derived([
     { valor: "", texto: "Todas las zonas" },
     ...panel.config.zonas
-      .filter((zona) => !panel.filtro.provincia || zona.provincia === panel.filtro.provincia)
+      .filter((zona) => !panel.filtro.provincia || zona.provincias.includes(panel.filtro.provincia))
       .map((zona) => ({ valor: zona.id, texto: `${zona.id} · ${zona.provincia}` })),
   ]);
 </script>

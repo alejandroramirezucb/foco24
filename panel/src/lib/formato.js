@@ -24,6 +24,9 @@ export const hora = (iso) => new Date(iso).toLocaleTimeString(LOCALE, { hour12: 
 export const fechaCorta = (iso) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "short" });
 
+export const enumerar = (partes) =>
+  partes.length < 2 ? partes.join("") : `${partes.slice(0, -1).join(", ")} y ${partes.at(-1)}`;
+
 export const numeroRegistro = (id) => String(id).padStart(6, "0");
 
 export const coordenadas = (latitud, longitud) =>
