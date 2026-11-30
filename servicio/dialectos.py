@@ -16,6 +16,7 @@ class Dialecto:
     clave: str
     marcador: str
     extraccion: str
+    reconectables: tuple[type[Exception], ...]
 
     def esquema(self) -> list[str]:
         return [sentencia.format(clave=self.clave) for sentencia in ESQUEMA_SQL]
@@ -27,15 +28,22 @@ class Dialecto:
         return consulta.replace("?", self.marcador)
 
 
+def _abrir_sqlite(ruta: str) -> sqlite3.Connection:
+    conexion = sqlite3.connect(ruta, timeout=10, check_same_thread=False)
+    conexion.execute("PRAGMA journal_mode=WAL")
+    conexion.execute("PRAGMA synchronous=NORMAL")
+    return conexion
+
+
 def sqlite(ruta: str) -> Dialecto:
-    return Dialecto(lambda: sqlite3.connect(ruta, timeout=10), "INTEGER PRIMARY KEY AUTOINCREMENT",
-                    "?", "json_extract(cuerpo, '$.{}')")
+    return Dialecto(lambda: _abrir_sqlite(ruta), "INTEGER PRIMARY KEY AUTOINCREMENT",
+                    "?", "json_extract(cuerpo, '$.{}')", (sqlite3.OperationalError,))
 
 
 def postgres(url: str) -> Dialecto:
     import psycopg
     return Dialecto(lambda: psycopg.connect(url), "BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY",
-                    "%s", "(cuerpo::jsonb ->> '{}')")
+                    "%s", "(cuerpo::jsonb ->> '{}')", (psycopg.OperationalError, psycopg.InterfaceError))
 
 
 def elegir_dialecto(destino: str) -> Dialecto:

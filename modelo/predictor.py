@@ -21,7 +21,9 @@ class Razon:
 class Predictor:
     def __init__(self, modelo: ModeloCargado):
         self._pipeline = modelo.pipeline
-        self._medianas = modelo.referencia[list(NOMBRES)].median()
+        self._usar_un_hilo()
+        self._medianas = modelo.referencia[list(NOMBRES)].median().to_numpy(dtype=float)
+        self._diagonal = np.arange(len(NOMBRES))
 
     def predecir(self, datos: dict) -> tuple[float, list[Razon]]:
         filas = self._filas_contrafactuales(datos)
@@ -30,14 +32,17 @@ class Predictor:
         aportes = base - probabilidades[1:]
         return base, self._razones(datos, aportes)
 
+    def _usar_un_hilo(self) -> None:
+        nombre, estimador = self._pipeline.steps[-1]
+        if "n_jobs" in estimador.get_params():
+            self._pipeline.set_params(**{f"{nombre}__n_jobs": 1})
+
     def _filas_contrafactuales(self, datos: dict) -> pd.DataFrame:
-        original = pd.DataFrame([datos], columns=list(NOMBRES), dtype=float)
-        filas = [original]
-        for nombre in NOMBRES:
-            variante = original.copy()
-            variante[nombre] = self._medianas[nombre]
-            filas.append(variante)
-        return pd.concat(filas, ignore_index=True)
+        original = np.array([np.nan if datos.get(nombre) is None else datos[nombre] for nombre in NOMBRES],
+                            dtype=float)
+        filas = np.tile(original, (len(NOMBRES) + 1, 1))
+        filas[self._diagonal + 1, self._diagonal] = self._medianas
+        return pd.DataFrame(filas, columns=list(NOMBRES))
 
     def _razones(self, datos: dict, aportes: np.ndarray) -> list[Razon]:
         orden = np.argsort(-np.abs(aportes))[:RAZONES_VISIBLES]
@@ -46,4 +51,4 @@ class Predictor:
     @staticmethod
     def _razon(nombre: str, valor: float | None, aporte: float) -> Razon:
         variable = POR_NOMBRE[nombre]
-        return Razon(nombre, variable.etiqueta, valor, variable.unidad, round(float(aporte) * 100, 1))
+        return Razon(nombre, variable.etiqueta, valor, variable.unidad, round(float(aporte) * 100, 2))

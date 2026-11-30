@@ -36,7 +36,7 @@ class Procesador:
         probabilidad, razones = self._predictor.predecir(revision.limpio)
         alertas = self._alertas(revision) + self._vigia.observar(revision.limpio)
         evento = self._evento(registro, zona, probabilidad, razones, alertas)
-        evento["latencia_ms"] = round((perf_counter() - inicio) * 1000, 1)
+        evento["latencia_ms"] = round((perf_counter() - inicio) * 1000, 2)
         evento["id"] = self._almacen.guardar(evento)
         self._difusor.publicar(evento)
         return evento

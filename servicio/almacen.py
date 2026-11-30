@@ -1,5 +1,6 @@
 import json
-from contextlib import closing
+import threading
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -17,7 +18,7 @@ class Filtro:
 
     def condicion(self, dialecto: Dialecto) -> tuple[str, list]:
         activos = [(campo, valor) for campo, valor in vars(self).items() if valor]
-        clausulas = " AND ".join(f"{dialecto.campo(campo)} = ?" for campo, _ in activos)
+        clausulas = " AND ".join(f"{campo if campo == 'zona' else dialecto.campo(campo)} = ?" for campo, _ in activos)
         return (f"WHERE {clausulas}" if clausulas else ""), [valor for _, valor in activos]
 
 
@@ -25,6 +26,9 @@ class Almacen:
     def __init__(self, destino: Path | str, maximo: int = MAXIMO_EVENTOS, poda_cada: int = PODA_CADA):
         self._dialecto = elegir_dialecto(str(destino))
         self._maximo, self._poda_cada = maximo, poda_cada
+        self._candado = threading.Lock()
+        self._conexion = None
+        self._ultimos: dict[str, dict] | None = None
         for sentencia in self._dialecto.esquema():
             self._ejecutar(sentencia)
 
@@ -35,6 +39,8 @@ class Almacen:
         identificador = filas[0][0]
         if identificador % self._poda_cada == 0:
             self._ejecutar("DELETE FROM eventos WHERE id <= ?", (identificador - self._maximo,))
+        if self._ultimos is not None:
+            self._ultimos[evento["zona"]] = {**evento, "id": identificador}
         return identificador
 
     def recientes(self, limite: int, filtro: Filtro | None = None) -> list[dict]:
@@ -43,7 +49,10 @@ class Almacen:
                           [*valores, limite])
 
     def ultimos_por_zona(self) -> list[dict]:
-        return self._leer("SELECT id, cuerpo FROM eventos WHERE id IN (SELECT MAX(id) FROM eventos GROUP BY zona)")
+        if self._ultimos is None:
+            consulta = "SELECT id, cuerpo FROM eventos WHERE id IN (SELECT MAX(id) FROM eventos GROUP BY zona)"
+            self._ultimos = {evento["zona"]: evento for evento in self._leer(consulta)}
+        return list(self._ultimos.values())
 
     def total(self) -> int:
         return self._ejecutar("SELECT COUNT(*) FROM eventos")[0][0]
@@ -52,6 +61,28 @@ class Almacen:
         return [{**json.loads(cuerpo), "id": id_} for id_, cuerpo in self._ejecutar(consulta, valores)]
 
     def _ejecutar(self, consulta: str, valores: list | tuple = ()) -> list[tuple]:
-        with closing(self._dialecto.conectar()) as conexion, conexion:
-            cursor = conexion.execute(self._dialecto.traducir(consulta), valores)
-            return cursor.fetchall() if cursor.description else []
+        with self._candado:
+            try:
+                return self._consultar(consulta, valores)
+            except self._dialecto.reconectables:
+                self._cerrar()
+                return self._consultar(consulta, valores)
+
+    def _consultar(self, consulta: str, valores: list | tuple) -> list[tuple]:
+        if self._conexion is None:
+            self._conexion = self._dialecto.conectar()
+        try:
+            cursor = self._conexion.execute(self._dialecto.traducir(consulta), valores)
+            filas = cursor.fetchall() if cursor.description else []
+        except self._dialecto.reconectables:
+            raise
+        except Exception:
+            self._conexion.rollback()
+            raise
+        self._conexion.commit()
+        return filas
+
+    def _cerrar(self) -> None:
+        with suppress(*self._dialecto.reconectables):
+            self._conexion.close()
+        self._conexion = None
