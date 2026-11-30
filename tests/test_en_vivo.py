@@ -7,8 +7,8 @@ import pytest
 
 from dominio.rutas import ZONAS, variable_de_entorno
 from dominio.zonas import cargar_zonas
-from proveedor.firms import MODIS_EN_VIVO, Firms
 from proveedor.calendario import BOLIVIA
+from proveedor.firms import MODIS_EN_VIVO, Firms
 from proveedor.historia import conteos_por_dia, ultimo_dia
 from proveedor.inpe import BASE, PATRON, Inpe
 from proveedor.open_meteo import OpenMeteo

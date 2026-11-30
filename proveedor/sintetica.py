@@ -9,9 +9,9 @@ from dominio.esquema import POR_NOMBRE
 from dominio.zonas import Zona
 from modelo.repositorio import leer_referencia, version_actual
 from proveedor.ajustes import ajustar_clima, elegir_filas
+from proveedor.calendario import manana_en_bolivia, miles
 from proveedor.calibrador import Calibrador
 from proveedor.consulta import Consulta
-from proveedor.calendario import manana_en_bolivia, miles
 
 PRONOSTICO = ("temperatura_max", "humedad_min", "precipitacion", "viento_max", "deficit_vapor", "humedad_suelo")
 VARIACION = 0.05

@@ -7,7 +7,12 @@ from dominio.zonas import Zona
 from proveedor.calendario import hoy_en_bolivia, miles
 from proveedor.consulta import Consulta
 from proveedor.firms import MODIS_EN_VIVO, Firms, FocoFirms
-from proveedor.historia import conteos_por_dia, terra_de_noche, ultimo_dia, viirs_por_dia
+from proveedor.historia import (
+    conteos_por_dia,
+    terra_de_noche,
+    ultimo_dia,
+    viirs_por_dia,
+)
 from proveedor.inpe import Foco, Inpe, de_referencia
 from proveedor.mapa import Mapa
 from proveedor.open_meteo import OpenMeteo

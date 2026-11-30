@@ -3,8 +3,8 @@ from random import Random
 from dominio.calibracion import Calibracion
 from dominio.esquema import NOMBRES, revisar
 from dominio.rutas import MODELOS
-from proveedor.calibrador import Calibrador
 from proveedor.calendario import manana_en_bolivia
+from proveedor.calibrador import Calibrador
 from proveedor.sintetica import FuenteSintetica
 
 
