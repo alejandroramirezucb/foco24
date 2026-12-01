@@ -61,7 +61,7 @@ foco24/
 │   └── pruebas/         Pruebas con Vitest
 ├── notebooks/           Siete notebooks, figuras y resultados.json
 ├── tests/               Pruebas con pytest
-├── herramientas/        Reconstrucción de las zonas desde el INPE y contorno del departamento
+├── herramientas/        Zonas desde el INPE, contorno del departamento y mediciones del informe
 ├── datos/zonas.json     Las 129 zonas; el resto de datos/ se genera y no se versiona
 ├── Dockerfile           Imagen con el panel compilado y los dos procesos
 ├── compose.yaml         Postgres, servicio y proveedor
@@ -162,6 +162,16 @@ El proveedor consulta cada fuente en un hilo aparte y en paralelo, así que una 
 | NASA FIRMS, MODIS | 30 min | Focos nocturnos de Terra |
 
 El contorno del mapa sale de los límites de provincias de [geoBoundaries](https://www.geoboundaries.org/) (BOL ADM2, dominio público). Para regenerarlo se descarga `geoBoundaries-BOL-ADM2_simplified.geojson` y se corre `python -m herramientas.contorno_santa_cruz <archivo>`, que escribe `panel/src/lib/santa_cruz.json`. Con el mismo archivo, `python -m herramientas.provincias_oficiales <archivo>` asigna a cada zona de `datos/zonas.json` todas las provincias oficiales que cubren al menos el 5 % de su celda; la principal es la de más superficie.
+
+## Mediciones del informe fuera de los notebooks
+
+Estas tres herramientas leen `datos/particiones.joblib` y `datos/candidatos/xgboost.joblib`, que generan los notebooks, e imprimen el resultado en JSON; con una ruta como argumento también lo guardan.
+
+| Comando | Qué mide |
+|---|---|
+| `python -m herramientas.medir_impacto` | Alerta alta frente a la regla del mapa de hoy en 2025, con la misma carga diaria y por mes |
+| `python -m herramientas.medir_pronostico` | Efecto de usar el pronóstico de Open-Meteo del día anterior (Previous Runs API) en lugar del clima observado en 2025 |
+| `python -m herramientas.medir_terra_validacion` | Aporte de `terra_noche` en la validación por año, sin mirar 2025 |
 
 ## API
 
