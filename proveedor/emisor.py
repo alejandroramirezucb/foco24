@@ -6,6 +6,7 @@ import httpx
 
 INTENTOS = 3
 ESPERA_BASE = 1.0
+GUARDADO_S = 30.0
 
 
 class SinConexion(Exception):
@@ -34,9 +35,16 @@ class Emisor:
     def calibrar(self, calibracion: dict) -> dict | None:
         return self._una_vez("PUT", "/generador", calibracion)
 
-    def _una_vez(self, metodo: str, ruta: str, cuerpo: dict | None = None) -> dict | None:
+    def recuerdo(self, nombre: str) -> dict | None:
+        return self._una_vez("GET", f"/memoria/{nombre}", espera_s=GUARDADO_S)
+
+    def recordar(self, nombre: str, contenido: dict) -> None:
+        self._una_vez("PUT", f"/memoria/{nombre}", contenido, GUARDADO_S)
+
+    def _una_vez(self, metodo: str, ruta: str, cuerpo: dict | None = None, espera_s: float | None = None) -> dict | None:
         try:
-            respuesta = self._cliente.request(metodo, self._api + ruta, json=cuerpo)
+            opciones = {} if espera_s is None else {"timeout": espera_s}
+            respuesta = self._cliente.request(metodo, self._api + ruta, json=cuerpo, **opciones)
             respuesta.raise_for_status()
             return respuesta.json()
         except httpx.HTTPError:

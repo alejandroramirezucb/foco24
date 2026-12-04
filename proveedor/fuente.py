@@ -15,7 +15,7 @@ from proveedor.historia import (
 )
 from proveedor.inpe import Foco, Inpe, de_referencia
 from proveedor.mapa import Mapa
-from proveedor.open_meteo import OpenMeteo
+from proveedor.open_meteo import Pronosticador
 from proveedor.paralelo import en_paralelo
 from proveedor.variables import DIAS_DE_HISTORIA, Clima, Viirs, construir
 
@@ -25,7 +25,7 @@ REFRESCO_FIRMS_S = 1800
 
 
 class FuenteReal:
-    def __init__(self, open_meteo: OpenMeteo, inpe: Inpe, firms: Firms, zonas: list[Zona],
+    def __init__(self, open_meteo: Pronosticador, inpe: Inpe, firms: Firms, zonas: list[Zona],
                  informar: Callable[[dict], None], mapa: Mapa):
         self._open_meteo, self._inpe, self._firms = open_meteo, inpe, firms
         self._zonas, self._informar, self._mapa = zonas, informar, mapa

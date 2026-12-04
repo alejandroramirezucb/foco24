@@ -1,33 +1,13 @@
 import json
 import threading
 from contextlib import suppress
-from dataclasses import dataclass
 from pathlib import Path
 
-from servicio.dialectos import Dialecto, elegir_dialecto
+from servicio.dialectos import elegir_dialecto
+from servicio.filtro import Filtro
 
 MAXIMO_EVENTOS = 200_000
 PODA_CADA = 500
-
-
-@dataclass(frozen=True)
-class Filtro:
-    zonas: tuple[str, ...] | None = None
-    nivel: str | None = None
-    zona: str | None = None
-
-    def condicion(self, dialecto: Dialecto) -> tuple[str, list]:
-        clausulas, valores = [], []
-        if self.zonas is not None:
-            clausulas.append(f"zona IN ({', '.join('?' * len(self.zonas))})" if self.zonas else "1 = 0")
-            valores.extend(self.zonas)
-        if self.nivel:
-            clausulas.append(f"{dialecto.campo('nivel')} = ?")
-            valores.append(self.nivel)
-        if self.zona:
-            clausulas.append("zona = ?")
-            valores.append(self.zona)
-        return (f"WHERE {' AND '.join(clausulas)}" if clausulas else ""), valores
 
 
 class Almacen:
@@ -61,6 +41,15 @@ class Almacen:
             consulta = "SELECT id, cuerpo FROM eventos WHERE id IN (SELECT MAX(id) FROM eventos GROUP BY zona)"
             self._ultimos = {evento["zona"]: evento for evento in self._leer(consulta)}
         return list(self._ultimos.values())
+
+    def recordar(self, nombre: str, guardado_en: str, contenido: dict) -> None:
+        self._ejecutar("INSERT INTO memoria (nombre, guardado_en, contenido) VALUES (?, ?, ?) ON CONFLICT (nombre) "
+                       "DO UPDATE SET guardado_en = excluded.guardado_en, contenido = excluded.contenido",
+                       (nombre, guardado_en, json.dumps(contenido, ensure_ascii=False)))
+
+    def recuerdo(self, nombre: str) -> dict | None:
+        filas = self._ejecutar("SELECT guardado_en, contenido FROM memoria WHERE nombre = ?", (nombre,))
+        return {"guardado_en": filas[0][0], "contenido": json.loads(filas[0][1])} if filas else None
 
     def total(self) -> int:
         return self._ejecutar("SELECT COUNT(*) FROM eventos")[0][0]

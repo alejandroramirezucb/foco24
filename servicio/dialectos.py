@@ -5,6 +5,7 @@ from dataclasses import dataclass
 ESQUEMA_SQL = (
     "CREATE TABLE IF NOT EXISTS eventos (id {clave}, recibido_en TEXT NOT NULL, zona TEXT NOT NULL, cuerpo TEXT NOT NULL)",
     "CREATE INDEX IF NOT EXISTS eventos_por_zona ON eventos (zona, id)",
+    "CREATE TABLE IF NOT EXISTS memoria (nombre TEXT PRIMARY KEY, guardado_en TEXT NOT NULL, contenido TEXT NOT NULL)",
 )
 
 PREFIJOS_POSTGRES = ("postgres://", "postgresql://")

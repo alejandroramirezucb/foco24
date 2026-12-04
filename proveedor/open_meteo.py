@@ -1,3 +1,5 @@
+from typing import Protocol
+
 import httpx
 
 from dominio.zonas import Zona
@@ -17,6 +19,10 @@ DIARIAS = {
 ZONA_HORARIA = "America/La_Paz"
 DIAS_PREVIOS = 60
 LOTE = 50
+
+
+class Pronosticador(Protocol):
+    def pronostico(self, zonas: list[Zona]) -> dict[str, Clima]: ...
 
 
 class OpenMeteo:

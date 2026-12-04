@@ -11,14 +11,16 @@ import httpx
 from dominio.calibracion import ESCENARIOS, Calibracion
 from dominio.rutas import MODELOS, ZONAS, variable_de_entorno
 from dominio.zonas import Zona, cargar_zonas
+from proveedor.calendario import hoy_en_bolivia
 from proveedor.calibrador import Calibrador
 from proveedor.emisor import Emisor
 from proveedor.entrega import Entrega
 from proveedor.escenarios import Escenario
 from proveedor.firms import Firms
-from proveedor.fuente import FuenteReal
+from proveedor.fuente import REFRESCO_CLIMA_S, FuenteReal
 from proveedor.inpe import Inpe
 from proveedor.mapa import Mapa
+from proveedor.memoria_clima import ClimaGuardado
 from proveedor.open_meteo import OpenMeteo
 from proveedor.refresco import refrescar
 from proveedor.sintetica import FuenteSintetica
@@ -45,7 +47,8 @@ def crear_fuente(tipo: str, cliente: httpx.Client, zonas: list[Zona], emisor: Em
     if tipo == "sintetica":
         return FuenteSintetica(MODELOS, informar, calibrador)
     firms = Firms(cliente, variable_de_entorno("FIRMS_MAP_KEY"))
-    return FuenteReal(OpenMeteo(cliente), Inpe(cliente), firms, zonas, informar, Mapa(zonas, emisor.focos))
+    clima = ClimaGuardado(OpenMeteo(cliente), emisor, REFRESCO_CLIMA_S, hoy_en_bolivia)
+    return FuenteReal(clima, Inpe(cliente), firms, zonas, informar, Mapa(zonas, emisor.focos))
 
 
 def esperar_registro(fuente: FuenteReal | FuenteSintetica, zona: Zona, refresco: Thread) -> dict:

@@ -15,6 +15,7 @@ from servicio.difusor import Difusor
 from servicio.focos import crear_rutas_focos
 from servicio.fuentes import Fuentes, crear_rutas_fuentes
 from servicio.generador import crear_rutas_generador
+from servicio.memoria import crear_rutas_memoria
 from servicio.procesador import Procesador, ZonaDesconocida
 
 LATIDO_SEGUNDOS = 15
@@ -39,6 +40,7 @@ def crear_app(procesador: Procesador, almacen: Almacen, difusor: Difusor,
     app.include_router(crear_rutas_fuentes(Fuentes()))
     app.include_router(crear_rutas_generador())
     app.include_router(crear_rutas_focos())
+    app.include_router(crear_rutas_memoria(almacen))
 
     @app.post("/api/registros", status_code=201)
     def recibir(registro: Registro) -> dict:

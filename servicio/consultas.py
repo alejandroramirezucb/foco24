@@ -2,8 +2,9 @@ from typing import Literal
 
 from fastapi import APIRouter, Response
 
-from servicio.almacen import Almacen, Filtro
+from servicio.almacen import Almacen
 from servicio.exportacion import a_csv
+from servicio.filtro import Filtro
 
 MAXIMO_PANEL = 500
 MAXIMO_EXPORTACION = 20000

@@ -46,6 +46,7 @@ def destino(tmp_path):
     import psycopg
     with psycopg.connect(url) as conexion:
         conexion.execute("DROP TABLE IF EXISTS eventos")
+        conexion.execute("DROP TABLE IF EXISTS memoria")
     return url
 
 
