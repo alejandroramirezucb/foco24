@@ -2,7 +2,6 @@
   import Calibracion from "./Calibracion.svelte";
   import Chip from "../ui/Chip.svelte";
   import Cifra from "../ui/Cifra.svelte";
-  import Codigo from "../ui/Codigo.svelte";
   import Dato from "../ui/Dato.svelte";
   import Modulo from "../ui/Modulo.svelte";
   import Vacio from "../ui/Vacio.svelte";
@@ -53,7 +52,7 @@
       {#if fuente.nombre === "generador"}<Calibracion />{/if}
     </section>
   {:else}
-    <Vacio>Esperando el informe del proveedor, que lo repite cada minuto. Si no llega, arráncalo con <Codigo>python -m proveedor</Codigo>.</Vacio>
+    <Vacio>Todavía no hay noticias de las fuentes. Se actualizan cada minuto.</Vacio>
   {/each}
 </Modulo>
 

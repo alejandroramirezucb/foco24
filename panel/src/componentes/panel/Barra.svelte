@@ -1,10 +1,14 @@
 <script>
+  import Estado from "./Estado.svelte";
   import Tema from "./Tema.svelte";
 </script>
 
 <header class="barra">
   <h1 class="marca">Foco24</h1>
-  <Tema />
+  <div class="acciones">
+    <Estado />
+    <Tema />
+  </div>
 </header>
 
 <style>
@@ -22,6 +26,7 @@
     -webkit-backdrop-filter: var(--desenfoque);
     backdrop-filter: var(--desenfoque);
   }
+  .acciones { display: flex; gap: 8px; }
   .marca { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
 
   @media (max-width: 900px) {

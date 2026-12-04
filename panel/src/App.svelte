@@ -1,17 +1,13 @@
 <script>
   import { onMount } from "svelte";
   import Barra from "./componentes/panel/Barra.svelte";
-  import DatosRecibidos from "./componentes/panel/DatosRecibidos.svelte";
   import Filtros from "./componentes/panel/Filtros.svelte";
   import Fondo from "./componentes/panel/Fondo.svelte";
-  import Fuentes from "./componentes/panel/Fuentes.svelte";
   import Grafico from "./componentes/panel/Grafico.svelte";
   import Historial from "./componentes/panel/Historial.svelte";
   import Mapa from "./componentes/panel/Mapa.svelte";
   import Prediccion from "./componentes/panel/Prediccion.svelte";
   import Provincias from "./componentes/panel/Provincias.svelte";
-  import Sistema from "./componentes/panel/Sistema.svelte";
-  import Codigo from "./componentes/ui/Codigo.svelte";
   import Mosaico from "./componentes/panel/Mosaico.svelte";
   import Seccion from "./componentes/ui/Seccion.svelte";
   import Vacio from "./componentes/ui/Vacio.svelte";
@@ -45,15 +41,11 @@
     <Seccion titulo="Registros recibidos" area="sreg" />
     <Grafico />
     <Historial />
-    <Seccion titulo="Cómo se obtienen los datos" area="ssis" />
-    <Sistema />
-    <Fuentes />
-    <DatosRecibidos />
   </Mosaico>
 {:else}
   <div class="aviso">
     {#if panel.error}
-      <Vacio>No se pudo cargar el panel: {panel.error}. Revisa que el servicio esté corriendo con <Codigo>python -m servicio</Codigo>.</Vacio>
+      <Vacio>No se pudo conectar con el servidor. Vuelve a cargar la página en unos segundos.</Vacio>
     {:else}
       <Vacio>Cargando Foco24…</Vacio>
     {/if}

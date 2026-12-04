@@ -51,6 +51,6 @@
   [data-nivel="alto"] { fill: var(--alto); }
   .anterior { opacity: 0.45; filter: saturate(0.3); }
   .atenuada { opacity: 0.18; }
-  .resaltada { stroke: var(--tinta); stroke-width: 2; }
-  .resaltada[data-nivel="sin-dato"] { fill: var(--relleno-fuerte); }
+  .resaltada { stroke: var(--foco); stroke-width: 2; }
+  .resaltada[data-nivel="sin-dato"] { fill: color-mix(in oklch, var(--foco) 16%, transparent); }
 </style>

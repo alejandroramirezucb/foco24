@@ -1,7 +1,6 @@
 <script>
   import Razones from "./Razones.svelte";
   import Chip from "../ui/Chip.svelte";
-  import Codigo from "../ui/Codigo.svelte";
   import Modulo from "../ui/Modulo.svelte";
   import Vacio from "../ui/Vacio.svelte";
   import { usarPanel } from "../../estado/contexto.js";
@@ -40,9 +39,9 @@
       {/if}
     </article>
   {:else if panel.filtroActivo}
-    <Vacio>Aún no hay predicciones para este filtro. El proveedor recorre todas las zonas en unos 15 minutos.</Vacio>
+    <Vacio>Aún no hay predicciones para este filtro. Todas las zonas se recalculan en unos 15 minutos.</Vacio>
   {:else}
-    <Vacio>Esperando el primer registro. Arranca <Codigo>python -m proveedor</Codigo>, o <Codigo>python -m proveedor --fuente sintetica</Codigo> para el generador.</Vacio>
+    <Vacio>Calculando el riesgo. La primera predicción aparece en cuanto llegan los datos del clima.</Vacio>
   {/if}
 </Modulo>
 

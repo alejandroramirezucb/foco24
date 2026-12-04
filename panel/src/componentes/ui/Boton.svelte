@@ -31,7 +31,7 @@
   }
   .boton:active { transform: scale(0.97); }
   .boton:disabled { opacity: 0.4; cursor: default; transform: none; }
-  .primario { border-color: transparent; background: var(--tinta); color: var(--sobre-tinta); }
+  .primario { border-color: transparent; background: var(--foco); color: var(--sobre-foco); }
   .ancho { width: 100%; }
 
   @media (pointer: coarse) { .boton { min-height: 44px; } }
