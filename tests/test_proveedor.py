@@ -32,7 +32,7 @@ def test_dias_sin_lluvia_cuenta_hasta_la_ultima_lluvia():
 
 
 def test_inpe_usa_solo_el_satelite_de_referencia():
-    assert [(f.latitud, f.longitud) for f in de_referencia(leer_csv(CSV_INPE))] == [(-16.3, -61.7)]
+    assert [(f.latitud, f.longitud) for f in de_referencia(leer_csv(CSV_INPE.splitlines()))] == [(-16.3, -61.7)]
 
 
 def test_dias_sin_foco_cuenta_hasta_el_ultimo_foco_con_tope():
@@ -42,7 +42,7 @@ def test_dias_sin_foco_cuenta_hasta_el_ultimo_foco_con_tope():
 
 
 def test_historia_agrupa_por_dia_de_bolivia_y_termina_en_el_ultimo_dia():
-    focos = set(de_referencia(leer_csv(CSV_INPE))) | set(leer_csv(CSV_DIARIO))
+    focos = set(de_referencia(leer_csv(CSV_INPE.splitlines()))) | set(leer_csv(CSV_DIARIO.splitlines()))
     dias = conteos_por_dia(focos, ultimo_dia(focos, date(2026, 11, 28)))
     assert len(dias) == DIAS_DE_HISTORIA
     assert dias[-1].en(6, 6) == 1
@@ -86,3 +86,8 @@ def test_construir_produce_un_registro_valido(zonas):
     assert datos["terra_noche"] == 2
     assert revisar(datos).faltantes == []
 
+
+
+def test_inpe_lee_por_lineas_y_descarta_otros_satelites_al_leer():
+    focos = leer_csv(CSV_INPE.splitlines(), solo="AQUA_M-T")
+    assert [(foco.latitud, foco.satelite) for foco in focos] == [(-16.3, "AQUA_M-T")]

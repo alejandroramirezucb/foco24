@@ -1,6 +1,6 @@
 import csv
-import io
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 
@@ -51,21 +51,25 @@ class Inpe:
         publicados = {datetime.strptime(dia, "%Y%m%d").date() for dia in PATRON_DIARIO.findall(indice.text)}
         faltan = [dia for dia in dias if dia in publicados and dia not in self._diarios]
         urls = [f"{DIARIO}focos_diario_{dia:%Y%m%d}.csv" for dia in faltan]
-        nuevos = dict(zip(faltan, (de_referencia(focos) for focos in en_paralelo(self._descargar, urls)), strict=True))
+        nuevos = dict(zip(faltan, en_paralelo(self._descargar_referencia, urls), strict=True))
         self._diarios = {dia: self._diarios[dia] if dia in self._diarios else nuevos[dia]
                          for dia in dias if dia in publicados}
         return [foco for focos in self._diarios.values() for foco in focos]
 
-    def _descargar(self, url: str) -> list[Foco]:
-        respuesta = self._cliente.get(url)
-        respuesta.raise_for_status()
-        return leer_csv(respuesta.text)
+    def _descargar(self, url: str, solo: str | None = None) -> list[Foco]:
+        with self._cliente.stream("GET", url) as respuesta:
+            respuesta.raise_for_status()
+            return leer_csv(respuesta.iter_lines(), solo)
+
+    def _descargar_referencia(self, url: str) -> list[Foco]:
+        return self._descargar(url, SATELITE_REFERENCIA)
 
 
-def leer_csv(texto: str) -> list[Foco]:
-    filas = csv.DictReader(io.StringIO(texto), skipinitialspace=True)
-    return [Foco(float(fila["lat"]), float(fila["lon"]), fila["satelite"].strip(),
-                 datetime.fromisoformat(fila.get("data") or fila["data_hora_gmt"])) for fila in filas]
+def leer_csv(lineas: Iterable[str], solo: str | None = None) -> list[Foco]:
+    filas = csv.DictReader(lineas, skipinitialspace=True)
+    return [Foco(float(fila["lat"]), float(fila["lon"]), satelite,
+                 datetime.fromisoformat(fila.get("data") or fila["data_hora_gmt"]))
+            for fila in filas if (satelite := fila["satelite"].strip()) == solo or solo is None]
 
 
 def de_referencia(focos: list[Foco]) -> list[Foco]:

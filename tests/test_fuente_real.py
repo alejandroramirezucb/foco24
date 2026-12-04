@@ -28,7 +28,7 @@ class InpeFalso:
         self.pedidos = []
 
     def focos_24_horas(self):
-        return leer_csv(CSV_INPE)
+        return leer_csv(CSV_INPE.splitlines())
 
     def focos_diarios(self, dias):
         self.pedidos = dias
