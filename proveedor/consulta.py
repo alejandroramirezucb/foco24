@@ -19,6 +19,7 @@ class Consulta:
     informado: float = float("-inf")
     respuesta_en: str | None = None
     informe: dict | None = None
+    fallos: int = 0
 
     def pendiente(self) -> dict | None:
         if time.monotonic() - self.ultima > self.cada_s:
@@ -33,10 +34,11 @@ class Consulta:
         momento = datetime.now(UTC).isoformat()
         try:
             resumen, estado = self.leer(), "actualizada"
-            self.ultima, self.respuesta_en = arranque, momento
+            self.ultima, self.respuesta_en, self.fallos = arranque, momento, 0
         except ERRORES as error:
-            resumen, estado = str(error), "sin_respuesta"
-            self.ultima = time.monotonic() - self.cada_s + REINTENTO_S
+            resumen, estado = motivo(error), "sin_respuesta"
+            espera = min(REINTENTO_S * 2**self.fallos, self.cada_s)
+            self.ultima, self.fallos = time.monotonic() - self.cada_s + espera, self.fallos + 1
         return {
             "nombre": self.nombre,
             "estado": estado,
@@ -46,3 +48,12 @@ class Consulta:
             "intento_en": momento,
             "respuesta_en": self.respuesta_en,
         }
+
+
+def motivo(error: Exception) -> str:
+    if isinstance(error, httpx.HTTPStatusError):
+        try:
+            return f"{error.response.status_code}: {error.response.json()['reason']}"
+        except (ValueError, KeyError, TypeError, httpx.StreamError):
+            return f"{error.response.status_code}: {error.response.reason_phrase}"
+    return str(error)

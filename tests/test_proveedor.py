@@ -6,7 +6,13 @@ from proveedor.firms import leer_csv as leer_viirs
 from proveedor.historia import conteos_por_dia, ultimo_dia, viirs_por_dia
 from proveedor.inpe import de_referencia, leer_csv
 from proveedor.open_meteo import leer, parametros, parametros_historicos
-from proveedor.variables import DIAS_DE_HISTORIA, Clima, construir, dias_sin_foco, dias_sin_lluvia
+from proveedor.variables import (
+    DIAS_DE_HISTORIA,
+    Clima,
+    construir,
+    dias_sin_foco,
+    dias_sin_lluvia,
+)
 from tests.test_firms import CSV_VIIRS
 
 CSV_INPE = "lat,lon,satelite,data\n -16.30, -61.70,AQUA_M-T,2026-11-27 17:40:00\n -16.30, -61.70,GOES-19,2026-11-27 17:40:00\n"
