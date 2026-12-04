@@ -45,7 +45,7 @@
   .filtros {
     grid-area: filt;
     position: sticky;
-    top: 64px;
+    top: 56px;
     z-index: 20;
     display: flex;
     flex-wrap: wrap;

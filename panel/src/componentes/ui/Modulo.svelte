@@ -6,10 +6,10 @@
 
 <section class={["modulo", { alerta }]} style:grid-area={area} aria-labelledby={id}>
   <header class="cabeza">
-    <h2 {id}>
+    <h3 {id}>
       {#if alerta}<span class="punto" aria-hidden="true"></span>{/if}
       {titulo}{#if alerta}<span class="solo-lector">, con alertas</span>{/if}
-    </h2>
+    </h3>
     {#if nota}<p class="nota">{nota}</p>{/if}
   </header>
   {@render children()}
@@ -34,7 +34,7 @@
     gap: 4px 12px;
     margin-bottom: 14px;
   }
-  h2 {
+  h3 {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -44,7 +44,7 @@
     color: var(--tenue);
     transition: color 200ms ease;
   }
-  .alerta h2 { color: var(--alerta); }
+  .alerta h3 { color: var(--alerta); }
   .punto {
     width: 8px;
     height: 8px;

@@ -5,7 +5,7 @@
   import Modulo from "../ui/Modulo.svelte";
   import { usarPanel } from "../../estado/contexto.js";
   import { fechaCorta } from "../../lib/formato.js";
-  import { focosPorZona } from "../../lib/mapa.js";
+  import { CAJA, focosPorZona } from "../../lib/mapa.js";
   import { fechaVigente } from "../../lib/registros.js";
 
   const panel = usarPanel();
@@ -28,7 +28,7 @@
 </script>
 
 <Modulo {titulo} {nota} area="mapa">
-  <div class="lamina">
+  <div class="lamina" style:--proporcion={CAJA.ancho / CAJA.alto}>
     <Territorio {vigente} {conteos} puntos={focos.puntos} {conFocos} {senalada} alSenalar={(zona) => (senalada = zona)} />
     {#if senalada}
       <Ficha zona={senalada} evento={eventoSenalado} focos={conFocos ? (conteos.get(senalada.id) ?? 0) : null}
@@ -39,5 +39,5 @@
 </Modulo>
 
 <style>
-  .lamina { position: relative; }
+  .lamina { position: relative; width: min(100%, max(380px, (100dvh - 390px) * var(--proporcion))); margin-inline: auto; }
 </style>

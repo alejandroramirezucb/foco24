@@ -13,6 +13,7 @@
   import Sistema from "./componentes/panel/Sistema.svelte";
   import Codigo from "./componentes/ui/Codigo.svelte";
   import Mosaico from "./componentes/panel/Mosaico.svelte";
+  import Seccion from "./componentes/ui/Seccion.svelte";
   import Vacio from "./componentes/ui/Vacio.svelte";
   import { proveerPanel } from "./estado/contexto.js";
   import { Panel } from "./estado/panel.svelte.js";
@@ -41,11 +42,13 @@
     <Mapa />
     <Provincias />
     <Prediccion />
+    <Seccion titulo="Registros recibidos" area="sreg" />
     <Grafico />
+    <Historial />
+    <Seccion titulo="Cómo se obtienen los datos" area="ssis" />
     <Sistema />
     <Fuentes />
     <DatosRecibidos />
-    <Historial />
   </Mosaico>
 {:else}
   <div class="aviso">

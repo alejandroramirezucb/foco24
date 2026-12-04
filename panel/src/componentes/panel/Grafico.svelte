@@ -53,7 +53,7 @@
 </Modulo>
 
 <style>
-  svg { display: block; width: 100%; height: auto; }
+  svg { display: block; width: 100%; height: auto; max-height: 420px; }
   .eje { stroke: var(--separador); }
   .umbral { stroke: var(--relleno-fuerte); }
   .banda[data-nivel="medio"] { fill: color-mix(in oklch, var(--medio) 12%, transparent); }
