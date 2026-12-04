@@ -36,16 +36,16 @@
   [data-nivel="bajo"] {
     top: -30vmax;
     left: -25vmax;
-    background: radial-gradient(closest-side, var(--luz-bajo), transparent);
+    background: radial-gradient(closest-side, var(--halo-bajo), transparent);
   }
   [data-nivel="medio"] {
     top: -30vmax;
     right: -25vmax;
-    background: radial-gradient(closest-side, var(--luz-medio), transparent);
+    background: radial-gradient(closest-side, var(--halo-medio), transparent);
   }
   [data-nivel="alto"] {
     top: -35vmax;
     left: 25vmax;
-    background: radial-gradient(closest-side, var(--luz-alto), transparent);
+    background: radial-gradient(closest-side, var(--halo-alto), transparent);
   }
 </style>

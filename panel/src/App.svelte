@@ -39,8 +39,8 @@
   <Mosaico>
     <Filtros />
     <Mapa />
-    <Prediccion />
     <Provincias />
+    <Prediccion />
     <Grafico />
     <Sistema />
     <Fuentes />

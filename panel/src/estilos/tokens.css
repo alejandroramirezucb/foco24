@@ -1,21 +1,21 @@
 :root {
-  --lienzo: light-dark(oklch(0.965 0.004 250), oklch(0.16 0.012 255));
-  --material: light-dark(oklch(1 0 0 / 0.9), oklch(0.23 0.012 255 / 0.66));
-  --material-solido: light-dark(oklch(0.99 0.002 250), oklch(0.22 0.012 255));
-  --vidrio: light-dark(oklch(0.995 0.002 250 / 0.82), oklch(0.21 0.012 255 / 0.6));
+  --lienzo: light-dark(oklch(0.95 0.008 70), oklch(0.16 0.012 255));
+  --material: light-dark(oklch(1 0 0), oklch(0.23 0.012 255 / 0.66));
+  --material-solido: light-dark(oklch(1 0 0), oklch(0.22 0.012 255));
+  --vidrio: light-dark(oklch(0.995 0.003 70 / 0.95), oklch(0.21 0.012 255 / 0.6));
   --brillo: light-dark(oklch(1 0 0 / 0.75), oklch(1 0 0 / 0.08));
-  --contorno: light-dark(oklch(0.3 0.02 255 / 0.13), oklch(1 0 0 / 0.1));
-  --separador: light-dark(oklch(0.3 0.02 255 / 0.1), oklch(1 0 0 / 0.08));
-  --relleno: light-dark(oklch(0.3 0.02 255 / 0.055), oklch(1 0 0 / 0.06));
-  --relleno-fuerte: light-dark(oklch(0.3 0.02 255 / 0.12), oklch(1 0 0 / 0.12));
-  --tinta: light-dark(oklch(0.18 0.015 255), oklch(0.96 0.005 255));
-  --tenue: light-dark(oklch(0.43 0.015 255), oklch(0.74 0.012 255));
+  --contorno: light-dark(oklch(0.35 0.03 55 / 0.16), oklch(1 0 0 / 0.1));
+  --separador: light-dark(oklch(0.35 0.03 55 / 0.11), oklch(1 0 0 / 0.08));
+  --relleno: light-dark(oklch(0.4 0.03 60 / 0.07), oklch(1 0 0 / 0.06));
+  --relleno-fuerte: light-dark(oklch(0.4 0.03 60 / 0.13), oklch(1 0 0 / 0.12));
+  --tinta: light-dark(oklch(0.2 0.02 50), oklch(0.96 0.005 255));
+  --tenue: light-dark(oklch(0.42 0.025 50), oklch(0.74 0.012 255));
   --sobre-tinta: light-dark(oklch(0.99 0 0), oklch(0.18 0.01 255));
-  --bajo: light-dark(oklch(0.79 0.08 235), oklch(0.42 0.07 245));
-  --sobre-bajo: light-dark(oklch(0.22 0.04 250), oklch(0.96 0.01 245));
-  --medio: light-dark(oklch(0.78 0.16 72), oklch(0.78 0.15 76));
-  --sobre-medio: oklch(0.22 0.03 60);
-  --alto: oklch(0.55 0.2 27);
+  --bajo: light-dark(oklch(0.87 0.07 80), oklch(0.42 0.07 245));
+  --sobre-bajo: light-dark(oklch(0.3 0.06 55), oklch(0.96 0.01 245));
+  --medio: light-dark(oklch(0.74 0.16 55), oklch(0.78 0.15 76));
+  --sobre-medio: light-dark(oklch(0.2 0.04 45), oklch(0.22 0.03 60));
+  --alto: light-dark(oklch(0.52 0.2 28), oklch(0.55 0.2 27));
   --sobre-alto: oklch(0.99 0 0);
   --alerta: light-dark(oklch(0.52 0.2 300), oklch(0.72 0.17 300));
   --sobre-alerta: light-dark(oklch(0.99 0 0), oklch(0.18 0.03 300));
@@ -23,11 +23,17 @@
   --sombra-indicador:
     0 1px 2px light-dark(oklch(0.2 0.02 255 / 0.12), oklch(0 0 0 / 0.4)),
     0 2px 8px -2px light-dark(oklch(0.2 0.02 255 / 0.12), oklch(0 0 0 / 0.5));
-  --luz-bajo: light-dark(oklch(0.9 0.035 245), oklch(0.5 0.12 245));
-  --luz-medio: light-dark(oklch(0.92 0.08 80), oklch(0.62 0.14 70));
-  --luz-alto: light-dark(oklch(0.86 0.09 27), oklch(0.5 0.2 27));
+  --luz-bajo: light-dark(oklch(0.8 0.1 72), oklch(0.5 0.12 245));
+  --luz-medio: light-dark(oklch(0.72 0.16 55), oklch(0.62 0.14 70));
+  --luz-alto: light-dark(oklch(0.55 0.2 28), oklch(0.5 0.2 27));
+  --halo-bajo: light-dark(transparent, oklch(0.5 0.12 245));
+  --halo-medio: light-dark(transparent, oklch(0.62 0.14 70));
+  --halo-alto: light-dark(transparent, oklch(0.5 0.2 27));
+  --control: light-dark(oklch(0.975 0.006 70), oklch(1 0 0 / 0.06));
+  --control-fuerte: light-dark(oklch(0.93 0.012 70), oklch(1 0 0 / 0.12));
+  --control-borde: light-dark(oklch(0.35 0.03 55 / 0.26), oklch(1 0 0 / 0.12));
   --ok: oklch(0.58 0.14 155);
-  --foco: oklch(0.6 0.16 250);
+  --foco: light-dark(oklch(0.58 0.17 45), oklch(0.6 0.16 250));
   --sombra:
     0 1px 1px light-dark(oklch(0.2 0.02 255 / 0.04), oklch(0 0 0 / 0.3)),
     0 8px 24px -14px light-dark(oklch(0.2 0.03 255 / 0.16), oklch(0 0 0 / 0.6));

@@ -75,12 +75,12 @@
   .disparador {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     width: 100%; min-width: 220px; min-height: 36px; padding: 0 12px;
-    border: 1px solid var(--contorno); border-radius: var(--radio-control);
-    background: var(--relleno); font-size: 14px; cursor: pointer;
+    border: 1px solid var(--control-borde); border-radius: var(--radio-control);
+    background: var(--control); font-size: 14px; cursor: pointer;
     transition: background-color 150ms ease, transform 140ms var(--salida);
   }
   .disparador:active { transform: scale(0.98); }
-  .disparador[aria-expanded="true"] { background: var(--relleno-fuerte); }
+  .disparador[aria-expanded="true"] { background: var(--control-fuerte); }
   .lista {
     position: absolute; top: calc(100% + 6px); left: 0; z-index: 40;
     min-width: 100%; max-height: 320px; overflow: auto; padding: 6px; outline: none;
@@ -92,7 +92,7 @@
   .marca { display: inline-flex; opacity: 0; }
   .visible { opacity: 1; }
   .activa { background: var(--relleno-fuerte); }
-  @media (hover: hover) and (pointer: fine) { .disparador:hover { background: var(--relleno-fuerte); } }
+  @media (hover: hover) and (pointer: fine) { .disparador:hover { background: var(--control-fuerte); } }
   @media (max-width: 600px) { .disparador { min-width: 0; } }
   @media (pointer: coarse) { .disparador { min-height: 44px; } li { padding-block: 11px; } }
 </style>

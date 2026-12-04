@@ -25,9 +25,9 @@
     place-items: center;
     width: 36px;
     height: 36px;
-    border: 1px solid var(--contorno);
+    border: 1px solid var(--control-borde);
     border-radius: var(--radio-control);
-    background: var(--relleno);
+    background: var(--control);
     color: var(--tinta);
     cursor: pointer;
     transition: background-color 150ms ease, transform 140ms var(--salida);
@@ -35,6 +35,6 @@
   .tema:active { transform: scale(0.95); }
 
   @media (hover: hover) and (pointer: fine) {
-    .tema:hover { background: var(--relleno-fuerte); }
+    .tema:hover { background: var(--control-fuerte); }
   }
 </style>

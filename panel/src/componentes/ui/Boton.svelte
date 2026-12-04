@@ -18,9 +18,9 @@
     gap: 8px;
     min-height: 36px;
     padding: 0 14px;
-    border: 1px solid var(--contorno);
+    border: 1px solid var(--control-borde);
     border-radius: var(--radio-control);
-    background: var(--relleno);
+    background: var(--control);
     font-size: 14px;
     font-weight: 600;
     color: var(--tinta);
@@ -37,7 +37,7 @@
   @media (pointer: coarse) { .boton { min-height: 44px; } }
 
   @media (hover: hover) and (pointer: fine) {
-    .secundario:hover:not(:disabled) { background: var(--relleno-fuerte); }
+    .secundario:hover:not(:disabled) { background: var(--control-fuerte); }
     .primario:hover { opacity: 0.88; }
   }
 </style>

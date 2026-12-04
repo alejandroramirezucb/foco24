@@ -12,10 +12,11 @@
   const panel = usarPanel();
 
   let ultimo = $derived(panel.filtrados[0]);
-  let titulo = $derived(panel.filtro.zona ? `Última predicción de ${panel.filtro.zona}` : "Última predicción");
+  let titulo = $derived(panel.filtro.zona ? `Zona ${panel.filtro.zona}` : "Última predicción recibida");
+  let nota = $derived(panel.filtro.zona ? "" : "Toca una zona del mapa para ver la suya");
 </script>
 
-<Modulo {titulo} area="pred" alerta={Boolean(ultimo && problemaDelRegistro(ultimo))}>
+<Modulo {titulo} {nota} area="pred" alerta={Boolean(ultimo && problemaDelRegistro(ultimo))}>
   {#if ultimo}
     <article class={["prediccion", ultimo.nivel]}>
       <p class="zona">

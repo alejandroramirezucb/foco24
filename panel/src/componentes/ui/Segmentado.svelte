@@ -45,9 +45,9 @@
     grid-template-columns: repeat(var(--opciones), minmax(0, 1fr));
     min-height: 36px;
     padding: 3px;
-    border: 1px solid var(--contorno);
+    border: 1px solid var(--control-borde);
     border-radius: var(--radio-control);
-    background: var(--relleno);
+    background: var(--control-fuerte);
   }
   .indicador {
     position: absolute;
