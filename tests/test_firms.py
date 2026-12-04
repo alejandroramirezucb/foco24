@@ -1,8 +1,11 @@
 from datetime import date
 
+import httpx
+import pytest
+
 from dominio.esquema import revisar
 from dominio.grilla import Conteo
-from proveedor.firms import leer_csv
+from proveedor.firms import Firms, leer_csv
 from proveedor.historia import terra_de_noche, viirs_por_dia
 from proveedor.variables import Clima, construir
 
@@ -46,3 +49,23 @@ def test_sin_focos_las_variables_satelitales_quedan_faltantes(zonas):
     datos = construir(zonas["Z0606"], Clima(fechas, series), [], None, None, date(2026, 11, 28))
     assert revisar(datos).faltantes == ["focos_hoy", "focos_vecinos", "focos_ayer", "focos_7d", "vecinos_7d",
                                         "dias_sin_foco", "viirs_hoy", "viirs_frp", "dias_sin_viirs", "terra_noche"]
+
+
+def firms_con(responder, clave="clave-falsa"):
+    return Firms(httpx.Client(transport=httpx.MockTransport(responder)), clave)
+
+
+def test_firms_pide_el_periodo_en_tramos_de_cinco_dias():
+    pedidos = []
+    firms = firms_con(lambda pedido: pedidos.append(str(pedido.url)) or httpx.Response(200, text=CSV_VIIRS))
+    focos = firms.focos(date(2026, 10, 28), date(2026, 11, 28))
+    inicios = sorted(url.rsplit("/", 1)[1] for url in pedidos)
+    assert inicios == ["2026-10-28", "2026-11-02", "2026-11-07", "2026-11-12", "2026-11-17", "2026-11-22", "2026-11-27"]
+    assert len(focos) == 3 * len(inicios)
+
+
+def test_firms_avisa_sin_clave_o_si_no_devuelve_focos():
+    with pytest.raises(ValueError, match="FIRMS_MAP_KEY"):
+        firms_con(lambda pedido: httpx.Response(200, text=CSV_VIIRS), clave=None).focos(date(2026, 11, 1), date(2026, 11, 2))
+    with pytest.raises(ValueError, match="no devolvió"):
+        firms_con(lambda pedido: httpx.Response(200, text="Invalid MAP_KEY.")).focos(date(2026, 11, 1), date(2026, 11, 2))

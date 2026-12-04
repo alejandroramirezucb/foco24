@@ -58,7 +58,7 @@ def historial_de_focos(zona: Zona, dias: list[Conteo]) -> dict:
     return {
         "focos_hoy": float(propios[-1]),
         "focos_vecinos": float(vecinos[-1]),
-        "focos_ayer": float(propios[-2] if len(propios) > 1 else 0),
+        "focos_ayer": float(propios[-2]),
         "focos_7d": float(sum(propios[-DIAS_DE_FOCOS:])),
         "vecinos_7d": float(sum(vecinos[-DIAS_DE_FOCOS:])),
         "dias_sin_foco": float(dias_sin_foco(propios)),
