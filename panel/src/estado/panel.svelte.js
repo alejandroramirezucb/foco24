@@ -71,7 +71,9 @@ export class Panel {
   }
 
   async #cargarFiltrados() {
-    this.filtrados = this.filtroActivo ? await this.#api.historial(this.filtro, LIMITE) : this.recientes;
+    const filtro = this.filtro;
+    const filtrados = this.filtroActivo ? await this.#api.historial(filtro, LIMITE) : this.recientes;
+    if (filtro === this.filtro) this.filtrados = filtrados;
   }
 
   #registrar(evento) {
