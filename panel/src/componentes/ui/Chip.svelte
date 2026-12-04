@@ -21,5 +21,5 @@
   [data-tono="alto"] { background: var(--alto); color: var(--sobre-alto); }
   [data-tono="alerta"] { background: var(--alerta); color: var(--sobre-alerta); }
   [data-tono="tinta"] { background: var(--tinta); color: var(--sobre-tinta); }
-  [data-tono="ok"] { background: color-mix(in oklch, var(--ok) 20%, transparent); color: var(--tinta); }
+  [data-tono="neutro"] { background: var(--relleno-fuerte); color: var(--tinta); }
 </style>

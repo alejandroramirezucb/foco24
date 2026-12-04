@@ -30,7 +30,7 @@
     <section class="fuente">
       <p class="cabeza">
         <span>{etiquetaDe(FUENTES, fuente.nombre)}</span>
-        <Chip tono={fuente.vigencia === "al-dia" ? "ok" : "alerta"}>{VIGENCIAS[fuente.vigencia]}</Chip>
+        <Chip tono={fuente.vigencia === "al-dia" ? "neutro" : "alerta"}>{VIGENCIAS[fuente.vigencia]}</Chip>
       </p>
       <p class="resumen">
         {#if fuente.respuesta_en}Respondió hace {duracion(edad(fuente.respuesta_en, ahora))}{:else}Sin respuesta{/if}

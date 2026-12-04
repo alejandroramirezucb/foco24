@@ -3,11 +3,11 @@
   import Cifra from "../ui/Cifra.svelte";
   import { cifra, unidad } from "../../lib/formato.js";
 
-  let { razones, nivel } = $props();
+  let { razones } = $props();
 
   let maximo = $derived(Math.max(...razones.map((razon) => Math.abs(razon.aporte)), 0.1));
 
-  const tono = (aporte) => (aporte < 0 ? "tenue" : nivel === "alto" ? "alto" : "tinta");
+  const tono = (aporte) => (aporte < 0 ? "tenue" : "tinta");
   const efecto = (aporte) => (aporte >= 0 ? "Sube el riesgo" : "Baja el riesgo");
 </script>
 

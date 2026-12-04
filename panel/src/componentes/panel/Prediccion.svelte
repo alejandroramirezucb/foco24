@@ -28,7 +28,7 @@
         <Chip tono={ultimo.nivel}>{NIVELES[ultimo.nivel]}</Chip>
       </p>
       <p class="porque">Lo que más pesó</p>
-      <Razones razones={ultimo.razones} nivel={ultimo.nivel} />
+      <Razones razones={ultimo.razones} />
       {#if ultimo.alertas.length}
         <p class="marcas">
           {#each ultimo.alertas as alerta (alerta.tipo)}

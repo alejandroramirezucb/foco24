@@ -13,7 +13,7 @@
 <style>
   .conexion { display: inline-flex; align-items: center; gap: 8px; }
   .punto { width: 9px; height: 9px; border-radius: 50%; background: var(--tenue); }
-  .vivo .punto { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ok) 20%, transparent); }
+  .vivo .punto { background: var(--tinta); box-shadow: 0 0 0 3px var(--relleno-fuerte); }
   .atencion { color: var(--alerta); }
   .atencion .punto { background: var(--alerta); }
 </style>
