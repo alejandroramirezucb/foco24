@@ -150,7 +150,7 @@ python -m proveedor --fuente sintetica --escenario atipicos --proporcion 0.5
 | | `--intervalo-min`, `--intervalo-max` | `4`, `10` segundos |
 | | `--escenario`, `--proporcion` | `normal`, `0.2` |
 
-El servicio conserva los últimos 200 000 registros, cerca de 300 MB.
+El servicio conserva los últimos 50 000 registros, cerca de 70 MB, para caber con holgura en los 500 MB del plan gratis de Supabase. Guarda también la última respuesta de Open-Meteo, así que un reinicio o un despliegue con menos de 3 h desde la última consulta no gasta cupo, y si Open-Meteo falla usa esa respuesta mientras incluya el pronóstico de mañana. En la imagen de Docker, `iniciar.sh` vuelve a arrancar el proveedor 10 s después de que se detenga, y el workflow `despertar.yml` consulta la página cada 10 min para que el plan gratis de Render no la suspenda.
 
 El proveedor consulta cada fuente en un hilo aparte y en paralelo, así que una fuente lenta no frena el envío de registros. Al arrancar espera una primera respuesta de todas, entre 30 y 50 s, y después cada registro usa la última respuesta de cada fuente.
 
@@ -240,7 +240,7 @@ El notebook 07 publica cada versión nueva en su propia carpeta y actualiza `act
 
 Cada `git push` a `main` corre `.github/workflows/ci.yml`: pruebas del panel, compilación, pruebas del servicio sobre SQLite y sobre Postgres, y construcción de la imagen. Render despliega solo si todas pasan (`autoDeployTrigger: checksPass`).
 
-En el plan gratuito el servicio se suspende tras 15 minutos sin visitas. El plan gratuito de Supabase tiene 500 MB y pausa el proyecto tras 7 días sin actividad.
+En el plan gratuito el servicio se suspende tras 15 minutos sin visitas; el workflow `despertar.yml` lo evita consultándolo cada 10 min. El plan gratuito de Supabase tiene 500 MB y pausa el proyecto tras 7 días sin actividad.
 
 ## Autoría
 

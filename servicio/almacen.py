@@ -6,7 +6,7 @@ from pathlib import Path
 from servicio.dialectos import elegir_dialecto
 from servicio.filtro import Filtro
 
-MAXIMO_EVENTOS = 200_000
+MAXIMO_EVENTOS = 50_000
 PODA_CADA = 500
 
 
