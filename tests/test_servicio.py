@@ -63,3 +63,9 @@ def test_nivel_y_configuracion_usan_los_umbrales_de_la_ficha(cliente, modelo, da
     evento = cliente.post("/api/registros", json=registro(datos_validos)).json()
     assert cliente.get("/api/configuracion").json()["umbrales"] == modelo.ficha["umbrales"]
     assert evento["nivel"] == modelo.umbrales.nivel(evento["probabilidad"])
+
+
+def test_la_pagina_se_revalida_en_cada_visita_para_no_servir_un_panel_viejo(cliente):
+    respuesta = cliente.get("/")
+    assert respuesta.status_code == 200
+    assert respuesta.headers["cache-control"] == "no-cache"

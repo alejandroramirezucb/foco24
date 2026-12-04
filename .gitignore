@@ -2,7 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
-datos/*.db
+datos/*.db*
 datos/crudos/
 datos/candidatos/
 datos/*.csv

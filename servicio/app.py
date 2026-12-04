@@ -21,6 +21,14 @@ LATIDO_SEGUNDOS = 15
 COMPRIMIR_DESDE_BYTES = 1024
 
 
+class Panel(StaticFiles):
+    def file_response(self, ruta, *argumentos, **opciones):
+        respuesta = super().file_response(ruta, *argumentos, **opciones)
+        if str(ruta).endswith(".html"):
+            respuesta.headers["Cache-Control"] = "no-cache"
+        return respuesta
+
+
 def crear_app(procesador: Procesador, almacen: Almacen, difusor: Difusor,
               zonas: list[dict], ficha: dict) -> FastAPI:
     app = FastAPI(title="Foco24")
@@ -54,7 +62,7 @@ def crear_app(procesador: Procesador, almacen: Almacen, difusor: Difusor,
                                  headers={"Cache-Control": "no-cache"})
 
     if PANEL.exists():
-        app.mount("/", StaticFiles(directory=PANEL, html=True), name="panel")
+        app.mount("/", Panel(directory=PANEL, html=True), name="panel")
     return app
 
 
