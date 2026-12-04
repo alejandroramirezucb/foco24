@@ -61,11 +61,20 @@ export function encuadre(zonas) {
   const abajo = Math.max(...rectangulos.map((r) => r.y + r.alto)) + CELDA.alto;
   const proporcion = CAJA.ancho / CAJA.alto;
   const ancho = Math.min(CAJA.ancho, Math.max(derecha - izquierda, (abajo - arriba) * proporcion, CAJA.ancho / ACERCAMIENTO_MAXIMO));
-  const alto = ancho / proporcion;
-  return {
-    x: ajustar((izquierda + derecha - ancho) / 2, ancho, CAJA.x, CAJA.ancho),
-    y: ajustar((arriba + abajo - alto) / 2, alto, CAJA.y, CAJA.alto),
-    ancho,
-    alto,
-  };
+  return situar((izquierda + derecha - ancho) / 2, (arriba + abajo - ancho / proporcion) / 2, ancho);
 }
+
+const ACERCAMIENTO_LIBRE = 4;
+
+function situar(x, y, ancho) {
+  const alto = ancho * (CAJA.alto / CAJA.ancho);
+  return { x: ajustar(x, ancho, CAJA.x, CAJA.ancho), y: ajustar(y, alto, CAJA.y, CAJA.alto), ancho, alto };
+}
+
+export function ampliar(caja, factor, punto) {
+  const ancho = Math.min(CAJA.ancho, Math.max(CAJA.ancho / ACERCAMIENTO_LIBRE, caja.ancho / factor));
+  const escala = ancho / caja.ancho;
+  return situar(punto.x - (punto.x - caja.x) * escala, punto.y - (punto.y - caja.y) * escala, ancho);
+}
+
+export const desplazar = (caja, dx, dy) => situar(caja.x + dx, caja.y + dy, caja.ancho);

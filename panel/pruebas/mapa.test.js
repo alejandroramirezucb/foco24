@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CAJA, CELDA, encuadre, focosPorZona, posicionEnCaja, proyectar, rectanguloDe } from "../src/lib/mapa.js";
+import { CAJA, CELDA, ampliar, desplazar, encuadre, focosPorZona, posicionEnCaja, proyectar, rectanguloDe } from "../src/lib/mapa.js";
 
 const zona = { id: "Z0606", fila: 6, columna: 6, latitud: -16.25, longitud: -61.75 };
 
@@ -41,5 +41,23 @@ describe("mapa de Santa Cruz", () => {
 
   it("muestra todo el departamento si no hay zonas elegidas", () => {
     expect(encuadre([])).toEqual(CAJA);
+  });
+
+  it("acerca hacia el punto señalado y no aleja más allá del departamento", () => {
+    const punto = { x: CAJA.x + CAJA.ancho / 4, y: CAJA.y + CAJA.alto / 4 };
+    const cerca = ampliar(CAJA, 2, punto);
+    expect(cerca.ancho).toBeCloseTo(CAJA.ancho / 2);
+    expect((punto.x - cerca.x) / cerca.ancho).toBeCloseTo(0.25);
+    expect(ampliar(cerca, 0.1, punto)).toEqual(CAJA);
+  });
+
+  it("no acerca más de cuatro veces", () => {
+    expect(ampliar(CAJA, 100, { x: CAJA.x, y: CAJA.y }).ancho).toBeCloseTo(CAJA.ancho / 4);
+  });
+
+  it("desplaza el mapa acercado sin salir del departamento", () => {
+    const cerca = ampliar(CAJA, 2, { x: CAJA.x, y: CAJA.y });
+    expect(desplazar(cerca, 10, 5)).toMatchObject({ x: CAJA.x + 10, y: CAJA.y + 5 });
+    expect(desplazar(cerca, -10, -5)).toMatchObject({ x: CAJA.x, y: CAJA.y });
   });
 });

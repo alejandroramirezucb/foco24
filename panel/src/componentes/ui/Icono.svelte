@@ -3,6 +3,10 @@
 
   const TRAZOS = {
     chevron: "M4 6l4 4 4-4",
+    mas: "M8 3v10M3 8h10",
+    menos: "M3 8h10",
+    encuadrar: "M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10",
+    actividad: "M1.5 8h3l2-5 3 10 2-5h3",
     check: "M3.5 8.5l3 3L12.5 5",
     cerrar: "M4.5 4.5l7 7M11.5 4.5l-7 7",
     descargar: "M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10",

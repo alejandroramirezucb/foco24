@@ -79,7 +79,7 @@
   .aro { fill: none; pointer-events: none; transform-box: fill-box; transform-origin: center; }
   .reciente { stroke: var(--tinta); stroke-width: 2.5; animation: llegar 420ms var(--salida); }
   .senalada { stroke: var(--tinta); stroke-width: 2; stroke-opacity: 0.7; }
-  .elegida { stroke: var(--tinta); stroke-width: 4; }
+  .elegida { stroke: var(--foco); stroke-width: 4; }
 
   @keyframes llegar { from { opacity: 0; transform: scale(1.5); } }
 
