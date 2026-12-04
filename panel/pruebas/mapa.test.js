@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CAJA, CELDA, focosPorZona, posicionEnCaja, proyectar, rectanguloDe } from "../src/lib/mapa.js";
+import { CAJA, CELDA, encuadre, focosPorZona, posicionEnCaja, proyectar, rectanguloDe } from "../src/lib/mapa.js";
 
 const zona = { id: "Z0606", fila: 6, columna: 6, latitud: -16.25, longitud: -61.75 };
 
@@ -20,5 +20,26 @@ describe("mapa de Santa Cruz", () => {
   it("ubica la ficha en porcentajes de la caja del mapa", () => {
     const posicion = posicionEnCaja({ x: CAJA.x, y: CAJA.y, ancho: 0, alto: CAJA.alto });
     expect(posicion).toEqual({ izquierda: 0, arriba: 0, abajo: 100 });
+  });
+
+  it("ubica la ficha en porcentajes de la caja acercada", () => {
+    const caja = { x: 100, y: 200, ancho: 50, alto: 100 };
+    expect(posicionEnCaja({ x: 100, y: 250, ancho: 50, alto: 25 }, caja)).toEqual({ izquierda: 50, arriba: 50, abajo: 75 });
+  });
+
+  it("acerca el mapa a las zonas elegidas sin deformarlo ni salir del departamento", () => {
+    const caja = encuadre([zona, { ...zona, fila: 7, columna: 7 }]);
+    const rectangulo = rectanguloDe(zona);
+    expect(caja.ancho / caja.alto).toBeCloseTo(CAJA.ancho / CAJA.alto);
+    expect(caja.ancho).toBeLessThan(CAJA.ancho);
+    expect(caja.x).toBeLessThanOrEqual(rectangulo.x);
+    expect(caja.y).toBeLessThanOrEqual(rectangulo.y);
+    expect(caja.x + caja.ancho).toBeGreaterThanOrEqual(rectangulo.x + 2 * CELDA.ancho);
+    expect(caja.x).toBeGreaterThanOrEqual(CAJA.x);
+    expect(caja.y + caja.alto).toBeLessThanOrEqual(CAJA.y + CAJA.alto);
+  });
+
+  it("muestra todo el departamento si no hay zonas elegidas", () => {
+    expect(encuadre([])).toEqual(CAJA);
   });
 });

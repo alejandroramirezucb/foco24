@@ -3,9 +3,9 @@
   import Ciudades from "./Ciudades.svelte";
   import { usarPanel } from "../../estado/contexto.js";
   import { centesimos } from "../../lib/formato.js";
-  import { CAJA, CONTORNO, PROVINCIAS, proyectar, rectanguloDe } from "../../lib/mapa.js";
+  import { CONTORNO, PROVINCIAS, proyectar, rectanguloDe } from "../../lib/mapa.js";
 
-  let { vigente, conteos, puntos, conFocos, senalada, alSenalar } = $props();
+  let { caja, vigente, conteos, puntos, conFocos, senalada, alSenalar } = $props();
 
   const panel = usarPanel();
   const id = $props.id();
@@ -31,7 +31,7 @@
   }
 </script>
 
-<svg viewBox="{CAJA.x} {CAJA.y} {CAJA.ancho} {CAJA.alto}" role="group" aria-label="Mapa del departamento de Santa Cruz por zonas"
+<svg viewBox="{caja.x} {caja.y} {caja.ancho} {caja.alto}" role="group" aria-label="Mapa del departamento de Santa Cruz por zonas"
      onpointerleave={() => alSenalar(null)}>
   <defs><clipPath id="{id}-departamento"><path d={CONTORNO} /></clipPath></defs>
   <path class="tierra" d={CONTORNO} />
@@ -79,7 +79,7 @@
   .aro { fill: none; pointer-events: none; transform-box: fill-box; transform-origin: center; }
   .reciente { stroke: var(--tinta); stroke-width: 2.5; animation: llegar 420ms var(--salida); }
   .senalada { stroke: var(--tinta); stroke-width: 2; stroke-opacity: 0.7; }
-  .elegida { stroke: var(--foco); stroke-width: 4; }
+  .elegida { stroke: var(--tinta); stroke-width: 4; }
 
   @keyframes llegar { from { opacity: 0; transform: scale(1.5); } }
 

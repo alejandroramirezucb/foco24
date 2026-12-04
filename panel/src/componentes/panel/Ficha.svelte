@@ -5,11 +5,11 @@
   import { cifra, enumerar, fechaCorta, porcentaje } from "../../lib/formato.js";
   import { posicionEnCaja, rectanguloDe } from "../../lib/mapa.js";
 
-  let { zona, evento, focos = null, anterior = false } = $props();
+  let { zona, caja, evento, focos = null, anterior = false } = $props();
 
   const LIMITE_SUPERIOR = 28;
 
-  let posicion = $derived(posicionEnCaja(rectanguloDe(zona)));
+  let posicion = $derived(posicionEnCaja(rectanguloDe(zona), caja));
   let debajo = $derived(posicion.arriba < LIMITE_SUPERIOR);
   let reparto = $derived(zona.provincias.length < 2 ? ""
     : `Abarca ${enumerar(zona.provincias.map((nombre, i) => `${nombre} (${cifra(zona.porcentajes[i], 2, true)} %)`))}`);

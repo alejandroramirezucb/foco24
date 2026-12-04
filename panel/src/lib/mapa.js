@@ -39,11 +39,33 @@ export function focosPorZona(puntos, zonas) {
   return cuentas;
 }
 
-export function posicionEnCaja(rectangulo) {
+export function posicionEnCaja(rectangulo, caja = CAJA) {
   const centro = rectangulo.x + rectangulo.ancho / 2;
   return {
-    izquierda: ((centro - CAJA.x) / CAJA.ancho) * 100,
-    arriba: ((rectangulo.y - CAJA.y) / CAJA.alto) * 100,
-    abajo: ((rectangulo.y + rectangulo.alto - CAJA.y) / CAJA.alto) * 100,
+    izquierda: ((centro - caja.x) / caja.ancho) * 100,
+    arriba: ((rectangulo.y - caja.y) / caja.alto) * 100,
+    abajo: ((rectangulo.y + rectangulo.alto - caja.y) / caja.alto) * 100,
+  };
+}
+
+const ACERCAMIENTO_MAXIMO = 2.5;
+
+const ajustar = (inicio, largo, desde, total) => Math.min(Math.max(inicio, desde), desde + total - largo);
+
+export function encuadre(zonas) {
+  if (!zonas.length) return CAJA;
+  const rectangulos = zonas.map(rectanguloDe);
+  const izquierda = Math.min(...rectangulos.map((r) => r.x)) - CELDA.ancho;
+  const arriba = Math.min(...rectangulos.map((r) => r.y)) - CELDA.alto;
+  const derecha = Math.max(...rectangulos.map((r) => r.x + r.ancho)) + CELDA.ancho;
+  const abajo = Math.max(...rectangulos.map((r) => r.y + r.alto)) + CELDA.alto;
+  const proporcion = CAJA.ancho / CAJA.alto;
+  const ancho = Math.min(CAJA.ancho, Math.max(derecha - izquierda, (abajo - arriba) * proporcion, CAJA.ancho / ACERCAMIENTO_MAXIMO));
+  const alto = ancho / proporcion;
+  return {
+    x: ajustar((izquierda + derecha - ancho) / 2, ancho, CAJA.x, CAJA.ancho),
+    y: ajustar((arriba + abajo - alto) / 2, alto, CAJA.y, CAJA.alto),
+    ancho,
+    alto,
   };
 }
