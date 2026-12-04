@@ -76,6 +76,7 @@
   }
   button[aria-checked="true"] { color: var(--tinta); }
   @media (max-width: 420px) { button { padding: 0 6px; font-size: 13px; } }
+  @media (pointer: coarse) { .segmentado { min-height: 44px; } }
   i { width: 8px; height: 8px; border-radius: 50%; }
   i[data-nivel="alto"] { background: var(--alto); }
   i[data-nivel="medio"] { background: var(--medio); }

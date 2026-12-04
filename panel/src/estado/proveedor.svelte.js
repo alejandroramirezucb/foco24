@@ -7,6 +7,7 @@ export class Proveedor {
   sintetico = $derived(this.fuentes.some((fuente) => fuente.nombre === "generador"));
 
   #api;
+  #enCamino = null;
 
   constructor(api) {
     this.#api = api;
@@ -18,7 +19,11 @@ export class Proveedor {
     return () => clearInterval(consulta);
   }
 
-  async cargar() {
+  cargar() {
+    return (this.#enCamino ??= this.#consultar().finally(() => (this.#enCamino = null)));
+  }
+
+  async #consultar() {
     const [fuentes, focos] = await Promise.allSettled([this.#api.fuentes(), this.#api.focos()]);
     this.fuentes = fuentes.status === "fulfilled" ? fuentes.value : [];
     const nuevos = focos.status === "fulfilled" ? focos.value : SIN_FOCOS;

@@ -1,5 +1,5 @@
 import { SvelteMap } from "svelte/reactivity";
-import { coincide } from "../lib/registros.js";
+import { coincide, fusionar } from "../lib/registros.js";
 import { Generador } from "./generador.svelte.js";
 import { Proveedor } from "./proveedor.svelte.js";
 
@@ -38,8 +38,9 @@ export class Panel {
     try {
       this.config = await this.#api.configuracion();
       this.config.zonas.forEach((zona) => this.#provincias.set(zona.id, zona.provincias));
-      await this.#recargar();
-      return this.#conectar({ alEvento: (evento) => this.#registrar(evento), alEstado: (estado) => this.#cambiar(estado) });
+      const desconectar = this.#conectar({ alEvento: (evento) => this.#registrar(evento), alEstado: (estado) => this.#cambiar(estado) });
+      await this.#recargar().catch((error) => { desconectar(); throw error; });
+      return desconectar;
     } catch (error) {
       this.error = error.message;
     }
@@ -50,7 +51,8 @@ export class Panel {
   filtrar(cambios) {
     const sinZona = "provincia" in cambios && !("zona" in cambios) ? { zona: "" } : {};
     this.filtro = { ...this.filtro, ...sinZona, ...cambios };
-    this.#cargarFiltrados();
+    this.filtrados = this.#locales();
+    this.#cargarFiltrados().catch(() => {});
   }
 
   limpiar() {
@@ -63,17 +65,20 @@ export class Panel {
       this.#api.ultimasPorZona(),
       this.#api.estado(),
     ]);
-    this.recientes = recientes;
-    this.total = estado.registros;
-    this.ultimos.clear();
-    ultimas.forEach((evento) => this.ultimos.set(evento.zona, evento));
+    this.recientes = fusionar(recientes, this.recientes, LIMITE);
+    this.total = Math.max(estado.registros, this.total);
+    ultimas.forEach((evento) => this.ultimos.get(evento.zona)?.id > evento.id || this.ultimos.set(evento.zona, evento));
+    this.filtrados = this.#locales();
     await this.#cargarFiltrados();
   }
 
+  #locales = () => (this.filtroActivo ? this.recientes.filter((evento) => coincide(evento, this.filtro, this.provinciasDe)) : this.recientes);
+
   async #cargarFiltrados() {
     const filtro = this.filtro;
-    const filtrados = this.filtroActivo ? await this.#api.historial(filtro, LIMITE) : this.recientes;
-    if (filtro === this.filtro) this.filtrados = filtrados;
+    if (!this.filtroActivo) return;
+    const respuesta = await this.#api.historial(filtro, LIMITE);
+    if (filtro === this.filtro) this.filtrados = fusionar(respuesta, this.#locales(), LIMITE);
   }
 
   #registrar(evento) {
@@ -89,6 +94,6 @@ export class Panel {
   async #cambiar(estado) {
     const recuperada = this.conexion === "reconectando" && estado === "en-vivo";
     this.conexion = estado;
-    if (recuperada) await this.#recargar();
+    if (recuperada) await this.#recargar().catch(() => {});
   }
 }

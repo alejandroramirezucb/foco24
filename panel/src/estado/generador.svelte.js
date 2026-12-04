@@ -5,14 +5,20 @@ export class Generador {
   error = $state("");
 
   #api;
+  #version = 0;
+  #confirmada = null;
+  #cola = Promise.resolve();
 
   constructor(api) {
     this.#api = api;
   }
 
   async cargar() {
+    const version = this.#version;
     try {
-      this.calibracion = await this.#api.calibracion();
+      const leida = await this.#api.calibracion();
+      this.#confirmada ??= leida;
+      if (version === this.#version) this.calibracion = leida;
     } catch (error) {
       this.error = error.message;
     }
@@ -22,15 +28,20 @@ export class Generador {
     return this.calibrar(CALIBRACION_INICIAL);
   }
 
-  async calibrar(cambios) {
-    const anterior = this.calibracion;
-    this.calibracion = { ...anterior, ...cambios };
+  calibrar(cambios) {
+    const version = ++this.#version;
+    this.calibracion = { ...this.calibracion, ...cambios };
+    this.#cola = this.#cola.then(() => this.#enviar(version));
+    return this.#cola;
+  }
+
+  async #enviar(version) {
+    if (version !== this.#version) return;
     try {
-      this.calibracion = await this.#api.calibrar(this.calibracion);
-      this.error = "";
+      this.#confirmada = await this.#api.calibrar($state.snapshot(this.calibracion));
+      if (version === this.#version) [this.calibracion, this.error] = [this.#confirmada, ""];
     } catch (error) {
-      this.calibracion = anterior;
-      this.error = error.message;
+      if (version === this.#version) [this.calibracion, this.error] = [this.#confirmada ?? this.calibracion, error.message];
     }
   }
 }

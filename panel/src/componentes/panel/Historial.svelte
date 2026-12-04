@@ -1,4 +1,5 @@
 <script>
+  import { prefersReducedMotion } from "svelte/motion";
   import { fly } from "svelte/transition";
   import Modulo from "../ui/Modulo.svelte";
   import { usarPanel } from "../../estado/contexto.js";
@@ -9,6 +10,13 @@
 
   let cantidad = $derived(panel.filtrados.length);
   let nota = $derived(panel.filtroActivo ? `${cantidad} registros con los filtros` : `${cantidad} registros más recientes`);
+  let tope = 0;
+
+  $effect(() => {
+    tope = Math.max(tope, panel.filtrados[0]?.id ?? 0);
+  });
+
+  const entrada = (evento) => ({ y: -4, opacity: 0.6, duration: evento.id > tope && !prefersReducedMotion.current ? 200 : 0 });
 </script>
 
 <Modulo titulo="Historial de datos y predicciones" {nota} area="hist">
@@ -23,7 +31,7 @@
       </thead>
       <tbody>
         {#each panel.filtrados as evento (evento.id)}
-          <tr class={{ problema: problemaDelRegistro(evento) }} in:fly={{ y: -4, opacity: 0.6, duration: 200 }}>
+          <tr class={{ problema: problemaDelRegistro(evento) }} in:fly={entrada(evento)}>
             {#each COLUMNAS_HISTORIAL as columna (columna.titulo)}
               <td class={[`prioridad-${columna.prioridad}`, { numerica: columna.numerica }]}>{columna.valor(evento)}</td>
             {/each}

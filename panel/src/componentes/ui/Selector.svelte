@@ -1,6 +1,7 @@
 <script>
   import { fade, scale } from "svelte/transition";
   import { cubicOut } from "svelte/easing";
+  import { prefersReducedMotion } from "svelte/motion";
   import Campo from "./Campo.svelte";
   import Icono from "./Icono.svelte";
   import { alTocarFuera } from "../../lib/adjuntos.js";
@@ -56,7 +57,8 @@
     </button>
     {#if abierto}
       <ul class="lista" id="{id}-lista" role="listbox" tabindex="-1" aria-labelledby="{id}-etiqueta" onkeydown={teclado}
-          in:scale={{ start: 0.96, duration: 160, easing: cubicOut }} out:fade={{ duration: 90 }}>
+          in:scale={{ start: 0.96, duration: prefersReducedMotion.current ? 0 : 160, easing: cubicOut }}
+          out:fade={{ duration: prefersReducedMotion.current ? 0 : 90 }}>
         {#each opciones as opcion, i (opcion.valor)}
           <li id="{id}-{i}" role="option" aria-selected={opcion.valor === valor} class={{ activa: i === activo }}
               onpointerenter={() => (activo = i)} onclick={() => elegir(i)} onkeydown={teclado}>
@@ -92,4 +94,5 @@
   .activa { background: var(--relleno-fuerte); }
   @media (hover: hover) and (pointer: fine) { .disparador:hover { background: var(--relleno-fuerte); } }
   @media (max-width: 600px) { .disparador { min-width: 0; } }
+  @media (pointer: coarse) { .disparador { min-height: 44px; } li { padding-block: 11px; } }
 </style>

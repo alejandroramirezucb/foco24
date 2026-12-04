@@ -34,6 +34,8 @@
   .primario { border-color: transparent; background: var(--tinta); color: var(--sobre-tinta); }
   .ancho { width: 100%; }
 
+  @media (pointer: coarse) { .boton { min-height: 44px; } }
+
   @media (hover: hover) and (pointer: fine) {
     .secundario:hover:not(:disabled) { background: var(--relleno-fuerte); }
     .primario:hover { opacity: 0.88; }

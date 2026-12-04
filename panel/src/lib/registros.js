@@ -54,3 +54,8 @@ export function fechaVigente(eventos) {
   for (const evento of eventos) if (!ultima || evento.fecha > ultima) ultima = evento.fecha;
   return ultima;
 }
+
+export function fusionar(eventos, otros, limite) {
+  const porId = new Map([...eventos, ...otros].map((evento) => [evento.id, evento]));
+  return [...porId.values()].sort((a, b) => b.id - a.id).slice(0, limite);
+}

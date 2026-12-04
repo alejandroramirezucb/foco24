@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Panel } from "../src/estado/panel.svelte.js";
-
-function diferido() {
-  let resolver;
-  const promesa = new Promise((resolve) => (resolver = resolve));
-  return { promesa, resolver };
-}
+import { diferido } from "./diferido.js";
 
 function apiCon(respuestas) {
   return { historial: (filtro) => respuestas[filtro.nivel].promesa };
