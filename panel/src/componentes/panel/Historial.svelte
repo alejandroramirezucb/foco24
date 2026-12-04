@@ -56,12 +56,11 @@
     border-bottom: 1px solid var(--contorno);
     font: 600 12px var(--texto);
     color: var(--tenue);
-    text-align: left;
+    text-align: center;
     white-space: nowrap;
   }
-  td { padding: 7px 10px; border-bottom: 1px solid var(--separador); white-space: nowrap; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--separador); text-align: center; white-space: nowrap; }
   td.numerica { font-family: var(--cifras); font-variant-numeric: tabular-nums; }
-  .numerica { text-align: right; }
   .problema td { background: var(--alerta-suave); }
   .problema td:first-child { border-radius: 8px 0 0 8px; }
   .problema td:last-child { border-radius: 0 8px 8px 0; }
@@ -76,7 +75,8 @@
   }
 
   @media (max-width: 600px) {
-    th, td { padding-inline: 6px; }
+    table { font-size: 13px; }
+    th, td { padding-inline: 4px; }
   }
 
   @media (hover: hover) and (pointer: fine) {
