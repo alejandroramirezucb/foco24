@@ -236,9 +236,11 @@ El notebook 07 publica cada versión nueva en su propia carpeta y actualiza `act
 
 ## Despliegue en Render
 
-`render.yaml` crea un web service con el `Dockerfile` y una base Postgres en el plan gratuito. En Render se elige **New → Blueprint**, luego este repositorio, y se carga `FIRMS_MAP_KEY` cuando lo pide. En la imagen, `iniciar.sh` arranca el proveedor y el servicio en el mismo contenedor.
+`render.yaml` crea un web service con el `Dockerfile`; el registro vive en Postgres de [Supabase](https://supabase.com/). En Render se elige **New → Blueprint**, luego este repositorio, y se cargan las variables que pide: `FOCO24_BASE_DE_DATOS` con la cadena del *Session pooler* de Supabase (puerto 5432, IPv4) y `FIRMS_MAP_KEY`. El *Transaction pooler* (puerto 6543) no sirve porque psycopg usa sentencias preparadas. En la imagen, `iniciar.sh` arranca el proveedor y el servicio en el mismo contenedor.
 
-En el plan gratuito el servicio se suspende tras 15 minutos sin visitas, y la base tiene 1 GB, no tiene respaldos y vence a los 30 días.
+Cada `git push` a `main` corre `.github/workflows/ci.yml`: pruebas del panel, compilación, pruebas del servicio sobre SQLite y sobre Postgres, y construcción de la imagen. Render despliega solo si todas pasan (`autoDeployTrigger: checksPass`).
+
+En el plan gratuito el servicio se suspende tras 15 minutos sin visitas. El plan gratuito de Supabase tiene 500 MB y pausa el proyecto tras 7 días sin actividad.
 
 ## Autoría
 
