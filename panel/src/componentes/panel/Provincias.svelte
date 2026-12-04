@@ -17,7 +17,7 @@
     panel.filtrar({ provincia: panel.filtro.provincia === provincia ? "" : provincia });
 </script>
 
-<Modulo titulo="Provincias por riesgo" nota="Zona más alta que toca cada una" area="prov">
+<Modulo titulo="Provincias con más riesgo" nota="Toca una para verla en el mapa" area="prov">
   {#if resumen.length}
     <ol class="provincias">
       {#each resumen as { provincia, zonas, enRiesgo, maxima, nivel } (provincia)}
@@ -26,7 +26,7 @@
             <span class="nombre">{provincia}</span>
             <Cifra fuerte>{porcentaje(maxima)}</Cifra>
             <span class="barra"><BarraProgreso valor={maxima / escala} tono={nivel} /></span>
-            <span class="detalle">{enRiesgo} de {zonas} {zonas === 1 ? "zona" : "zonas"} en medio o alto</span>
+            {#if enRiesgo}<span class="detalle">{enRiesgo} de {zonas} {zonas === 1 ? "zona" : "zonas"} en riesgo medio o alto</span>{/if}
           </button>
         </li>
       {/each}

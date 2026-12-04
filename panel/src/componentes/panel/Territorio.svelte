@@ -40,6 +40,7 @@
       {@const evento = panel.ultimos.get(zona.id)}
       <Celda {zona} {evento} focos={conFocos ? (conteos.get(zona.id) ?? 0) : null}
              anterior={Boolean(evento && evento.fecha !== vigente)} elegida={panel.filtro.zona === zona.id}
+             resaltada={zona.provincias.includes(panel.filtro.provincia)}
              atenuada={atenuada(zona, evento)} alElegir={elegir} {alSenalar} />
     {/each}
     <g class="focos" aria-hidden="true">

@@ -4,7 +4,7 @@
   import Territorio from "./Territorio.svelte";
   import Modulo from "../ui/Modulo.svelte";
   import { usarPanel } from "../../estado/contexto.js";
-  import { fechaCorta, hora } from "../../lib/formato.js";
+  import { fechaCorta } from "../../lib/formato.js";
   import { focosPorZona } from "../../lib/mapa.js";
   import { fechaVigente } from "../../lib/registros.js";
 
@@ -18,10 +18,11 @@
   let conteos = $derived(focosPorZona(focos.puntos, zonas));
   let vigente = $derived(fechaVigente(panel.ultimos.values()));
   let anteriores = $derived([...panel.ultimos.values()].filter((evento) => evento.fecha !== vigente).length);
-  let titulo = $derived(vigente ? `Riesgo de foco para el ${fechaCorta(vigente)}` : "Riesgo de foco por zona");
+  let lugar = $derived(panel.filtro.provincia ? ` en ${panel.filtro.provincia}` : "");
+  let titulo = $derived(vigente ? `Riesgo de fuego${lugar} para el ${fechaCorta(vigente)}` : `Riesgo de fuego${lugar}`);
   let nota = $derived([
-    `${panel.ultimos.size - anteriores} de ${zonas.length} zonas al día`,
-    ...(conFocos ? [`${focos.puntos.length} focos en 24 h, INPE ${hora(focos.actualizado_en)}`] : []),
+    `${panel.ultimos.size - anteriores} de ${zonas.length} zonas calculadas`,
+    ...(conFocos ? [`${focos.puntos.length} focos en 24 h`] : []),
   ].join(" · "));
   let eventoSenalado = $derived(senalada && panel.ultimos.get(senalada.id));
 </script>

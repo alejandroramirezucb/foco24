@@ -21,13 +21,6 @@
       .sort(ordenar)
       .map((provincia) => ({ valor: provincia, texto: provincia })),
   ]);
-
-  let zonas = $derived([
-    { valor: "", texto: "Todas las zonas" },
-    ...panel.config.zonas
-      .filter((zona) => !panel.filtro.provincia || zona.provincias.includes(panel.filtro.provincia))
-      .map((zona) => ({ valor: zona.id, texto: `${zona.id} · ${zona.provincia}` })),
-  ]);
 </script>
 
 <div class="filtros" role="toolbar" aria-label="Filtros del panel">
@@ -35,8 +28,11 @@
             alCambiar={(provincia) => panel.filtrar({ provincia })} />
   <Segmentado etiqueta="Nivel de riesgo" opciones={NIVELES} valor={panel.filtro.nivel}
               alCambiar={(nivel) => panel.filtrar({ nivel })} />
-  <Selector etiqueta="Zona (o tócala en el mapa)" opciones={zonas} valor={panel.filtro.zona}
-            alCambiar={(zona) => panel.filtrar({ zona })} />
+  {#if panel.filtro.zona}
+    <Boton onclick={() => panel.filtrar({ zona: "" })} aria-label="Quitar la zona {panel.filtro.zona}">
+      Zona {panel.filtro.zona}<Icono nombre="cerrar" />
+    </Boton>
+  {/if}
   <div class="acciones">
     <Boton disabled={!panel.filtroActivo} onclick={() => panel.limpiar()}>Quitar filtros</Boton>
     <Boton variante="primario" href={panel.exportacion} download>
@@ -49,7 +45,7 @@
   .filtros {
     grid-area: filt;
     position: sticky;
-    top: 68px;
+    top: 64px;
     z-index: 20;
     display: flex;
     flex-wrap: wrap;

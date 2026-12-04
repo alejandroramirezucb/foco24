@@ -10,10 +10,13 @@
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-areas:
       "filt filt filt filt filt filt filt filt filt filt filt filt"
-      "mapa mapa mapa mapa mapa mapa pred pred pred prov prov prov"
-      "mapa mapa mapa mapa mapa mapa graf graf graf sist sist sist"
-      "fuen fuen fuen fuen fuen fuen dato dato dato dato dato dato"
+      "mapa mapa mapa mapa mapa mapa mapa pred pred pred pred pred"
+      "mapa mapa mapa mapa mapa mapa mapa prov prov prov prov prov"
+      "graf graf graf graf sist sist sist sist fuen fuen fuen fuen"
+      "dato dato dato dato dato dato dato dato dato dato dato dato"
       "hist hist hist hist hist hist hist hist hist hist hist hist";
+    grid-template-rows: auto min-content 1fr;
+    align-items: start;
     gap: 12px;
     max-width: 1680px;
     margin: 0 auto;

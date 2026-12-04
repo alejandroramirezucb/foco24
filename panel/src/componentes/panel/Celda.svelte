@@ -2,7 +2,7 @@
   import { enumerar, porcentaje } from "../../lib/formato.js";
   import { rectanguloDe } from "../../lib/mapa.js";
 
-  let { zona, evento, focos = null, anterior = false, elegida = false, atenuada = false, alElegir, alSenalar } = $props();
+  let { zona, evento, focos = null, anterior = false, elegida = false, atenuada = false, resaltada = false, alElegir, alSenalar } = $props();
 
   const HUECO = 1.5;
 
@@ -21,7 +21,7 @@
 </script>
 
 <rect
-  class={["celda", { anterior, atenuada }]}
+  class={["celda", { anterior, atenuada, resaltada }]}
   data-nivel={evento?.nivel ?? "sin-dato"}
   x={rectangulo.x + HUECO}
   y={rectangulo.y + HUECO}
@@ -51,4 +51,6 @@
   [data-nivel="alto"] { fill: var(--alto); }
   .anterior { opacity: 0.45; filter: saturate(0.3); }
   .atenuada { opacity: 0.18; }
+  .resaltada { stroke: var(--foco); stroke-width: 2; }
+  .resaltada[data-nivel="sin-dato"] { fill: color-mix(in oklch, var(--foco) 18%, transparent); }
 </style>
