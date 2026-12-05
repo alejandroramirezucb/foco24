@@ -1,7 +1,7 @@
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import httpx
 
@@ -31,13 +31,14 @@ class Consulta:
 
     def _ejecutar(self) -> dict:
         arranque, inicio = time.monotonic(), time.perf_counter()
-        momento = datetime.now(UTC).isoformat()
+        momento = datetime.now(UTC)
         try:
-            resumen, estado = self.leer(), "actualizada"
-            self.ultima, self.respuesta_en, self.fallos = arranque, momento, 0
+            resumen, estado, proxima = self.leer(), "actualizada", momento + timedelta(seconds=self.cada_s)
+            self.ultima, self.respuesta_en, self.fallos = arranque, momento.isoformat(), 0
         except ERRORES as error:
             resumen, estado = motivo(error), "sin_respuesta"
             espera = min(REINTENTO_S * 2**self.fallos, self.cada_s)
+            proxima = datetime.now(UTC) + timedelta(seconds=espera)
             self.ultima, self.fallos = time.monotonic() - self.cada_s + espera, self.fallos + 1
         return {
             "nombre": self.nombre,
@@ -45,8 +46,9 @@ class Consulta:
             "duracion_ms": round((time.perf_counter() - inicio) * 1000, 1),
             "cada_s": self.cada_s,
             "resumen": resumen,
-            "intento_en": momento,
+            "intento_en": momento.isoformat(),
             "respuesta_en": self.respuesta_en,
+            "proxima_en": proxima.isoformat(),
         }
 
 

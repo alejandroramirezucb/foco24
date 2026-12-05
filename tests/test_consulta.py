@@ -1,4 +1,5 @@
 import time
+from datetime import datetime
 
 import httpx
 
@@ -32,3 +33,21 @@ def test_el_fallo_muestra_el_motivo_que_da_el_servidor():
 
     informe = Consulta("open_meteo", 10800, leer).pendiente()
     assert informe["resumen"] == "429: Daily API request limit exceeded"
+
+
+def test_el_informe_dice_cuando_sera_la_proxima_consulta_incluida_la_espera_tras_fallos():
+    respuestas = iter([None, None, "812 focos"])
+
+    def leer():
+        if (respuesta := next(respuestas)) is None:
+            raise httpx.ConnectError("sin red")
+        return respuesta
+
+    consulta = Consulta("inpe", 600, leer)
+    esperas = []
+    for _ in range(3):
+        consulta.ultima = float("-inf")
+        informe = consulta.pendiente()
+        proxima = datetime.fromisoformat(informe["proxima_en"]) - datetime.fromisoformat(informe["intento_en"])
+        esperas.append(round(proxima.total_seconds()))
+    assert esperas == [60, 120, 600]

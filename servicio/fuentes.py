@@ -1,3 +1,4 @@
+import threading
 import time
 from collections import deque
 from datetime import datetime
@@ -20,6 +21,7 @@ class EstadoFuente(BaseModel):
     resumen: str
     intento_en: datetime
     respuesta_en: datetime | None = None
+    proxima_en: datetime | None = None
     sesion: str | None = None
 
 
@@ -30,8 +32,13 @@ class Fuentes:
         self._recibidos: dict[str, float] = {}
         self._respuestas: dict[str, deque[datetime]] = {}
         self._sesiones: dict[str, str | None] = {}
+        self._candado = threading.Lock()
 
     def registrar(self, estado: EstadoFuente) -> dict:
+        with self._candado:
+            return self._registrar(estado)
+
+    def _registrar(self, estado: EstadoFuente) -> dict:
         if self._sesiones.get(estado.nombre, estado.sesion) != estado.sesion:
             self._respuestas.pop(estado.nombre, None)
         self._sesiones[estado.nombre] = estado.sesion
@@ -47,7 +54,8 @@ class Fuentes:
 
     def listar(self) -> list[dict]:
         ahora = self._reloj()
-        return [estado for nombre, estado in self._ultimos.items() if ahora - self._recibidos[nombre] <= VIGENCIA_S]
+        with self._candado:
+            return [estado for nombre, estado in self._ultimos.items() if ahora - self._recibidos[nombre] <= VIGENCIA_S]
 
 
 def intervalo_mediano(momentos: list[datetime]) -> float | None:

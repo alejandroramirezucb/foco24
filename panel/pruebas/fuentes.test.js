@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { duracion, edad, proxima, vigencia } from "../src/lib/fuentes.js";
+import { cuenta, duracion, edad, proxima, vigencia } from "../src/lib/fuentes.js";
 import { cifra, enumerar, milisegundos } from "../src/lib/formato.js";
 
 const AHORA = Date.parse("2026-11-27T16:00:00Z");
@@ -34,10 +34,16 @@ describe("duración legible", () => {
 });
 
 describe("próxima consulta y cifras", () => {
-  it("cuenta el tiempo hasta la próxima consulta programada o el reintento", () => {
-    const base = { intento_en: "2026-11-27T15:55:00Z", cada_s: 600 };
-    expect(proxima({ ...base, estado: "actualizada" }, AHORA)).toBe(300);
-    expect(proxima({ ...base, estado: "sin_respuesta" }, AHORA)).toBe(0);
+  it("cuenta el tiempo hasta la próxima consulta que anunció el proveedor", () => {
+    expect(proxima({ proxima_en: "2026-11-27T16:04:32Z" }, AHORA)).toBe(272);
+    expect(proxima({ proxima_en: "2026-11-27T15:59:00Z" }, AHORA)).toBe(0);
+    expect(proxima({}, AHORA)).toBeNull();
+  });
+
+  it("muestra la cuenta regresiva como reloj", () => {
+    expect(cuenta(272)).toBe("4:32");
+    expect(cuenta(9.2)).toBe("0:10");
+    expect(cuenta(10800)).toBe("3:00:00");
   });
 
   it("separa los miles con espacio y pasa a segundos desde mil milisegundos", () => {

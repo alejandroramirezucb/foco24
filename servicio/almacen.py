@@ -14,7 +14,7 @@ class Almacen:
     def __init__(self, destino: Path | str, maximo: int = MAXIMO_EVENTOS, poda_cada: int = PODA_CADA):
         self._dialecto = elegir_dialecto(str(destino))
         self._maximo, self._poda_cada = maximo, poda_cada
-        self._candado = threading.Lock()
+        self._candado = threading.RLock()
         self._conexion = None
         self._ultimos: dict[str, dict] | None = None
         for sentencia in self._dialecto.esquema():
@@ -22,6 +22,10 @@ class Almacen:
 
     def guardar(self, evento: dict) -> int:
         cuerpo = json.dumps(evento, ensure_ascii=False)
+        with self._candado:
+            return self._insertar(evento, cuerpo)
+
+    def _insertar(self, evento: dict, cuerpo: str) -> int:
         filas = self._ejecutar("INSERT INTO eventos (recibido_en, zona, cuerpo) VALUES (?, ?, ?) RETURNING id",
                                (evento["recibido_en"], evento["zona"], cuerpo))
         identificador = filas[0][0]
@@ -37,10 +41,11 @@ class Almacen:
                           [*valores, limite])
 
     def ultimos_por_zona(self) -> list[dict]:
-        if self._ultimos is None:
-            consulta = "SELECT id, cuerpo FROM eventos WHERE id IN (SELECT MAX(id) FROM eventos GROUP BY zona)"
-            self._ultimos = {evento["zona"]: evento for evento in self._leer(consulta)}
-        return list(self._ultimos.values())
+        with self._candado:
+            if self._ultimos is None:
+                consulta = "SELECT id, cuerpo FROM eventos WHERE id IN (SELECT MAX(id) FROM eventos GROUP BY zona)"
+                self._ultimos = {evento["zona"]: evento for evento in self._leer(consulta)}
+            return list(self._ultimos.values())
 
     def recordar(self, nombre: str, guardado_en: str, contenido: dict) -> None:
         self._ejecutar("INSERT INTO memoria (nombre, guardado_en, contenido) VALUES (?, ?, ?) ON CONFLICT (nombre) "
