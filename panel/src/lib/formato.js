@@ -30,4 +30,4 @@ export const enumerar = (partes) =>
 export const numeroRegistro = (id) => String(id).padStart(6, "0");
 
 export const coordenadas = (latitud, longitud) =>
-  `${cifra(Math.abs(latitud), 2)}° S · ${cifra(Math.abs(longitud), 2)}° O`;
+  `${cifra(Math.abs(latitud), 2)}° S | ${cifra(Math.abs(longitud), 2)}° O`;

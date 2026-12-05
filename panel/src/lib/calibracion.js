@@ -70,7 +70,7 @@ export const resumenDe = (calibracion) => [
   `Clima ${textoDe(CLIMA, calibracion.clima).toLowerCase()}`,
   calibracion.fuego === "natural" ? "Fuego natural" : textoDe(FUEGO, calibracion.fuego),
   calibracion.fallas === "normal" ? "Sin fallas" : `Con ${textoDe(FALLAS, calibracion.fallas).toLowerCase()}`,
-].join(" · ");
+].join(" | ");
 
 const textoDe = (lista, valor) => lista.find((opcion) => opcion.valor === valor)?.texto ?? "";
 

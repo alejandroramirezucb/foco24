@@ -25,7 +25,7 @@
   let nota = $derived([
     `${panel.ultimos.size - anteriores} de ${zonas.length} zonas calculadas`,
     ...(conFocos ? [`${focos.puntos.length} focos en 24 h`] : []),
-  ].join(" · "));
+  ].join(" | "));
   let caja = $derived(encuadre(zonas.filter((zona) => zona.provincias.includes(provincia))));
   let eventoSenalado = $derived(senalada && panel.ultimos.get(senalada.id));
 </script>

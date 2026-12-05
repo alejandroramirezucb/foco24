@@ -32,7 +32,7 @@
       </p>
       <p class="resumen">
         {#if fuente.respuesta_en}Respondió hace {duracion(edad(fuente.respuesta_en, ahora))}{:else}Sin respuesta{/if}
-        <span class="tenue">· consulta cada {duracion(fuente.cada_s)}</span>
+        <span class="tenue">| consulta cada {duracion(fuente.cada_s)}</span>
       </p>
       {#if falta !== null}
         <p class="proxima">{#if falta === 0}Consultando ahora{:else}Próxima consulta en <Cifra>{cuenta(falta)}</Cifra>{/if}</p>

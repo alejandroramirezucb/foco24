@@ -43,10 +43,10 @@
       {#if panel.filtro.zona}<polyline class="linea" points={linea} />{/if}
       {#each puntos as punto, i (punto.evento.id)}
         <circle cx={punto.x} cy={punto.y} r={i === puntos.length - 1 ? 6 : 4} data-nivel={punto.evento.nivel}>
-          <title>{punto.evento.zona} · {hora(punto.evento.recibido_en)} · {porcentaje(punto.evento.probabilidad)}</title>
+          <title>{punto.evento.zona} | {hora(punto.evento.recibido_en)} | {porcentaje(punto.evento.probabilidad)}</title>
         </circle>
       {/each}
-      <text class="pie" x={IZQUIERDA} y={ALTO - 4}>← más antiguos · {eventos.length} registros · más recientes →</text>
+      <text class="pie" x={IZQUIERDA} y={ALTO - 4}>← más antiguos | {eventos.length} registros | más recientes →</text>
     </svg>
   {:else}
     <Vacio>El gráfico aparece con el primer registro.</Vacio>

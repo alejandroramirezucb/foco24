@@ -59,8 +59,8 @@ describe("escenarios listos", () => {
 
 describe("resumen del ajuste manual", () => {
   it("nombra en una línea lo que está inventando el generador", () => {
-    expect(resumenDe(CALIBRACION_INICIAL)).toBe("Mes de mañana · Clima normal · Fuego natural · Sin fallas");
-    expect(resumenDe(aplicarEscenario(CALIBRACION_INICIAL, "incendios"))).toBe("Septiembre · Clima extremo · Con fuego · Sin fallas");
+    expect(resumenDe(CALIBRACION_INICIAL)).toBe("Mes de mañana | Clima normal | Fuego natural | Sin fallas");
+    expect(resumenDe(aplicarEscenario(CALIBRACION_INICIAL, "incendios"))).toBe("Septiembre | Clima extremo | Con fuego | Sin fallas");
   });
 });
 

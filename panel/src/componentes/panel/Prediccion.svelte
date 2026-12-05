@@ -20,7 +20,7 @@
     <article class={["prediccion", ultimo.nivel]}>
       <p class="zona">
         {ultimo.provincia}
-        <small>Zona {ultimo.zona} · para el {fechaCorta(ultimo.fecha)} · llegó a las {hora(ultimo.recibido_en)}</small>
+        <small>Zona {ultimo.zona} | para el {fechaCorta(ultimo.fecha)} | llegó a las {hora(ultimo.recibido_en)}</small>
       </p>
       <p class="numero">
         <strong>{porcentaje(ultimo.probabilidad)}</strong>

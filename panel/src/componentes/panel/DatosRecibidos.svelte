@@ -17,7 +17,7 @@
     (ultimo?.alertas ?? []).filter((alerta) => alerta.tipo !== "deriva")
       .flatMap((alerta) => alerta.variables.map((variable) => [variable, alerta.tipo])),
   ));
-  let nota = $derived(ultimo ? `Zona ${ultimo.zona} · ${hora(ultimo.recibido_en)}` : "");
+  let nota = $derived(ultimo ? `Zona ${ultimo.zona} | ${hora(ultimo.recibido_en)}` : "");
   let cantidad = $derived(grupos.reduce((suma, grupo) => suma + grupo.variables.length, 0));
   let abierto = $state(false);
 </script>

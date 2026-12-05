@@ -34,7 +34,7 @@
 <Modulo titulo="Sistema y alertas" area="sist" alerta={activa}>
   <dl class="sistema">
     <Dato etiqueta="Conexión" disposicion="en-linea"><EstadoConexion estado={panel.conexion} /></Dato>
-    <Dato etiqueta="Modelo" disposicion="en-linea"><span title={modelo.descripcion}>{modelo.algoritmo} · {modelo.version}</span></Dato>
+    <Dato etiqueta="Modelo" disposicion="en-linea"><span title={modelo.descripcion}>{modelo.algoritmo} | {modelo.version}</span></Dato>
     <Dato etiqueta="Registros recibidos" disposicion="en-linea"><Cifra>{cifra(panel.total, 0)}</Cifra></Dato>
     <Dato etiqueta="Último dato" disposicion="en-linea">
       {#if desde === null}Sin datos{:else}<Cifra>hace {cifra(desde, 0)} s</Cifra>{/if}

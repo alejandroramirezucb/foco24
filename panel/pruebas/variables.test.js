@@ -7,7 +7,7 @@ const variable = (nombre) => ({ nombre, etiqueta: nombre, unidad: "" });
 describe("datos del último registro", () => {
   it("agrupa las variables por fuente en el orden del esquema", () => {
     const grupos = agrupar(["mes", "terra_noche", "focos_hoy", "temperatura_max"].map(variable));
-    expect(grupos.map((grupo) => grupo.titulo)).toEqual(["Clima · Open-Meteo", "Focos del INPE", "Satélites de NASA FIRMS", "Zona y fecha"]);
+    expect(grupos.map((grupo) => grupo.titulo)).toEqual(["Clima | Open-Meteo", "Focos del INPE", "Satélites de NASA FIRMS", "Zona y fecha"]);
   });
 
   it("no pierde variables nuevas que no tienen grupo", () => {
