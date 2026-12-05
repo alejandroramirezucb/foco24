@@ -10,7 +10,7 @@
 ![Svelte](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-[Informes y exposición](https://github.com/alejandroramirezucb/foco24/releases) · [Notebooks](notebooks/) · [Inicio rápido](#inicio-rápido) · [Despliegue](#despliegue-en-render)
+[Aplicación en vivo](https://foco24.onrender.com) · [Informes y exposición](https://github.com/alejandroramirezucb/foco24/releases) · [Notebooks](notebooks/) · [Inicio rápido](#inicio-rápido) · [Despliegue](#despliegue-en-render)
 
 </div>
 
@@ -235,6 +235,8 @@ El notebook 07 publica cada versión nueva en su propia carpeta y actualiza `act
 | `cd panel; npm test` | Reglas del panel, con Vitest |
 
 ## Despliegue en Render
+
+La aplicación publicada está en https://foco24.onrender.com.
 
 `render.yaml` crea un web service con el `Dockerfile`; el registro vive en Postgres de [Supabase](https://supabase.com/). En Render se elige **New → Blueprint**, luego este repositorio, y se cargan las variables que pide: `FOCO24_BASE_DE_DATOS` con la cadena del *Session pooler* de Supabase (puerto 5432, IPv4) y `FIRMS_MAP_KEY`. El *Transaction pooler* (puerto 6543) no sirve porque psycopg usa sentencias preparadas. En la imagen, `iniciar.sh` arranca el proveedor y el servicio en el mismo contenedor.
 
