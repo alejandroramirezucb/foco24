@@ -2,11 +2,13 @@
   import { enumerar, porcentaje } from "../../lib/formato.js";
   import { rectanguloDe } from "../../lib/mapa.js";
 
-  let { zona, evento, focos = null, anterior = false, elegida = false, atenuada = false, resaltada = false, alElegir, alSenalar } = $props();
+  let { zona, evento, escala = 1, focos = null, anterior = false, elegida = false, atenuada = false, resaltada = false, alElegir, alSenalar } = $props();
 
   const HUECO = 1.5;
+  const RADIO = 5;
 
   let rectangulo = $derived(rectanguloDe(zona));
+  let hueco = $derived(HUECO * escala);
   let detalleFocos = $derived(focos === null ? "" : `, ${focos} ${focos === 1 ? "foco detectado" : "focos detectados"} en 24 horas`);
   let descripcion = $derived(
     `Zona ${zona.id}, ${enumerar(zona.provincias)}, ${evento ? porcentaje(evento.probabilidad) : "sin predicción"}`
@@ -23,11 +25,11 @@
 <rect
   class={["celda", { anterior, atenuada, resaltada }]}
   data-nivel={evento?.nivel ?? "sin-dato"}
-  x={rectangulo.x + HUECO}
-  y={rectangulo.y + HUECO}
-  width={rectangulo.ancho - 2 * HUECO}
-  height={rectangulo.alto - 2 * HUECO}
-  rx="5"
+  x={rectangulo.x + hueco}
+  y={rectangulo.y + hueco}
+  width={rectangulo.ancho - 2 * hueco}
+  height={rectangulo.alto - 2 * hueco}
+  rx={RADIO * escala}
   role="button"
   tabindex="0"
   aria-pressed={elegida}
@@ -51,6 +53,6 @@
   [data-nivel="alto"] { fill: var(--alto); }
   .anterior { opacity: 0.45; filter: saturate(0.3); }
   .atenuada { opacity: 0.18; }
-  .resaltada { stroke: var(--foco); stroke-width: 2; }
+  .resaltada { stroke: var(--foco); stroke-width: calc(2px * var(--escala)); }
   .resaltada[data-nivel="sin-dato"] { fill: color-mix(in oklch, var(--foco) 16%, transparent); }
 </style>

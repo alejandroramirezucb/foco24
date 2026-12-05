@@ -26,7 +26,7 @@
     .mosaico {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas:
-        "filt filt" "mapa prov" "mapa pred" "sreg sreg" "graf hist";
+        "filt filt" "mapa prov" "mapa pred" "sreg sreg" "graf graf" "hist hist";
     }
   }
 

@@ -25,7 +25,9 @@
       <thead>
         <tr>
           {#each COLUMNAS_HISTORIAL as columna (columna.titulo)}
-            <th class={[`prioridad-${columna.prioridad}`, { numerica: columna.numerica }]} scope="col">{columna.titulo}</th>
+            <th class={[`prioridad-${columna.prioridad}`, { numerica: columna.numerica }]} scope="col">
+              {#if columna.corto}<span class="largo">{columna.titulo}</span><abbr class="corto" title={columna.titulo}>{columna.corto}</abbr>{:else}{columna.titulo}{/if}
+            </th>
           {/each}
         </tr>
       </thead>
@@ -33,7 +35,7 @@
         {#each panel.filtrados as evento (evento.id)}
           <tr in:fly={entrada(evento)}>
             {#each COLUMNAS_HISTORIAL as columna (columna.titulo)}
-              <td class={[`prioridad-${columna.prioridad}`, { numerica: columna.numerica, aviso: columna.aviso && problemaDelRegistro(evento) }]}>{columna.valor(evento)}</td>
+              <td class={[`prioridad-${columna.prioridad}`, { numerica: columna.numerica, texto: columna.texto, aviso: columna.aviso && problemaDelRegistro(evento) }]}>{columna.valor(evento)}</td>
             {/each}
           </tr>
         {:else}
@@ -51,30 +53,37 @@
     position: sticky;
     top: 0;
     z-index: 1;
-    padding: 8px 10px;
+    padding: 8px 6px;
     background: var(--material-solido);
     border-bottom: 1px solid var(--contorno);
     font: 600 12px var(--texto);
     color: var(--tenue);
     text-align: center;
-    white-space: nowrap;
+    vertical-align: bottom;
+    text-wrap: balance;
+    hyphens: auto;
   }
-  td { padding: 7px 10px; border-bottom: 1px solid var(--separador); text-align: center; white-space: nowrap; }
+  td { padding: 7px 6px; border-bottom: 1px solid var(--separador); text-align: center; white-space: nowrap; }
+  td.texto { white-space: normal; }
   td.numerica { font-family: var(--cifras); font-variant-numeric: tabular-nums; }
   .aviso { color: var(--alerta); font-weight: 600; }
   .sin-registros { color: var(--tenue); }
+  .corto { display: none; text-decoration: none; }
 
-  @media (max-width: 1180px) {
-    .prioridad-3 { display: none; }
+  @media (max-width: 1440px) {
+    .prioridad-4 { display: none; }
   }
 
   @media (max-width: 900px) {
-    .prioridad-2 { display: none; }
+    .prioridad-3 { display: none; }
   }
 
   @media (max-width: 600px) {
     table { font-size: 13px; }
-    th, td { padding-inline: 4px; }
+    th, td { padding-inline: 5px; }
+    .prioridad-2 { display: none; }
+    .largo { display: none; }
+    .corto { display: inline; }
   }
 
   @media (hover: hover) and (pointer: fine) {

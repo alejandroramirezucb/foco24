@@ -38,7 +38,7 @@
   <g clip-path="url(#{id}-departamento)">
     {#each zonas as zona (zona.id)}
       {@const evento = panel.ultimos.get(zona.id)}
-      <Celda {zona} {evento} focos={conFocos ? (conteos.get(zona.id) ?? 0) : null}
+      <Celda {zona} {evento} escala={caja.ancho / CAJA.ancho} focos={conFocos ? (conteos.get(zona.id) ?? 0) : null}
              anterior={Boolean(evento && evento.fecha !== vigente)} elegida={panel.filtro.zona === zona.id}
              resaltada={zona.provincias.includes(panel.filtro.provincia)}
              atenuada={atenuada(zona, evento)} alElegir={elegir} {alSenalar} />
@@ -60,7 +60,7 @@
   {#each aros as [tipo, zona, clave] (tipo)}
     {@const rectangulo = rectanguloDe(zona)}
     {#key clave}
-      <rect class="aro {tipo}" x={rectangulo.x} y={rectangulo.y} width={rectangulo.ancho} height={rectangulo.alto} rx="7" />
+      <rect class="aro {tipo}" x={rectangulo.x} y={rectangulo.y} width={rectangulo.ancho} height={rectangulo.alto} rx={7 * caja.ancho / CAJA.ancho} />
     {/key}
   {/each}
 </svg>
@@ -72,7 +72,7 @@
   .borde { fill: none; pointer-events: none; stroke: var(--tinta); stroke-opacity: 0.45; stroke-width: calc(2px * var(--escala)); stroke-linejoin: round; }
   .focos circle { r: calc(3.4px * var(--escala)); fill: var(--tinta); stroke: var(--sobre-tinta); stroke-width: calc(1.2px * var(--escala)); }
   text { dominant-baseline: central; pointer-events: none; }
-  .cifras text { font: 700 calc(15px * (0.5 + 0.5 * var(--escala))) var(--cifras); text-anchor: middle; transition: opacity 200ms ease; }
+  .cifras text { font: 700 calc(15px * var(--escala) * (1.25 - 0.25 * var(--escala))) var(--cifras); text-anchor: middle; transition: opacity 200ms ease; }
   .cifras [data-nivel="medio"] { fill: var(--sobre-medio); }
   .cifras [data-nivel="alto"] { fill: var(--sobre-alto); }
   .cifras .atenuada { opacity: 0.25; }
