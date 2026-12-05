@@ -1,10 +1,10 @@
 <script>
-  let { titulo, nota = "", alerta = false, area, children } = $props();
+  let { titulo, nota = "", alerta = false, area, llenar = false, children } = $props();
 
   const id = $props.id();
 </script>
 
-<section class={["modulo", { alerta }]} style:grid-area={area} aria-labelledby={id}>
+<section class={["modulo", { alerta, llenar }]} style:grid-area={area} aria-labelledby={id}>
   <header class="cabeza">
     <h3 {id}>
       {#if alerta}<span class="punto" aria-hidden="true"></span>{/if}
@@ -26,6 +26,7 @@
     backdrop-filter: var(--desenfoque);
     box-shadow: var(--relieve);
   }
+  .llenar { display: flex; flex-direction: column; }
   .cabeza {
     display: flex;
     flex-wrap: wrap;

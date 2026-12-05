@@ -15,7 +15,7 @@
       "sreg sreg sreg sreg sreg sreg sreg sreg sreg sreg sreg sreg"
       "graf graf graf graf hist hist hist hist hist hist hist hist";
     grid-template-rows: auto min-content 1fr;
-    align-items: start;
+    align-items: stretch;
     gap: 12px;
     max-width: 1680px;
     margin: 0 auto;

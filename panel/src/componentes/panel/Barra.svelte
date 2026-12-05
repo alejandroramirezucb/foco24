@@ -23,7 +23,7 @@
     justify-content: space-between;
     gap: 12px;
     min-height: 56px;
-    padding: 0 24px;
+    padding: 0 max(24px, (100% - 1680px) / 2 + 24px);
     border-bottom: 1px solid var(--contorno);
     background: var(--vidrio);
     -webkit-backdrop-filter: var(--desenfoque);

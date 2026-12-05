@@ -16,6 +16,7 @@ from proveedor.calibrador import Calibrador
 from proveedor.emisor import Emisor
 from proveedor.entrega import Entrega
 from proveedor.escenarios import Escenario
+from proveedor.espera import esperar
 from proveedor.firms import Firms
 from proveedor.fuente import REFRESCO_CLIMA_S, FuenteReal
 from proveedor.inpe import Inpe
@@ -71,7 +72,8 @@ def ejecutar(servicio: str, intervalo: tuple[float, float], escenario: Escenario
         simulado = calibracion.fuente == "sintetica"
         datos = escenario.aplicar(registro["datos"]) if simulado else registro["datos"]
         entrega.enviar({**registro, "datos": datos})
-        time.sleep(uniform(*(calibracion.intervalo(intervalo) if simulado else intervalo)))
+        pausa = uniform(*(calibracion.intervalo(intervalo) if simulado else intervalo))
+        esperar(pausa, lambda vigente=calibracion: calibrador.actual() != vigente)
 
 
 def main() -> None:

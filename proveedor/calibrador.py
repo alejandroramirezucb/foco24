@@ -4,7 +4,7 @@ from dataclasses import asdict
 from dominio.calibracion import Calibracion
 from proveedor.emisor import Emisor
 
-LECTURA_S = 5
+LECTURA_S = 1
 
 
 class Calibrador:
