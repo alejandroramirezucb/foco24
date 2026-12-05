@@ -59,3 +59,6 @@ export function fusionar(eventos, otros, limite) {
   const porId = new Map([...eventos, ...otros].map((evento) => [evento.id, evento]));
   return [...porId.values()].sort((a, b) => b.id - a.id).slice(0, limite);
 }
+
+export const posteriores = (eventos, desde, limite) =>
+  (desde === null ? eventos : eventos.filter((evento) => evento.id > desde)).slice(0, limite);

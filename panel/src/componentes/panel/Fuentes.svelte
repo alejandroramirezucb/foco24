@@ -1,5 +1,4 @@
 <script>
-  import Calibracion from "./Calibracion.svelte";
   import Chip from "../ui/Chip.svelte";
   import Cifra from "../ui/Cifra.svelte";
   import Dato from "../ui/Dato.svelte";
@@ -49,7 +48,6 @@
           <Dato etiqueta="Duración de la consulta" disposicion="en-linea"><Cifra>{milisegundos(fuente.duracion_ms)}</Cifra></Dato>
         </dl>
       </details>
-      {#if fuente.nombre === "generador"}<Calibracion />{/if}
     </section>
   {:else}
     <Vacio>Todavía no hay noticias de las fuentes. Se actualizan cada minuto.</Vacio>

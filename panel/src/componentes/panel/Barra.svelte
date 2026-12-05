@@ -1,11 +1,13 @@
 <script>
   import Estado from "./Estado.svelte";
+  import Generador from "./Generador.svelte";
   import Tema from "./Tema.svelte";
 </script>
 
 <header class="barra">
   <h1 class="marca">Foco24</h1>
   <div class="acciones">
+    <Generador />
     <Estado />
     <Tema />
   </div>

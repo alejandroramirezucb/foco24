@@ -45,3 +45,13 @@ describe("calibración sin carreras", () => {
     expect(generador.error).toBe("503");
   });
 });
+
+describe("cambios de la persona", () => {
+  it("cuenta cada ajuste, pero no la lectura inicial", async () => {
+    const generador = new Generador({ calibracion: async () => ({ clima: "normal" }), calibrar: async (c) => c });
+    await generador.cargar();
+    expect(generador.cambios).toBe(0);
+    await generador.calibrar({ clima: "seco" });
+    expect(generador.cambios).toBe(1);
+  });
+});

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CALIBRACION_INICIAL, CLIMA, MES, RITMO, detalleDe, detalleDeMes, esInicial, mesDeSelector, mesElegido } from "../src/lib/calibracion.js";
+import { CALIBRACION_INICIAL, ESCENARIOS, aplicarEscenario, escenarioDe, resumenDe, CLIMA, MES, RITMO, detalleDe, detalleDeMes, esInicial, mesDeSelector, mesElegido } from "../src/lib/calibracion.js";
 
 describe("temporada del generador", () => {
   it("ofrece el mes de mañana y los doce meses", () => {
@@ -33,5 +33,33 @@ describe("explicación de la temporada", () => {
   it("nombra el mes elegido o el de la fecha predicha", () => {
     expect(detalleDeMes(9)).toContain("septiembre");
     expect(detalleDeMes(null)).toBe("Días reales del mes de la fecha que se predice");
+  });
+});
+
+describe("escenarios listos", () => {
+  it("aplicar uno cambia todo menos el ritmo que eligió la persona", () => {
+    const rapido = { ...CALIBRACION_INICIAL, ritmo: "rapido" };
+    expect(aplicarEscenario(rapido, "incendios")).toEqual({ mes: 9, clima: "extremo", fuego: "con_fuego", fallas: "normal", ritmo: "rapido" });
+  });
+
+  it("reconoce el escenario activo aunque cambie el ritmo", () => {
+    expect(escenarioDe(CALIBRACION_INICIAL)).toBe("tipico");
+    expect(escenarioDe(aplicarEscenario({ ...CALIBRACION_INICIAL, ritmo: "lento" }, "lluvias"))).toBe("lluvias");
+  });
+
+  it("si la persona ajusta un control a mano, ya no es ningún escenario", () => {
+    expect(escenarioDe({ ...aplicarEscenario(CALIBRACION_INICIAL, "incendios"), clima: "seco" })).toBe("");
+  });
+
+  it("cada escenario tiene nombre y explica qué esperar", () => {
+    expect(ESCENARIOS.map((escenario) => escenario.valor)).toEqual(["tipico", "incendios", "lluvias", "fallas"]);
+    expect(ESCENARIOS.every((escenario) => escenario.texto && escenario.detalle)).toBe(true);
+  });
+});
+
+describe("resumen del ajuste manual", () => {
+  it("nombra en una línea lo que está inventando el generador", () => {
+    expect(resumenDe(CALIBRACION_INICIAL)).toBe("Mes de mañana · Clima normal · Fuego natural · Sin fallas");
+    expect(resumenDe(aplicarEscenario(CALIBRACION_INICIAL, "incendios"))).toBe("Septiembre · Clima extremo · Con fuego · Sin fallas");
   });
 });

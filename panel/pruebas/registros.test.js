@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alertasPorTipo, coincide, contarNiveles, intervaloMedio, problemaDelRegistro, provinciasPorRiesgo } from "../src/lib/registros.js";
+import { alertasPorTipo, posteriores, coincide, contarNiveles, intervaloMedio, problemaDelRegistro, provinciasPorRiesgo } from "../src/lib/registros.js";
 
 const evento = (id, segundos, nivel = "bajo", alertas = []) => ({
   id, nivel, alertas, provincia: "Chiquitos", zona: "Z0606",
@@ -49,5 +49,14 @@ describe("provincias por riesgo", () => {
     const provinciasDe = (evento) => (evento.zona === "Z0804" ? ["Ñuflo de Chávez", "Warnes"] : [evento.provincia]);
     const resumen = provinciasPorRiesgo([{ zona: "Z0804", provincia: "Ñuflo de Chávez", probabilidad: 0.4, nivel: "alto" }], 6, provinciasDe);
     expect(resumen.map((p) => p.provincia)).toEqual(["Ñuflo de Chávez", "Warnes"]);
+  });
+});
+
+describe("registros desde un cambio", () => {
+  it("deja solo los que llegaron después del registro marcado", () => {
+    const eventos = [{ id: 9 }, { id: 8 }, { id: 7 }, { id: 6 }];
+    expect(posteriores(eventos, 7, 20).map((e) => e.id)).toEqual([9, 8]);
+    expect(posteriores(eventos, 7, 1).map((e) => e.id)).toEqual([9]);
+    expect(posteriores(eventos, null, 3).map((e) => e.id)).toEqual([9, 8, 7]);
   });
 });

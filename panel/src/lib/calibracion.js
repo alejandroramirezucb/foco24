@@ -2,7 +2,7 @@ const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "
 
 const opciones = (filas) => filas.map(([valor, texto, detalle]) => ({ valor, texto, detalle }));
 
-export const MES = [{ valor: "", texto: "El de mañana" }, ...MESES.map((texto, i) => ({ valor: String(i + 1), texto }))];
+export const MES = [{ valor: "", texto: "Mes de mañana" }, ...MESES.map((texto, i) => ({ valor: String(i + 1), texto }))];
 
 export const CLIMA = opciones([
   ["lluvioso", "Lluvioso", "2,5 °C menos, 15 % más de humedad y 4 mm más de lluvia"],
@@ -43,3 +43,33 @@ export const CALIBRACION_INICIAL = Object.freeze({ mes: null, clima: "normal", f
 
 export const esInicial = (calibracion) =>
   Object.entries(CALIBRACION_INICIAL).every(([clave, valor]) => calibracion[clave] === valor);
+
+const AJUSTES = {
+  tipico: {},
+  incendios: { mes: 9, clima: "extremo", fuego: "con_fuego" },
+  lluvias: { mes: 2, clima: "lluvioso", fuego: "sin_fuego" },
+  fallas: { fallas: "faltantes" },
+};
+
+export const ESCENARIOS = opciones([
+  ["tipico", "Día típico", "Días reales del mes de mañana, sin cambios. La mayoría de las zonas sale en riesgo bajo."],
+  ["incendios", "Temporada de incendios", "Septiembre, calor extremo y focos en la zona. La mayoría pasa a riesgo alto."],
+  ["lluvias", "Época de lluvias", "Febrero, lluvioso y sin focos. El riesgo queda bajo en casi todas las zonas."],
+  ["fallas", "Datos con fallas", "Uno de cada cinco registros llega sin una variable. El panel lo marca y el servicio la completa."],
+]);
+
+export const aplicarEscenario = (calibracion, escenario) =>
+  ({ ...CALIBRACION_INICIAL, ...AJUSTES[escenario], ritmo: calibracion.ritmo });
+
+export const escenarioDe = (calibracion) =>
+  Object.keys(AJUSTES).find((escenario) =>
+    Object.entries(aplicarEscenario(calibracion, escenario)).every(([clave, valor]) => calibracion[clave] === valor)) ?? "";
+
+export const resumenDe = (calibracion) => [
+  textoDe(MES, mesElegido(calibracion.mes)),
+  `Clima ${textoDe(CLIMA, calibracion.clima).toLowerCase()}`,
+  calibracion.fuego === "natural" ? "Fuego natural" : textoDe(FUEGO, calibracion.fuego),
+  calibracion.fallas === "normal" ? "Sin fallas" : `Con ${textoDe(FALLAS, calibracion.fallas).toLowerCase()}`,
+].join(" · ");
+
+const textoDe = (lista, valor) => lista.find((opcion) => opcion.valor === valor)?.texto ?? "";
