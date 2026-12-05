@@ -55,3 +55,18 @@ describe("cambios de la persona", () => {
     expect(generador.cambios).toBe(1);
   });
 });
+
+describe("lectura periódica", () => {
+  it("no deshace un cambio que todavía se está enviando", async () => {
+    const escritura = diferido();
+    const generador = new Generador({ calibracion: async () => ({ fuente: "real" }), calibrar: () => escritura.promesa });
+    await generador.cargar();
+    generador.calibrar({ fuente: "sintetica" });
+    await generador.cargar();
+    expect(generador.calibracion.fuente).toBe("sintetica");
+    escritura.resolver({ fuente: "sintetica" });
+    await esperar();
+    await generador.cargar();
+    expect(generador.calibracion.fuente).toBe("real");
+  });
+});

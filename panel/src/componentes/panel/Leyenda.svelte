@@ -20,7 +20,7 @@
     <li><i data-nivel={nivel} aria-hidden="true"></i>{texto}</li>
   {/each}
 </ul>
-<p class="codigo">Cada cuadro es una zona de unos 55 km de lado. Su código indica fila y columna contadas desde el noroeste: Z0612 es la fila 6, columna 12.</p>
+<p class="codigo">Cada cuadro es una zona de unos 55 km de lado.</p>
 <p class="credito">Límites: {FUENTE_LIMITES}</p>
 
 <style>

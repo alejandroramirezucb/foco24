@@ -3,7 +3,7 @@ import io
 
 from dominio.esquema import NOMBRES
 
-COLUMNAS = ("id", "recibido_en", "fecha", "zona", "provincia", "probabilidad", "nivel", "latencia_ms", "version")
+COLUMNAS = ("id", "recibido_en", "fecha", "zona", "provincia", "probabilidad", "nivel", "latencia_ms", "version", "origen")
 
 
 def a_csv(eventos: list[dict]) -> str:

@@ -3,7 +3,7 @@ from typing import Literal
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from dominio.calibracion import CLIMAS, ESCENARIOS, FUEGOS, RITMOS
+from dominio.calibracion import CLIMAS, ESCENARIOS, FUEGOS, FUENTES_DE_DATOS, RITMOS
 
 
 class Calibracion(BaseModel):
@@ -12,6 +12,7 @@ class Calibracion(BaseModel):
     fuego: Literal[FUEGOS] = "natural"
     fallas: Literal[ESCENARIOS] = "normal"
     ritmo: Literal[tuple(RITMOS)] = "normal"
+    fuente: Literal[FUENTES_DE_DATOS] = "real"
 
 
 def crear_rutas_generador() -> APIRouter:

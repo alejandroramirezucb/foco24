@@ -20,10 +20,9 @@
 
   let estados = $derived(proveedor.fuentes.map((fuente) => ({ ...fuente, vigencia: vigencia(fuente, ahora) })));
   let problema = $derived(estados.some((fuente) => fuente.vigencia !== "al-dia"));
-  let nota = $derived(proveedor.sintetico ? "Muestra del entrenamiento" : "");
 </script>
 
-<Modulo titulo="Fuentes de datos" {nota} area="fuen" alerta={problema}>
+<Modulo titulo="Fuentes de datos" area="fuen" alerta={problema}>
   {#each estados as fuente (fuente.nombre)}
     <section class="fuente">
       <p class="cabeza">

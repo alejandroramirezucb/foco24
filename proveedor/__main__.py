@@ -41,39 +41,37 @@ def informador(emisor: Emisor):
     return informar
 
 
-def crear_fuente(tipo: str, cliente: httpx.Client, zonas: list[Zona], emisor: Emisor,
-                 calibrador: Calibrador) -> FuenteReal | FuenteSintetica:
+def crear_fuentes(cliente: httpx.Client, zonas: list[Zona], emisor: Emisor, calibrador: Calibrador) -> dict:
     informar = informador(emisor)
-    if tipo == "sintetica":
-        return FuenteSintetica(MODELOS, informar, calibrador)
     firms = Firms(cliente, variable_de_entorno("FIRMS_MAP_KEY"))
     clima = ClimaGuardado(OpenMeteo(cliente), emisor, REFRESCO_CLIMA_S, hoy_en_bolivia)
-    return FuenteReal(clima, Inpe(cliente), firms, zonas, informar, Mapa(zonas, emisor.focos))
+    return {"real": FuenteReal(clima, Inpe(cliente), firms, zonas, informar, Mapa(zonas, emisor.focos)),
+            "sintetica": FuenteSintetica(MODELOS, informar, calibrador)}
 
 
-def esperar_registro(fuente: FuenteReal | FuenteSintetica, zona: Zona, refresco: Thread) -> dict:
-    while (registro := fuente.crear(zona)) is None:
-        if not refresco.is_alive():
+def esperar_registro(fuentes: dict, calibrador: Calibrador, zona: Zona, refrescos: list[Thread]) -> tuple[dict, Calibracion]:
+    while (registro := fuentes[(calibracion := calibrador.actual()).fuente].crear(zona)) is None:
+        if not all(refresco.is_alive() for refresco in refrescos):
             raise SystemExit("El refresco de las fuentes se detuvo")
         time.sleep(ESPERA_SIN_DATOS_S)
-    return registro
+    return {**registro, "origen": calibracion.fuente}, calibracion
 
 
 def ejecutar(servicio: str, intervalo: tuple[float, float], escenario: Escenario, tipo: str) -> None:
     zonas = list(cargar_zonas(ZONAS).values())
-    cliente = httpx.Client(timeout=60)
     emisor = Emisor(servicio)
     entrega = Entrega(emisor)
-    calibrador = Calibrador(emisor if tipo == "sintetica" else None, Calibracion(fallas=escenario.nombre))
-    fuente = crear_fuente(tipo, cliente, zonas, emisor, calibrador)
-    refresco = refrescar(fuente.actualizar)
+    calibrador = Calibrador(emisor, Calibracion(fallas=escenario.nombre, fuente=tipo))
+    fuentes = crear_fuentes(httpx.Client(timeout=60), zonas, emisor, calibrador)
+    refrescos = [refrescar(fuente.actualizar) for fuente in fuentes.values()]
     for zona in cycle(zonas):
-        registro = esperar_registro(fuente, zona, refresco)
-        calibracion = calibrador.actual()
+        registro, calibracion = esperar_registro(fuentes, calibrador, zona, refrescos)
         if escenario.nombre != calibracion.fallas:
             escenario = Escenario(calibracion.fallas, escenario.proporcion)
-        entrega.enviar({**registro, "datos": escenario.aplicar(registro["datos"])})
-        time.sleep(uniform(*calibracion.intervalo(intervalo)))
+        simulado = calibracion.fuente == "sintetica"
+        datos = escenario.aplicar(registro["datos"]) if simulado else registro["datos"]
+        entrega.enviar({**registro, "datos": datos})
+        time.sleep(uniform(*(calibracion.intervalo(intervalo) if simulado else intervalo)))
 
 
 def main() -> None:

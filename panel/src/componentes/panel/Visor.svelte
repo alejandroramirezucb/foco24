@@ -62,10 +62,12 @@
   }
 </script>
 
+<div class="visor">
 <div class={["lamina", { acercado, arrastrando: movido }]} style:--proporcion={CAJA.ancho / CAJA.alto} bind:this={lamina}
      onwheel={rueda} onpointerdown={bajar} onpointermove={mover} onpointerup={() => (arrastre = null)}
      onpointercancel={() => (arrastre = null)} onclickcapture={soltarClic}>
   {@render children(vista.current)}
+</div>
   <div class="controles" role="group" aria-label="Acercar o alejar el mapa">
     <button type="button" aria-label="Acercar" onclick={() => (destino = ampliar(destino, PASO, centro()))}><Icono nombre="mas" /></button>
     <button type="button" aria-label="Alejar" disabled={!acercado} onclick={() => (destino = ampliar(destino, 1 / PASO, centro()))}><Icono nombre="menos" /></button>
@@ -74,10 +76,11 @@
 </div>
 
 <style>
-  .lamina { position: relative; width: min(100%, max(380px, (100dvh - 390px) * var(--proporcion))); margin-inline: auto; }
+  .visor { position: relative; }
+  .lamina { position: relative; width: min(100%, max(380px, (100dvh - 220px) * var(--proporcion))); margin-inline: auto; }
   .acercado { overflow: hidden; border-radius: var(--radio-control); cursor: grab; touch-action: none; }
   .arrastrando { cursor: grabbing; }
-  .controles { position: absolute; top: 8px; right: 8px; display: grid; overflow: hidden; border: 1px solid var(--control-borde); border-radius: var(--radio-control); background: var(--material-solido); box-shadow: var(--sombra); }
+  .controles { position: absolute; top: 8px; right: 8px; z-index: 2; display: grid; overflow: hidden; border: 1px solid var(--control-borde); border-radius: var(--radio-control); background: var(--material-solido); box-shadow: var(--sombra); }
   button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: none; color: var(--tinta); cursor: pointer; transition: background-color 150ms ease; }
   button + button { border-top: 1px solid var(--separador); }
   button:disabled { color: var(--tenue); opacity: 0.5; cursor: default; }

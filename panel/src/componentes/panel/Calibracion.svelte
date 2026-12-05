@@ -1,10 +1,10 @@
 <script>
-  import Escenarios from "./Escenarios.svelte";
   import Icono from "../ui/Icono.svelte";
+  import Opciones from "../ui/Opciones.svelte";
   import Segmentado from "../ui/Segmentado.svelte";
   import Selector from "../ui/Selector.svelte";
   import { usarPanel } from "../../estado/contexto.js";
-  import { CLIMA, FALLAS, FUEGO, MES, RITMO, aplicarEscenario, detalleDe, detalleDeMes, escenarioDe,
+  import { CLIMA, ESCENARIOS, FALLAS, FUEGO, MES, RITMO, aplicarEscenario, detalleDe, detalleDeMes, escenarioDe,
            mesDeSelector, mesElegido, resumenDe } from "../../lib/calibracion.js";
 
   const generador = usarPanel().generador;
@@ -15,21 +15,17 @@
     { campo: "fallas", etiqueta: "Fallas en los datos", opciones: FALLAS },
   ];
 
-  $effect(() => {
-    generador.cargar();
-  });
-
   let calibracion = $derived(generador.calibracion);
   let escenario = $derived(calibracion ? escenarioDe(calibracion) : "");
 </script>
 
 <section class="calibracion" aria-label="Calibración del generador">
   <p class="ayuda">
-    Inventa las 21 variables que recibe el modelo con días reales del entrenamiento: pronóstico del clima, focos de calor
-    y satélites. Cada cambio se aplica en unos segundos.
+    El generador inventa las 21 variables que recibe el modelo: clima, focos de calor y satélites. Elige un escenario
+    o ajústalo a mano; cada cambio se aplica en unos segundos.
   </p>
   {#if calibracion}
-    <Escenarios valor={escenario} alElegir={(valor) => generador.calibrar(aplicarEscenario(calibracion, valor))} />
+    <Opciones leyenda="Escenario" opciones={ESCENARIOS} valor={escenario} alElegir={(valor) => generador.calibrar(aplicarEscenario(calibracion, valor))} />
     <div class="control">
       <Segmentado etiqueta="Ritmo de envío" opciones={RITMO} valor={calibracion.ritmo}
                   alCambiar={(ritmo) => generador.calibrar({ ritmo })} />
@@ -57,9 +53,6 @@
       </div>
     </details>
   {/if}
-  {#if generador.error}
-    <p class="error" role="alert">No se pudo guardar la calibración: {generador.error}. Revisa que el servicio siga corriendo.</p>
-  {/if}
 </section>
 
 <style>
@@ -75,5 +68,4 @@
   .giro { grid-row: span 2; align-self: start; display: flex; align-items: center; height: 1lh; transform: rotate(-90deg); transition: transform 180ms var(--salida); }
   .manual[open] .giro { transform: none; }
   .campos { display: grid; gap: 14px; margin-top: 14px; }
-  .error { font-size: 13px; color: var(--alerta); }
 </style>

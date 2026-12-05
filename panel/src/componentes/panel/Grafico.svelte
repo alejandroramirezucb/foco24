@@ -25,10 +25,11 @@
     { nivel: "medio", texto: "Medio", desde: panel.config.umbrales.medio, hasta: panel.config.umbrales.alto },
     { nivel: "alto", texto: "Alto", desde: panel.config.umbrales.alto, hasta: maximo },
   ]);
-  let titulo = $derived(panel.filtro.zona ? `Evolución de la zona ${panel.filtro.zona}` : `Probabilidad de los últimos ${PUNTOS} registros`);
+  let titulo = $derived(panel.filtro.zona ? `Evolución de la zona ${panel.filtro.zona}` : "Riesgo de cada registro que llega");
+  let nota = $derived(panel.filtro.zona ? "Cada punto es un cálculo de esta zona" : "Cada punto es una zona recién calculada. Toca una en el mapa para ver solo la suya");
 </script>
 
-<Modulo {titulo} area="graf">
+<Modulo {titulo} {nota} area="graf">
   {#if eventos.length}
     <svg viewBox="0 0 {ANCHO} {ALTO}" role="img" aria-label="Probabilidad de cada registro, el último a la derecha">
       {#each bandas as banda (banda.nivel)}
@@ -45,7 +46,7 @@
           <title>{punto.evento.zona} · {hora(punto.evento.recibido_en)} · {porcentaje(punto.evento.probabilidad)}</title>
         </circle>
       {/each}
-      <text class="pie" x={IZQUIERDA} y={ALTO - 4}>{eventos.length} registros, el último a la derecha</text>
+      <text class="pie" x={IZQUIERDA} y={ALTO - 4}>← más antiguos · {eventos.length} registros · más recientes →</text>
     </svg>
   {:else}
     <Vacio>El gráfico aparece con el primer registro.</Vacio>

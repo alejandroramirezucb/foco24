@@ -8,17 +8,19 @@ export class Generador {
   #api;
   #confirmada = null;
   #cola = Promise.resolve();
+  #enviando = 0;
 
   constructor(api) {
     this.#api = api;
   }
 
   async cargar() {
+    if (this.#enviando) return;
     const version = this.cambios;
     try {
       const leida = await this.#api.calibracion();
       this.#confirmada ??= leida;
-      if (version === this.cambios) this.calibracion = leida;
+      if (version === this.cambios && !this.#enviando) this.calibracion = leida;
     } catch (error) {
       this.error = error.message;
     }
@@ -31,7 +33,8 @@ export class Generador {
   calibrar(ajustes) {
     const version = ++this.cambios;
     this.calibracion = { ...this.calibracion, ...ajustes };
-    this.#cola = this.#cola.then(() => this.#enviar(version));
+    this.#enviando += 1;
+    this.#cola = this.#cola.then(() => this.#enviar(version)).finally(() => (this.#enviando -= 1));
     return this.#cola;
   }
 

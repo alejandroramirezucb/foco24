@@ -1,7 +1,7 @@
 import { ALERTAS, NIVELES_CORTOS, etiquetaDe } from "./etiquetas.js";
 import { cifra, hora, numeroRegistro, porcentaje } from "./formato.js";
 
-const columna = (titulo, valor, { numerica = false, prioridad = 1 } = {}) => ({ titulo, valor, numerica, prioridad });
+const columna = (titulo, valor, { numerica = false, prioridad = 1, aviso = false } = {}) => ({ titulo, valor, numerica, prioridad, aviso });
 
 export const COLUMNAS_HISTORIAL = [
   columna("N.º", (e) => numeroRegistro(e.id), { numerica: true, prioridad: 3 }),
@@ -15,5 +15,5 @@ export const COLUMNAS_HISTORIAL = [
   columna("Probabilidad", (e) => porcentaje(e.probabilidad), { numerica: true }),
   columna("Nivel", (e) => NIVELES_CORTOS[e.nivel]),
   columna("Latencia ms", (e) => cifra(e.latencia_ms, 2, true), { numerica: true, prioridad: 3 }),
-  columna("Alertas", (e) => e.alertas.map((alerta) => etiquetaDe(ALERTAS, alerta.tipo)).join(", ")),
+  columna("Alertas", (e) => e.alertas.map((alerta) => etiquetaDe(ALERTAS, alerta.tipo)).join(", "), { aviso: true }),
 ];

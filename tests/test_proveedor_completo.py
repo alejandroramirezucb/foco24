@@ -4,7 +4,9 @@ import threading
 
 import pytest
 
+from dominio.calibracion import Calibracion
 from proveedor import __main__ as principal
+from proveedor.calibrador import Calibrador
 from proveedor.emisor import Emisor
 
 
@@ -18,6 +20,7 @@ def test_el_generador_envia_registros_al_servicio_hasta_que_lo_detienen(monkeypa
         return 0.0
 
     monkeypatch.setattr(principal, "Emisor", lambda servicio: Emisor(servicio, cliente))
+    monkeypatch.setattr(principal, "FuenteReal", lambda *argumentos: FuenteFija(None))
     monkeypatch.setattr(principal, "uniform", pausa)
     monkeypatch.setattr(sys, "argv", ["proveedor", "--fuente", "sintetica", "--servicio", "http://testserver",
                                       "--intervalo-min", "1", "--intervalo-max", "2", "--escenario", "faltantes",
@@ -48,8 +51,42 @@ def test_el_proveedor_espera_datos_y_se_detiene_si_el_refresco_murio(monkeypatch
     vivo = threading.Event()
     hilo = threading.Thread(target=vivo.wait)
     hilo.start()
-    assert principal.esperar_registro(FuenteLenta(2), "Z0606", hilo) == {"zona": "Z0606"}
+    registro, calibracion = principal.esperar_registro({"real": FuenteLenta(2)}, Calibrador(None, Calibracion()), "Z0606", [hilo])
+    assert registro == {"zona": "Z0606", "origen": "real"} and calibracion.fuente == "real"
     vivo.set()
     hilo.join()
     with pytest.raises(SystemExit):
-        principal.esperar_registro(FuenteLenta(1), "Z0606", hilo)
+        principal.esperar_registro({"real": FuenteLenta(1)}, Calibrador(None, Calibracion()), "Z0606", [hilo])
+
+
+class FuenteFija:
+    def __init__(self, datos):
+        self.datos = datos
+
+    def actualizar(self):
+        pass
+
+    def crear(self, zona):
+        if self.datos is None:
+            return None
+        return {"zona": zona.id, "fecha": "2026-12-05", "enviado_en": None, "datos": dict(self.datos)}
+
+
+def test_el_panel_cambia_de_datos_reales_a_simulados_sin_reiniciar(monkeypatch, cliente, datos_validos):
+    def pausa(minimo, maximo):
+        cliente.put("/api/generador", json={**cliente.get("/api/generador").json(), "fuente": "sintetica"})
+        if len(cliente.get("/api/historial").json()) == 2:
+            raise KeyboardInterrupt
+        return 0.0
+
+    fuentes = {"real": FuenteFija(datos_validos), "sintetica": FuenteFija(datos_validos)}
+    monkeypatch.setattr(principal, "Emisor", lambda servicio: Emisor(servicio, cliente))
+    monkeypatch.setattr(principal, "crear_fuentes", lambda *argumentos: fuentes)
+    monkeypatch.setattr(principal, "uniform", pausa)
+    monkeypatch.setattr("proveedor.calibrador.LECTURA_S", -1)
+    monkeypatch.setattr(sys, "argv", ["proveedor", "--servicio", "http://testserver", "--escenario", "faltantes",
+                                      "--proporcion", "1"])
+    principal.main()
+    real, simulado = reversed(cliente.get("/api/historial").json())
+    assert (real["origen"], simulado["origen"]) == ("real", "sintetica")
+    assert real["alertas"] == [] and simulado["alertas"][0]["tipo"] == "faltante"

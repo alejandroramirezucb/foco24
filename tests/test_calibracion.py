@@ -42,3 +42,9 @@ def test_el_servicio_guarda_y_valida_la_calibracion(cliente):
     assert cliente.put("/api/generador", json={"clima": "seco", "mes": 9}).json()["mes"] == 9
     assert cliente.get("/api/generador").json()["clima"] == "seco"
     assert cliente.put("/api/generador", json={"clima": "tormenta"}).status_code == 422
+
+
+def test_el_panel_elige_entre_datos_reales_y_simulados(cliente):
+    assert cliente.get("/api/generador").json()["fuente"] == "real"
+    assert cliente.put("/api/generador", json={"fuente": "sintetica"}).json()["fuente"] == "sintetica"
+    assert cliente.put("/api/generador", json={"fuente": "otra"}).status_code == 422

@@ -74,7 +74,7 @@ describe("estado del proveedor", () => {
   it("guarda las fuentes y los focos, y deja vacío lo que falló", async () => {
     const proveedor = new Proveedor({ fuentes: async () => [{ nombre: "generador" }], focos: async () => focos("t1") });
     await proveedor.cargar();
-    expect(proveedor.sintetico).toBe(true);
+    expect(proveedor.fuentes).toEqual([{ nombre: "generador" }]);
     expect(proveedor.focos.actualizado_en).toBe("t1");
     const caido = new Proveedor({ fuentes: async () => { throw new Error("503"); }, focos: async () => { throw new Error("503"); } });
     await caido.cargar();

@@ -3,7 +3,7 @@
   import Ciudades from "./Ciudades.svelte";
   import { usarPanel } from "../../estado/contexto.js";
   import { centesimos } from "../../lib/formato.js";
-  import { CONTORNO, PROVINCIAS, proyectar, rectanguloDe } from "../../lib/mapa.js";
+  import { CAJA, CONTORNO, PROVINCIAS, proyectar, rectanguloDe } from "../../lib/mapa.js";
 
   let { caja, vigente, conteos, puntos, conFocos, senalada, alSenalar } = $props();
 
@@ -31,7 +31,7 @@
   }
 </script>
 
-<svg viewBox="{caja.x} {caja.y} {caja.ancho} {caja.alto}" role="group" aria-label="Mapa del departamento de Santa Cruz por zonas"
+<svg viewBox="{caja.x} {caja.y} {caja.ancho} {caja.alto}" style:--escala={caja.ancho / CAJA.ancho} role="group" aria-label="Mapa del departamento de Santa Cruz por zonas"
      onpointerleave={() => alSenalar(null)}>
   <defs><clipPath id="{id}-departamento"><path d={CONTORNO} /></clipPath></defs>
   <path class="tierra" d={CONTORNO} />
@@ -56,7 +56,7 @@
   </g>
   <path class="provincias" d={PROVINCIAS} />
   <path class="borde" d={CONTORNO} />
-  <Ciudades />
+  <Ciudades escala={caja.ancho / CAJA.ancho} />
   {#each aros as [tipo, zona, clave] (tipo)}
     {@const rectangulo = rectanguloDe(zona)}
     {#key clave}
@@ -68,18 +68,18 @@
 <style>
   svg { display: block; width: 100%; height: auto; overflow: visible; }
   .tierra { fill: var(--relleno); }
-  .provincias { fill: none; stroke: var(--tinta); stroke-opacity: 0.3; stroke-width: 1.2; stroke-dasharray: 5 3; pointer-events: none; }
-  .borde { fill: none; pointer-events: none; stroke: var(--tinta); stroke-opacity: 0.45; stroke-width: 2; stroke-linejoin: round; }
-  .focos circle { fill: var(--tinta); stroke: var(--sobre-tinta); stroke-width: 1.2; }
+  .provincias { fill: none; stroke: var(--tinta); stroke-opacity: 0.3; stroke-width: calc(1.2px * var(--escala)); stroke-dasharray: calc(5px * var(--escala)) calc(3px * var(--escala)); pointer-events: none; }
+  .borde { fill: none; pointer-events: none; stroke: var(--tinta); stroke-opacity: 0.45; stroke-width: calc(2px * var(--escala)); stroke-linejoin: round; }
+  .focos circle { r: calc(3.4px * var(--escala)); fill: var(--tinta); stroke: var(--sobre-tinta); stroke-width: calc(1.2px * var(--escala)); }
   text { dominant-baseline: central; pointer-events: none; }
-  .cifras text { font: 700 15px var(--cifras); text-anchor: middle; transition: opacity 200ms ease; }
+  .cifras text { font: 700 calc(15px * (0.5 + 0.5 * var(--escala))) var(--cifras); text-anchor: middle; transition: opacity 200ms ease; }
   .cifras [data-nivel="medio"] { fill: var(--sobre-medio); }
   .cifras [data-nivel="alto"] { fill: var(--sobre-alto); }
   .cifras .atenuada { opacity: 0.25; }
   .aro { fill: none; pointer-events: none; transform-box: fill-box; transform-origin: center; }
-  .reciente { stroke: var(--tinta); stroke-width: 2.5; animation: llegar 420ms var(--salida); }
-  .senalada { stroke: var(--tinta); stroke-width: 2; stroke-opacity: 0.7; }
-  .elegida { stroke: var(--foco); stroke-width: 4; }
+  .reciente { stroke: var(--tinta); stroke-width: calc(2.5px * var(--escala)); animation: llegar 420ms var(--salida); }
+  .senalada { stroke: var(--tinta); stroke-width: calc(2px * var(--escala)); stroke-opacity: 0.7; }
+  .elegida { stroke: var(--foco); stroke-width: calc(4px * var(--escala)); }
 
   @keyframes llegar { from { opacity: 0; transform: scale(1.5); } }
 

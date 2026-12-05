@@ -4,7 +4,6 @@ const SIN_FOCOS = Object.freeze({ fuente: null, actualizado_en: null, puntos: []
 export class Proveedor {
   fuentes = $state([]);
   focos = $state.raw(SIN_FOCOS);
-  sintetico = $derived(this.fuentes.some((fuente) => fuente.nombre === "generador"));
 
   #api;
   #enCamino = null;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CALIBRACION_INICIAL, ESCENARIOS, aplicarEscenario, escenarioDe, resumenDe, CLIMA, MES, RITMO, detalleDe, detalleDeMes, esInicial, mesDeSelector, mesElegido } from "../src/lib/calibracion.js";
+import { CALIBRACION_INICIAL, ESCENARIOS, aplicarEscenario, escenarioDe, etiquetaDeOrigen, ORIGENES, resumenDe, CLIMA, MES, RITMO, detalleDe, detalleDeMes, esInicial, mesDeSelector, mesElegido } from "../src/lib/calibracion.js";
 
 describe("temporada del generador", () => {
   it("ofrece el mes de mañana y los doce meses", () => {
@@ -61,5 +61,14 @@ describe("resumen del ajuste manual", () => {
   it("nombra en una línea lo que está inventando el generador", () => {
     expect(resumenDe(CALIBRACION_INICIAL)).toBe("Mes de mañana · Clima normal · Fuego natural · Sin fallas");
     expect(resumenDe(aplicarEscenario(CALIBRACION_INICIAL, "incendios"))).toBe("Septiembre · Clima extremo · Con fuego · Sin fallas");
+  });
+});
+
+describe("origen de los datos", () => {
+  it("ofrece los datos reales del proveedor y los simulados del generador", () => {
+    expect(ORIGENES.map((origen) => origen.valor)).toEqual(["real", "sintetica"]);
+    expect(etiquetaDeOrigen({ fuente: "sintetica" })).toBe("Datos simulados");
+    expect(etiquetaDeOrigen({ fuente: "real" })).toBe("Datos reales");
+    expect(etiquetaDeOrigen(null)).toBe("Datos");
   });
 });

@@ -115,7 +115,7 @@ Para trabajar en el panel con recarga en caliente, `npm run dev` dentro de `pane
 
 ### Modo demostración
 
-El generador sintético no consulta ninguna fuente: toma filas del entrenamiento del mismo mes con las 21 variables del modelo, incluidas las de Open-Meteo, INPE y FIRMS. Se calibra desde el botón Generador de la barra superior, que solo aparece en ese modo: cuatro escenarios listos (día típico, temporada de incendios, época de lluvias y datos con fallas), el ritmo de envío, un ajuste a mano de temporada, clima, fuego y fallas, y el resumen de lo que predijo el modelo desde el último cambio.
+El generador sintético no consulta ninguna fuente: toma filas del entrenamiento del mismo mes con las 21 variables del modelo, incluidas las de Open-Meteo, INPE y FIRMS. El proveedor mantiene las dos fuentes listas y el botón de datos de la barra superior elige entre datos reales y simulados sin reiniciar nada; cada registro guarda su origen. Con datos simulados, ese mismo panel ofrece cuatro escenarios listos (día típico, temporada de incendios, época de lluvias y datos con fallas), el ritmo de envío, un ajuste a mano de temporada, clima, fuego y fallas, y el resumen de lo que predijo el modelo desde el último cambio.
 
 ```powershell
 python -m proveedor --fuente sintetica

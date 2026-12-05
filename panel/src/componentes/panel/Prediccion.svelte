@@ -25,6 +25,7 @@
       <p class="numero">
         <strong>{porcentaje(ultimo.probabilidad)}</strong>
         <Chip tono={ultimo.nivel}>{NIVELES[ultimo.nivel]}</Chip>
+        {#if ultimo.origen === "sintetica"}<Chip tono="neutro" titulo="Registro inventado por el generador">Simulado</Chip>{/if}
       </p>
       <p class="porque">Lo que más pesó</p>
       <Razones razones={ultimo.razones} />

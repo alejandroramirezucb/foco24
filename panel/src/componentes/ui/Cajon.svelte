@@ -1,7 +1,7 @@
 <script>
   import Icono from "./Icono.svelte";
 
-  let { titulo, etiqueta, icono, ayuda, atencion = false, children } = $props();
+  let { titulo, etiqueta, icono, ayuda, atencion = false, destacado = false, children } = $props();
 
   const id = $props.id();
   let dialogo;
@@ -15,7 +15,7 @@
   const cerrarDesdeFondo = (evento) => evento.target === dialogo && dialogo.close();
 </script>
 
-<button type="button" class="disparador" aria-haspopup="dialog" title={ayuda} onclick={abrir}>
+<button type="button" class={["disparador", { destacado }]} aria-haspopup="dialog" title={ayuda} onclick={abrir}>
   <Icono nombre={icono} tamano={18} />
   <span class="texto">{etiqueta}</span>
   {#if atencion}<span class="punto" aria-label="con problemas"></span>{/if}
@@ -48,6 +48,7 @@
     transition: background-color 150ms ease, transform 140ms var(--salida);
   }
   .disparador:active, .cerrar:active { transform: scale(0.95); }
+  .destacado { border-color: var(--foco); background: color-mix(in oklch, var(--foco) 14%, var(--control)); }
   .cerrar { width: 36px; padding: 0; justify-content: center; }
   .punto { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--alerta); box-shadow: 0 0 0 2px var(--lienzo); }
 
@@ -63,6 +64,7 @@
     background: var(--lienzo);
     color: var(--tinta);
     box-shadow: var(--sombra-flotante);
+    overflow: hidden;
     overscroll-behavior: contain;
   }
   dialog[open] {
@@ -74,7 +76,8 @@
   dialog::backdrop { background: oklch(0 0 0 / 0.35); }
   header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--contorno); }
   h2 { font-size: 17px; font-weight: 750; }
-  .contenido { display: flex; flex-direction: column; gap: 12px; padding: 16px; overflow-y: auto; }
+  .contenido { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; overflow-y: auto; overscroll-behavior: contain; }
+  :global(html:has(dialog:modal)) { overflow: hidden; }
 
   @media (hover: hover) and (pointer: fine) {
     .disparador:hover, .cerrar:hover { background: var(--control-fuerte); }

@@ -31,9 +31,9 @@
       </thead>
       <tbody>
         {#each panel.filtrados as evento (evento.id)}
-          <tr class={{ problema: problemaDelRegistro(evento) }} in:fly={entrada(evento)}>
+          <tr in:fly={entrada(evento)}>
             {#each COLUMNAS_HISTORIAL as columna (columna.titulo)}
-              <td class={[`prioridad-${columna.prioridad}`, { numerica: columna.numerica }]}>{columna.valor(evento)}</td>
+              <td class={[`prioridad-${columna.prioridad}`, { numerica: columna.numerica, aviso: columna.aviso && problemaDelRegistro(evento) }]}>{columna.valor(evento)}</td>
             {/each}
           </tr>
         {:else}
@@ -61,9 +61,7 @@
   }
   td { padding: 7px 10px; border-bottom: 1px solid var(--separador); text-align: center; white-space: nowrap; }
   td.numerica { font-family: var(--cifras); font-variant-numeric: tabular-nums; }
-  .problema td { background: var(--alerta-suave); }
-  .problema td:first-child { border-radius: 8px 0 0 8px; }
-  .problema td:last-child { border-radius: 0 8px 8px 0; }
+  .aviso { color: var(--alerta); font-weight: 600; }
   .sin-registros { color: var(--tenue); }
 
   @media (max-width: 1180px) {

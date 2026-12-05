@@ -58,6 +58,7 @@ class Procesador:
             "razones": [asdict(razon) for razon in razones],
             "alertas": alertas,
             "version": self._version,
+            "origen": registro.origen,
         }
 
     @staticmethod

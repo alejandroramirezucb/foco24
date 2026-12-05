@@ -73,3 +73,12 @@ export const resumenDe = (calibracion) => [
 ].join(" · ");
 
 const textoDe = (lista, valor) => lista.find((opcion) => opcion.valor === valor)?.texto ?? "";
+
+export const ORIGENES = opciones([
+  ["real", "Datos reales del proveedor", "Pronóstico de Open-Meteo, focos de INPE y satélites de NASA FIRMS. Se actualizan solos."],
+  ["sintetica", "Datos simulados del generador", "Días reales del entrenamiento que tú calibras para ver cómo responde el modelo."],
+]);
+
+const CORTAS = { real: "Datos reales", sintetica: "Datos simulados" };
+
+export const etiquetaDeOrigen = (calibracion) => CORTAS[calibracion?.fuente] ?? "Datos";
