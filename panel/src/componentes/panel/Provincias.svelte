@@ -17,7 +17,7 @@
     panel.filtrar({ provincia: panel.filtro.provincia === provincia ? "" : provincia });
 </script>
 
-<Modulo titulo="Provincias con más riesgo" nota="Toca una para verla en el mapa" area="prov">
+<Modulo titulo="Provincias con más riesgo" nota="Toca una para verla en el mapa" area="prov" llenar>
   {#if resumen.length}
     <ol class="provincias">
       {#each resumen as { provincia, zonas, enRiesgo, maxima, nivel } (provincia)}
@@ -37,7 +37,7 @@
 </Modulo>
 
 <style>
-  .provincias { display: grid; gap: 2px; }
+  .provincias { display: grid; align-content: start; gap: 2px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .provincia {
     display: grid;
     grid-template-columns: 1fr auto;

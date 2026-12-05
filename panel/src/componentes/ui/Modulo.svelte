@@ -26,7 +26,7 @@
     backdrop-filter: var(--desenfoque);
     box-shadow: var(--relieve);
   }
-  .llenar { display: flex; flex-direction: column; }
+  .llenar { display: flex; flex-direction: column; contain: size; contain-intrinsic-height: 240px; }
   .cabeza {
     display: flex;
     flex-wrap: wrap;
@@ -54,5 +54,8 @@
     box-shadow: 0 0 0 3px var(--alerta-suave);
   }
   .nota { font-size: 12px; color: var(--tenue); }
+  @media (max-width: 900px) {
+    .llenar { contain: none; }
+  }
   .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>

@@ -30,21 +30,15 @@
   let eventoSenalado = $derived(senalada && panel.ultimos.get(senalada.id));
 </script>
 
-<Modulo {titulo} {nota} area="mapa" llenar>
-  <div class="centro">
-    <Visor objetivo={caja}>
-      {#snippet children(vista)}
-        <Territorio caja={vista} {vigente} {conteos} puntos={focos.puntos} {conFocos} {senalada} alSenalar={(zona) => (senalada = zona)} />
-        {#if senalada}
-          <Ficha zona={senalada} caja={vista} evento={eventoSenalado} focos={conFocos ? (conteos.get(senalada.id) ?? 0) : null}
-                 anterior={Boolean(eventoSenalado && eventoSenalado.fecha !== vigente)} />
-        {/if}
-      {/snippet}
-    </Visor>
-  </div>
+<Modulo {titulo} {nota} area="mapa">
+  <Visor objetivo={caja}>
+    {#snippet children(vista)}
+      <Territorio caja={vista} {vigente} {conteos} puntos={focos.puntos} {conFocos} {senalada} alSenalar={(zona) => (senalada = zona)} />
+      {#if senalada}
+        <Ficha zona={senalada} caja={vista} evento={eventoSenalado} focos={conFocos ? (conteos.get(senalada.id) ?? 0) : null}
+               anterior={Boolean(eventoSenalado && eventoSenalado.fecha !== vigente)} />
+      {/if}
+    {/snippet}
+  </Visor>
   <Leyenda umbrales={panel.config.umbrales} anteriores={anteriores > 0} focos={conFocos} />
 </Modulo>
-
-<style>
-  .centro { flex: 1; display: grid; align-content: center; }
-</style>

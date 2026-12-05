@@ -14,8 +14,7 @@
       "mapa mapa mapa mapa mapa mapa pred pred pred pred pred pred"
       "sreg sreg sreg sreg sreg sreg sreg sreg sreg sreg sreg sreg"
       "graf graf graf graf hist hist hist hist hist hist hist hist";
-    grid-template-rows: auto min-content 1fr;
-    align-items: stretch;
+    grid-template-rows: auto 1fr auto;
     gap: 12px;
     max-width: 1680px;
     margin: 0 auto;
