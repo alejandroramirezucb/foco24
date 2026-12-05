@@ -1,11 +1,12 @@
 import csv
 import re
-from collections.abc import Iterable
+from collections.abc import Callable, Hashable, Iterable
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 
 import httpx
 
+from proveedor.consulta import ERRORES
 from proveedor.paralelo import en_paralelo
 
 BASE = "https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/10min/"
@@ -39,22 +40,21 @@ class Inpe:
         indice = self._cliente.get(BASE)
         indice.raise_for_status()
         recientes = sorted(set(PATRON.findall(indice.text)))[-ARCHIVOS_24_HORAS:]
+        self._archivos = {nombre: self._archivos[nombre] for nombre in recientes if nombre in self._archivos}
         faltan = [nombre for nombre in recientes if nombre not in self._archivos]
-        nuevos = dict(zip(faltan, en_paralelo(self._descargar, [BASE + nombre for nombre in faltan]), strict=True))
-        self._archivos = {nombre: self._archivos[nombre] if nombre in self._archivos else nuevos[nombre]
-                          for nombre in recientes}
-        return [foco for focos in self._archivos.values() for foco in focos]
+        bajar(self._archivos, faltan, [BASE + nombre for nombre in faltan], self._descargar)
+        return [foco for nombre in recientes for foco in self._archivos[nombre]]
 
     def focos_diarios(self, dias: list[date]) -> list[Foco]:
         indice = self._cliente.get(DIARIO)
         indice.raise_for_status()
         publicados = {datetime.strptime(dia, "%Y%m%d").date() for dia in PATRON_DIARIO.findall(indice.text)}
-        faltan = [dia for dia in dias if dia in publicados and dia not in self._diarios]
+        vigentes = [dia for dia in dias if dia in publicados]
+        self._diarios = {dia: self._diarios[dia] for dia in vigentes if dia in self._diarios}
+        faltan = [dia for dia in vigentes if dia not in self._diarios]
         urls = [f"{DIARIO}focos_diario_{dia:%Y%m%d}.csv" for dia in faltan]
-        nuevos = dict(zip(faltan, en_paralelo(self._descargar_referencia, urls), strict=True))
-        self._diarios = {dia: self._diarios[dia] if dia in self._diarios else nuevos[dia]
-                         for dia in dias if dia in publicados}
-        return [foco for focos in self._diarios.values() for foco in focos]
+        bajar(self._diarios, faltan, urls, self._descargar_referencia)
+        return [foco for dia in vigentes for foco in self._diarios[dia]]
 
     def _descargar(self, url: str, solo: str | None = None) -> list[Foco]:
         with self._cliente.stream("GET", url) as respuesta:
@@ -63,6 +63,23 @@ class Inpe:
 
     def _descargar_referencia(self, url: str) -> list[Foco]:
         return self._descargar(url, SATELITE_REFERENCIA)
+
+
+def bajar[K: Hashable](destino: dict[K, list[Foco]], claves: list[K], urls: list[str],
+                       descargar: Callable[[str], list[Foco]]) -> None:
+    resultados = en_paralelo(lambda url: intentar(descargar, url), urls)
+    destino.update({clave: focos for clave, focos in zip(claves, resultados, strict=True)
+                    if not isinstance(focos, Exception)})
+    error = next((focos for focos in resultados if isinstance(focos, Exception)), None)
+    if error is not None:
+        raise error
+
+
+def intentar(descargar: Callable[[str], list[Foco]], url: str) -> list[Foco] | Exception:
+    try:
+        return descargar(url)
+    except ERRORES as error:
+        return error
 
 
 def leer_csv(lineas: Iterable[str], solo: str | None = None) -> list[Foco]:

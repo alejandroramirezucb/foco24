@@ -49,6 +49,45 @@ def test_inpe_avisa_si_el_indice_no_responde():
         inpe_con(ServidorFalso({})).focos_24_horas()
 
 
+class ServidorQueCorta(ServidorFalso):
+    def __init__(self, rutas_texto: dict[str, str], cortes: dict[str, int]):
+        super().__init__(rutas_texto)
+        self.cortes = cortes
+
+    def __call__(self, pedido: httpx.Request) -> httpx.Response:
+        url = str(pedido.url)
+        if self.cortes.get(url, 0):
+            self.cortes[url] -= 1
+            self.pedidos.append(url)
+            raise httpx.RemoteProtocolError("Server disconnected without sending a response.")
+        return super().__call__(pedido)
+
+
+def test_inpe_guarda_lo_que_bajo_aunque_un_archivo_falle_y_luego_pide_solo_el_que_falto():
+    archivos = [f"focos_10min_20261127_17{minuto}0.csv" for minuto in range(6)]
+    indice = "".join(f'<a href="{nombre}">' for nombre in archivos)
+    servidor = ServidorQueCorta({BASE: indice} | {BASE + nombre: CSV_INPE for nombre in archivos},
+                                {BASE + archivos[3]: 1})
+    inpe = inpe_con(servidor)
+    with pytest.raises(httpx.RemoteProtocolError):
+        inpe.focos_24_horas()
+    assert len(inpe.focos_24_horas()) == 12
+    assert servidor.pedidos.count(BASE + archivos[0]) == 1
+    assert servidor.pedidos.count(BASE + archivos[3]) == 2
+
+
+def test_inpe_diario_guarda_los_dias_que_bajo_aunque_otro_falle():
+    dias = [date(2026, 11, 24), date(2026, 11, 25)]
+    urls = [f"{DIARIO}focos_diario_{dia:%Y%m%d}.csv" for dia in dias]
+    indice = "".join(f'<a href="focos_diario_{dia:%Y%m%d}.csv">' for dia in dias)
+    servidor = ServidorQueCorta({DIARIO: indice} | {url: CSV_DIARIO for url in urls}, {urls[1]: 1})
+    inpe = inpe_con(servidor)
+    with pytest.raises(httpx.RemoteProtocolError):
+        inpe.focos_diarios(dias)
+    assert len(inpe.focos_diarios(dias)) == 4
+    assert servidor.pedidos.count(urls[0]) == 1
+
+
 def emisor_con(responder) -> Emisor:
     return Emisor("http://servicio/", httpx.Client(transport=httpx.MockTransport(responder)))
 
