@@ -3,25 +3,11 @@ from datetime import UTC, date, datetime, timedelta
 import httpx
 import pytest
 
+from proveedor.emisor import Emisor
 from proveedor.memoria_clima import ClimaGuardado
 from proveedor.variables import Clima
-from servicio.almacen import Almacen
 
 HOY = date(2026, 12, 4)
-
-
-def test_el_servicio_recuerda_el_clima_aunque_se_reinicie(destino, cliente):
-    assert cliente.get("/api/memoria/open_meteo").status_code == 404
-    assert cliente.put("/api/memoria/open_meteo", json={"climas": {"Z0606": 1}}).status_code == 200
-    cliente.put("/api/memoria/open_meteo", json={"climas": {"Z0606": 2}})
-    recuerdo = Almacen(destino).recuerdo("open_meteo")
-    assert recuerdo["contenido"] == {"climas": {"Z0606": 2}}
-    assert datetime.fromisoformat(recuerdo["guardado_en"]) > datetime.now(UTC) - timedelta(minutes=1)
-    assert cliente.get("/api/memoria/open_meteo").json()["contenido"] == {"climas": {"Z0606": 2}}
-
-
-def test_el_servicio_solo_recuerda_fuentes_conocidas(cliente):
-    assert cliente.put("/api/memoria/otra", json={}).status_code == 404
 
 
 class Memoria:
@@ -80,3 +66,21 @@ def test_si_open_meteo_falla_y_el_guardado_no_cubre_manana_informa_el_fallo():
         crear(Memoria(viejo), OpenMeteo(falla=True)).pronostico([])
     with pytest.raises(httpx.ConnectError):
         crear(Memoria(None), OpenMeteo(falla=True)).pronostico([])
+
+
+
+def servicio(responder):
+    return Emisor("http://servicio", httpx.Client(transport=httpx.MockTransport(responder)))
+
+
+def apagado(peticion):
+    raise httpx.ConnectError("conexión rechazada")
+
+
+def test_si_el_servicio_aun_no_arranca_espera_sin_gastar_cupo():
+    open_meteo = OpenMeteo()
+    with pytest.raises(httpx.ConnectError):
+        crear(servicio(apagado), open_meteo).pronostico([])
+    assert open_meteo.llamadas == 0
+    crear(servicio(lambda peticion: httpx.Response(404, json={})), open_meteo).pronostico([])
+    assert open_meteo.llamadas == 1

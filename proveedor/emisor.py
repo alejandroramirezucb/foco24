@@ -7,6 +7,7 @@ import httpx
 INTENTOS = 3
 ESPERA_BASE = 1.0
 GUARDADO_S = 30.0
+NADA_GUARDADO = 404
 
 
 class SinConexion(Exception):
@@ -36,7 +37,11 @@ class Emisor:
         return self._una_vez("PUT", "/generador", calibracion)
 
     def recuerdo(self, nombre: str) -> dict | None:
-        return self._una_vez("GET", f"/memoria/{nombre}", espera_s=GUARDADO_S)
+        respuesta = self._cliente.get(f"{self._api}/memoria/{nombre}", timeout=GUARDADO_S)
+        if respuesta.status_code == NADA_GUARDADO:
+            return None
+        respuesta.raise_for_status()
+        return respuesta.json()
 
     def recordar(self, nombre: str, contenido: dict) -> None:
         self._una_vez("PUT", f"/memoria/{nombre}", contenido, GUARDADO_S)

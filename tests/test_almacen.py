@@ -1,4 +1,5 @@
 from dataclasses import replace
+from datetime import UTC, datetime, timedelta
 
 from servicio.almacen import Almacen, Filtro
 
@@ -61,3 +62,17 @@ def test_un_primer_intento_de_conexion_fallido_se_reintenta(tmp_path):
 
     almacen._dialecto = replace(almacen._dialecto, conectar=fallar_una_vez)
     assert almacen.recientes(5) == [] and len(intentos) == 2
+
+
+def test_el_servicio_recuerda_el_clima_aunque_se_reinicie(destino, cliente):
+    assert cliente.get("/api/memoria/open_meteo").status_code == 404
+    assert cliente.put("/api/memoria/open_meteo", json={"climas": {"Z0606": 1}}).status_code == 200
+    cliente.put("/api/memoria/open_meteo", json={"climas": {"Z0606": 2}})
+    recuerdo = Almacen(destino).recuerdo("open_meteo")
+    assert recuerdo["contenido"] == {"climas": {"Z0606": 2}}
+    assert datetime.fromisoformat(recuerdo["guardado_en"]) > datetime.now(UTC) - timedelta(minutes=1)
+    assert cliente.get("/api/memoria/open_meteo").json()["contenido"] == {"climas": {"Z0606": 2}}
+
+
+def test_el_servicio_solo_recuerda_fuentes_conocidas(cliente):
+    assert cliente.put("/api/memoria/otra", json={}).status_code == 404
