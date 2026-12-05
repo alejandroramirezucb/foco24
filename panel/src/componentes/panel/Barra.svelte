@@ -21,6 +21,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     min-height: 56px;
     padding: 0 24px;
     border-bottom: 1px solid var(--contorno);
@@ -33,5 +34,10 @@
 
   @media (max-width: 900px) {
     .barra { position: static; padding: 0 16px; }
+  }
+
+  @media (max-width: 420px) {
+    .acciones, .acciones :global(.datos) { gap: 6px; }
+    .marca { font-size: 18px; }
   }
 </style>

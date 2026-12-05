@@ -4,9 +4,9 @@
   import Modulo from "../ui/Modulo.svelte";
   import Vacio from "../ui/Vacio.svelte";
   import { usarPanel } from "../../estado/contexto.js";
-  import { ALERTAS, NIVELES, etiquetaDe } from "../../lib/etiquetas.js";
+  import { ALERTAS, NIVELES, ORIGEN, etiquetaDe } from "../../lib/etiquetas.js";
   import { fechaCorta, hora, porcentaje } from "../../lib/formato.js";
-  import { problemaDelRegistro } from "../../lib/registros.js";
+  import { esGenerado, problemaDelRegistro } from "../../lib/registros.js";
 
   const panel = usarPanel();
 
@@ -25,19 +25,17 @@
       <p class="numero">
         <strong>{porcentaje(ultimo.probabilidad)}</strong>
         <Chip tono={ultimo.nivel}>{NIVELES[ultimo.nivel]}</Chip>
-        {#if ultimo.origen === "sintetica"}<Chip tono="neutro" titulo="Registro inventado por el generador">Simulado</Chip>{/if}
       </p>
       <p class="porque">Lo que más pesó</p>
       <Razones razones={ultimo.razones} />
-      {#if ultimo.alertas.length}
-        <p class="marcas">
-          {#each ultimo.alertas as alerta (alerta.tipo)}
-            <Chip tono={alerta.tipo === "deriva" ? "tinta" : "alerta"} titulo={alerta.mensaje}>
-              {etiquetaDe(ALERTAS, alerta.tipo)}
-            </Chip>
-          {/each}
-        </p>
-      {/if}
+      <p class="marcas">
+        {#if esGenerado(ultimo)}<Chip tono="neutro" titulo="Inventado por el generador, no viene del proveedor">{ORIGEN.sintetica}</Chip>{/if}
+        {#each ultimo.alertas as alerta (alerta.tipo)}
+          <Chip tono={alerta.tipo === "deriva" ? "tinta" : "alerta"} titulo={alerta.mensaje}>
+            {etiquetaDe(ALERTAS, alerta.tipo)}
+          </Chip>
+        {/each}
+      </p>
     </article>
   {:else if panel.filtroActivo}
     <Vacio>Aún no hay predicciones para este filtro. Todas las zonas se recalculan en unos 15 minutos.</Vacio>
@@ -53,5 +51,5 @@
   .numero strong { font-size: 76px; font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; }
   .alto .numero strong { color: var(--alto); }
   .porque { margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--tenue); }
-  .marcas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .marcas { display: flex; gap: 6px; min-height: 26px; margin-top: 12px; overflow: hidden; }
 </style>

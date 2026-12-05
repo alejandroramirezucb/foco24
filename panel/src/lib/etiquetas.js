@@ -17,6 +17,8 @@ export const FUENTES = {
   generador: "Generador sintético",
 };
 
+export const ORIGEN = { real: "Dato real", sintetica: "Dato generado" };
+
 export const VIGENCIAS = { "al-dia": "Al día", atrasada: "Atrasada", "sin-respuesta": "Sin respuesta" };
 
 export const CONEXIONES = {

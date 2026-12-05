@@ -1,7 +1,8 @@
 <script>
   import Chip from "../ui/Chip.svelte";
   import Cifra from "../ui/Cifra.svelte";
-  import { NIVELES } from "../../lib/etiquetas.js";
+  import { NIVELES, ORIGEN } from "../../lib/etiquetas.js";
+  import { esGenerado } from "../../lib/registros.js";
   import { cifra, enumerar, fechaCorta, porcentaje } from "../../lib/formato.js";
   import { posicionEnCaja, rectanguloDe } from "../../lib/mapa.js";
 
@@ -29,6 +30,7 @@
   {#if evento}
     <p class="riesgo"><span class="cifra">{porcentaje(evento.probabilidad)}</span><Chip tono={evento.nivel}>{NIVELES[evento.nivel]}</Chip></p>
     <p class="detalle">Para el {fechaCorta(evento.fecha)}{anterior ? ", de un día anterior" : ""}</p>
+    {#if esGenerado(evento)}<p class="detalle"><Chip tono="neutro">{ORIGEN.sintetica}</Chip></p>{/if}
   {:else}
     <p class="detalle">Todavía sin predicción</p>
   {/if}

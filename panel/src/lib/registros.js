@@ -2,6 +2,8 @@ import { mediana } from "./estadistica.js";
 
 const AVISO_SILENCIO = { tipo: "silencio", mensaje: "La fuente no envía datos hace más de 25 s" };
 
+export const esGenerado = (evento) => evento.origen === "sintetica";
+
 export const problemaDelRegistro = (evento) => evento.alertas.some((alerta) => alerta.tipo !== "deriva");
 
 const PROPIAS = (evento) => [evento.provincia];

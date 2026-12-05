@@ -20,12 +20,8 @@
 </script>
 
 <section class="calibracion" aria-label="Calibración del generador">
-  <p class="ayuda">
-    El generador inventa las 21 variables que recibe el modelo: clima, focos de calor y satélites. Elige un escenario
-    o ajústalo a mano; cada cambio se aplica en unos segundos.
-  </p>
   {#if calibracion}
-    <Opciones leyenda="Escenario" opciones={ESCENARIOS} valor={escenario} alElegir={(valor) => generador.calibrar(aplicarEscenario(calibracion, valor))} />
+    <Opciones leyenda="Elige un escenario" opciones={ESCENARIOS} valor={escenario} alElegir={(valor) => generador.calibrar(aplicarEscenario(calibracion, valor))} />
     <div class="control">
       <Segmentado etiqueta="Ritmo de envío" opciones={RITMO} valor={calibracion.ritmo}
                   alCambiar={(ritmo) => generador.calibrar({ ritmo })} />
@@ -57,7 +53,6 @@
 
 <style>
   .calibracion { display: grid; gap: 16px; }
-  .ayuda { font-size: 14px; line-height: 1.5; color: var(--tenue); max-width: 60ch; }
   .nombre { font-weight: 650; }
   .detalle { font-size: 13px; line-height: 1.45; color: var(--tenue); }
   .control { display: grid; gap: 6px; align-content: start; }

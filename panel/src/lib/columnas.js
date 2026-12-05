@@ -1,4 +1,4 @@
-import { ALERTAS, NIVELES_CORTOS, etiquetaDe } from "./etiquetas.js";
+import { ALERTAS, NIVELES_CORTOS, ORIGEN, etiquetaDe } from "./etiquetas.js";
 import { cifra, hora, numeroRegistro, porcentaje } from "./formato.js";
 
 const columna = (titulo, valor, { numerica = false, prioridad = 1, aviso = false } = {}) => ({ titulo, valor, numerica, prioridad, aviso });
@@ -14,6 +14,7 @@ export const COLUMNAS_HISTORIAL = [
   columna("Focos vecinos", (e) => cifra(e.datos.focos_vecinos, 0), { numerica: true, prioridad: 2 }),
   columna("Probabilidad", (e) => porcentaje(e.probabilidad), { numerica: true }),
   columna("Nivel", (e) => NIVELES_CORTOS[e.nivel]),
+  columna("Origen", (e) => ORIGEN[e.origen] ?? ORIGEN.real),
   columna("Latencia ms", (e) => cifra(e.latencia_ms, 2, true), { numerica: true, prioridad: 3 }),
   columna("Alertas", (e) => e.alertas.map((alerta) => etiquetaDe(ALERTAS, alerta.tipo)).join(", "), { aviso: true }),
 ];

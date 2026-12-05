@@ -1,7 +1,7 @@
 <script>
   import Icono from "./Icono.svelte";
 
-  let { titulo, etiqueta, icono, ayuda, atencion = false, destacado = false, children } = $props();
+  let { titulo, etiqueta, icono, ayuda, atencion = false, deshabilitado = false, children } = $props();
 
   const id = $props.id();
   let dialogo;
@@ -15,7 +15,7 @@
   const cerrarDesdeFondo = (evento) => evento.target === dialogo && dialogo.close();
 </script>
 
-<button type="button" class={["disparador", { destacado }]} aria-haspopup="dialog" title={ayuda} onclick={abrir}>
+<button type="button" class="disparador" aria-haspopup="dialog" title={ayuda} disabled={deshabilitado} onclick={abrir}>
   <Icono nombre={icono} tamano={18} />
   <span class="texto">{etiqueta}</span>
   {#if atencion}<span class="punto" aria-label="con problemas"></span>{/if}
@@ -48,7 +48,7 @@
     transition: background-color 150ms ease, transform 140ms var(--salida);
   }
   .disparador:active, .cerrar:active { transform: scale(0.95); }
-  .destacado { border-color: var(--foco); background: color-mix(in oklch, var(--foco) 14%, var(--control)); }
+  .disparador:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
   .cerrar { width: 36px; padding: 0; justify-content: center; }
   .punto { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--alerta); box-shadow: 0 0 0 2px var(--lienzo); }
 
@@ -80,7 +80,7 @@
   :global(html:has(dialog:modal)) { overflow: hidden; }
 
   @media (hover: hover) and (pointer: fine) {
-    .disparador:hover, .cerrar:hover { background: var(--control-fuerte); }
+    .disparador:enabled:hover, .cerrar:hover { background: var(--control-fuerte); }
   }
 
   @media (max-width: 600px) {

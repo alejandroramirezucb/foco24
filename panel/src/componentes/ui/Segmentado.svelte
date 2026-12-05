@@ -1,7 +1,7 @@
 <script>
   import Campo from "./Campo.svelte";
 
-  let { etiqueta, opciones, valor, alCambiar } = $props();
+  let { etiqueta, opciones, valor, alCambiar, enLinea = false } = $props();
 
   const id = $props.id();
   const PASOS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
@@ -18,7 +18,7 @@
   }
 </script>
 
-<Campo {etiqueta} id="{id}-etiqueta">
+<Campo {etiqueta} {enLinea} id="{id}-etiqueta">
   <div class="segmentado" role="radiogroup" aria-labelledby="{id}-etiqueta" style:--opciones={opciones.length}>
     <span class="indicador" style:transform={`translateX(${indice * 100}%)`} aria-hidden="true"></span>
     {#each opciones as opcion, i (opcion.valor)}
